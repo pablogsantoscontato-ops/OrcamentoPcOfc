@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orçamento PC · Contato</title>
+    <link rel="stylesheet" href="css/contato.css" />
+    <link rel="stylesheet" href="css/tema.css" />
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <a href="index.html" class="logo">
+                🖥️ PC<span>Orçamento</span>
+                <small>v1.0</small>
+            </a>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel">Escuro</span>
+                </button>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn" id="navDropdownBtn">
+                        📂 Navegar
+                        <span class="arrow" id="navArrow">▾</span>
+                    </button>
+                    <div class="nav-menu" id="navMenu">
+                        <a href="index.html"><span>🏠</span> Início</a>
+                        <a href="detalhes.html"><span>📄</span> Detalhes</a>
+                        <a href="historico.html"><span>📜</span> Histórico</a>
+                        <a href="notas.html"><span>📝</span> Notas <span class="badge primary">Novo</span></a>
+                        <a href="sobre.html"><span>ℹ️</span> Sobre</a>
+                        <a href="contato.html" class="active"><span>📧</span> Contato <span class="badge primary">Atual</span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BANNER -->
+        <div class="welcome-banner">
+            <h1>📧 Entre em contato</h1>
+            <p>
+                Dúvidas, sugestões ou feedback? Estamos aqui para ajudar você
+                a montar o PC dos seus sonhos.
+            </p>
+            <div class="badge-group">
+                <span class="badge">💬 Atendimento rápido</span>
+                <span class="badge">🔒 Dados seguros</span>
+                <span class="badge">📱 Resposta em até 24h</span>
+            </div>
+        </div>
+
+        <!-- CONTACT GRID -->
+        <div class="contact-grid">
+
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <div class="card" style="margin-bottom:0;">
+                <h2>📬 Informações</h2>
+
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <div class="info">
+                        <div class="label">E-mail</div>
+                        <div class="value"><a href="mailto:contato@orcamentopc.com">contato@orcamentopc.com</a></div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">🐦</span>
+                    <div class="info">
+                        <div class="label">Twitter</div>
+                        <div class="value"><a href="#">@orcamento_pc</a></div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">💬</span>
+                    <div class="info">
+                        <div class="label">Discord</div>
+                        <div class="value"><a href="#">discord.gg/orcamentopc</a></div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">📱</span>
+                    <div class="info">
+                        <div class="label">Telegram</div>
+                        <div class="value"><a href="#">@orcamento_pc</a></div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <span class="icon">⏰</span>
+                    <strong>Atendimento:</strong> Segunda a Sexta, 9h às 18h
+                </div>
+
+                <!-- PÁGINAS DO SISTEMA -->
+                <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-color);">
+                    <h3 style="font-size:14px; font-weight:600; color:var(--text-primary); margin-bottom:8px;">📚 Páginas do Sistema</h3>
+                    <div class="paginas-grid">
+                        <div class="pagina-item">
+                            <span class="icon">🏠</span>
+                            <div class="info-page">
+                                <h4>Início</h4>
+                                <p>Cadastro de componentes</p>
+                            </div>
+                        </div>
+                        <div class="pagina-item">
+                            <span class="icon">📄</span>
+                            <div class="info-page">
+                                <h4>Detalhes</h4>
+                                <p>Análise e exportação</p>
+                            </div>
+                        </div>
+                        <div class="pagina-item">
+                            <span class="icon">📜</span>
+                            <div class="info-page">
+                                <h4>Histórico</h4>
+                                <p>Recuperação de dados</p>
+                            </div>
+                        </div>
+                        <div class="pagina-item">
+                            <span class="icon">📝</span>
+                            <div class="info-page">
+                                <h4>Notas</h4>
+                                <p>Bloco de anotações</p>
+                            </div>
+                        </div>
+                        <div class="pagina-item">
+                            <span class="icon">ℹ️</span>
+                            <div class="info-page">
+                                <h4>Sobre</h4>
+                                <p>Informações do sistema</p>
+                            </div>
+                        </div>
+                        <div class="pagina-item">
+                            <span class="icon">📧</span>
+                            <div class="info-page">
+                                <h4>Contato</h4>
+                                <p>Suporte e dúvidas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO COM LIMITE DE CARACTERES -->
+            <div class="card" style="margin-bottom:0;">
+                <h2>✉️ Envie uma mensagem</h2>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nome">
+                            Nome <span class="required">*</span>
+                            <span class="char-count" id="nomeCount">0 / 60</span>
+                        </label>
+                        <input type="text" id="nome" placeholder="Digite seu nome" maxlength="60" required />
+                        <div class="counter-wrapper">
+                            <span class="counter" id="nomeCounter">0</span> / 60 caracteres
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            E-mail <span class="required">*</span>
+                            <span class="char-count" id="emailCount">0 / 100</span>
+                        </label>
+                        <input type="email" id="email" placeholder="seu@email.com" maxlength="100" required />
+                        <div class="counter-wrapper">
+                            <span class="counter" id="emailCounter">0</span> / 100 caracteres
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assunto">
+                            Assunto <span class="required">*</span>
+                            <span class="char-count" id="assuntoCount">0 / 80</span>
+                        </label>
+                        <input type="text" id="assunto" placeholder="Qual o assunto?" maxlength="80" required />
+                        <div class="counter-wrapper">
+                            <span class="counter" id="assuntoCounter">0</span> / 80 caracteres
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">
+                            Mensagem <span class="required">*</span>
+                            <span class="char-count" id="mensagemCount">0 / 1000</span>
+                        </label>
+                        <textarea id="mensagem" placeholder="Descreva sua mensagem..." maxlength="1000" required></textarea>
+                        <div class="counter-wrapper">
+                            <span class="counter" id="mensagemCounter">0</span> / 1000 caracteres
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        📤 Enviar mensagem
+                    </button>
+                </form>
+
+                <div class="security-box">
+                    <span class="icon">🔒</span>
+                    Suas informações são seguras e não são compartilhadas.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Feito por <strong>Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
+        </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="icon" id="toastIcon">✅</span>
+        <span class="msg" id="toastMsg">Pronto!</span>
+    </div>
+
+    <script src="js/contato.js"></script>
+
+</body>
+</html>

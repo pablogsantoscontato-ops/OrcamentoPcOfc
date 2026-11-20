@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orçamento PC · Notas</title>
+    <link rel="stylesheet" href="css/notas.css" />
+    <link rel="stylesheet" href="css/tema.css" />
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <a href="index.html" class="logo">
+                🖥️ PC<span>Orçamento</span>
+                <small>v1.0</small>
+            </a>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel">Escuro</span>
+                </button>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn" id="navDropdownBtn">
+                        📂 Navegar
+                        <span class="arrow" id="navArrow">▾</span>
+                    </button>
+                    <div class="nav-menu" id="navMenu">
+                        <a href="index.html"><span>🏠</span> Início</a>
+                        <a href="detalhes.html"><span>📄</span> Detalhes</a>
+                        <a href="historico.html"><span>📜</span> Histórico</a>
+                        <a href="notas.html" class="active"><span>📝</span> Notas <span class="badge primary">Novo</span></a>
+                        <a href="sobre.html"><span>ℹ️</span> Sobre</a>
+                        <a href="contato.html"><span>📧</span> Contato</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BANNER -->
+        <div class="welcome-banner">
+            <h1>📝 Bloco de Notas</h1>
+            <p>Anote suas ideias, especificações técnicas ou qualquer informação importante sobre seu PC.</p>
+            <div class="badge-group">
+                <span class="badge">📝 Até 2000 caracteres</span>
+                <span class="badge">💾 Salvo automaticamente</span>
+                <span class="badge">🔒 Dados locais</span>
+            </div>
+        </div>
+
+        <!-- CARD PRINCIPAL -->
+        <div class="card">
+            <div class="nota-header">
+                <div class="info">
+                    <span>📝 Notas</span>
+                    <span class="contador" id="contadorCaracteres">0 / 2000</span>
+                    <span id="statusSalvo">💾 Salvo</span>
+                </div>
+                <div class="btn-group-acoes">
+                    <button class="btn btn-success" onclick="copiarNota()">📋 Copiar</button>
+                    <button class="btn btn-primary" onclick="gerarTextoExportacao()">📝 Gerar Texto</button>
+                    <button class="btn btn-warning" onclick="exportarPDF()">📄 Exportar PDF</button>
+                    <button class="btn btn-danger" onclick="excluirNota()">🗑️ Excluir</button>
+                </div>
+            </div>
+
+            <div class="textarea-wrapper">
+                <textarea
+                    id="notaTexto"
+                    placeholder="Digite suas anotações aqui... (máximo 2000 caracteres)"
+                    maxlength="2000"
+                    oninput="salvarNota()"
+                    spellcheck="true"
+                ></textarea>
+            </div>
+
+            <div style="margin-top:14px; padding:10px 14px; background:var(--bg-input); border-radius:10px; border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:12px; color:var(--text-muted);">
+                    💡 Use a barra de rolagem para navegar pelo texto
+                </span>
+                <span style="font-size:12px; color:var(--text-muted);">
+                    🔄 Salvo automaticamente
+                </span>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Feito por <strong>Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
+        </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="icon" id="toastIcon">✅</span>
+        <span class="msg" id="toastMsg">Pronto!</span>
+    </div>
+
+    <script src="js/notas.js"></script>
+
+</body>
+</html>
