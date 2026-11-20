@@ -7,11 +7,6 @@
 <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
 <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
-<img src="https://img.shields.io/badge/GitHub_Pages-0D1117?style=for-the-badge&logo=github&logoColor=white"/>
-
-<br/><br/>
-
-**🔗 [Acessar o site online](https://pablollindo.github.io/orcamentopc-atualizado/)**
 
 </div>
 
@@ -74,7 +69,6 @@ Quando a lista está pronta, é possível **enviar o orçamento para a página d
 | **Lógica** | `JavaScript puro (Vanilla JS)` |
 | **Armazenamento** | `localStorage` (dados salvos no navegador) |
 | **Exportação PDF** | `jsPDF` (carregado via CDN) |
-| **Hospedagem** | `GitHub Pages` |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:2563EB,100:00C6FF&height=2" width="100%"/>
 
@@ -111,9 +105,7 @@ orcamentopc-atualizado/
 
 ## 🚀 Como Usar
 
-**Online:** acesse o link do site no topo desta página.
-
-**Localmente:**
+O projeto roda **localmente**, direto no navegador:
 
 ```bash
 # 1. Clone o repositório
