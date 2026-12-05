@@ -722,3 +722,139 @@ input, select, textarea { border-radius: 10px; }
     .theme-toggle { padding: 8px 11px; }
     .resumo-item .valor { font-size: 24px; }
 }
+
+/* =====================================================================
+   CAMADA DE ANIMAÇÕES · o site "ganha vida"
+   Só CSS (sem mexer no HTML/JS). Entrada em cascata, esferas flutuando,
+   brilho passando nos botões principais, micro-interações ao passar o
+   mouse, revelação ao rolar a página e barra de progresso de leitura.
+   Respeita "reduzir movimento" do sistema (bloco no final).
+   ===================================================================== */
+@keyframes fadeUp   { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes popIn    { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes slideIn  { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes menuIn   { from { opacity: 0; transform: translateY(-12px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes modalPop { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes sphereA  { 0%, 100% { transform: translateY(-58%) rotate(0deg); } 50% { transform: translateY(calc(-58% - 20px)) rotate(5deg); } }
+@keyframes sphereB  { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-14px, -18px); } }
+@keyframes flow     { from { background-position: 0 0; } to { background-position: 200% 0; } }
+@keyframes shine    { 0% { transform: translateX(-130%) skewX(-20deg); } 55%, 100% { transform: translateX(330%) skewX(-20deg); } }
+@keyframes bob      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes wiggle   { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes checkPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes glowPulse { 0%, 100% { box-shadow: 0 10px 22px -10px rgba(18, 161, 80, .7); } 50% { box-shadow: 0 10px 30px -4px rgba(18, 161, 80, .95); } }
+@keyframes grow     { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ----- Cabeçalho ----- */
+.topbar { animation: fadeDown .6s cubic-bezier(.2, .8, .2, 1) both; }
+.topbar::after { background-size: 200% 100%; animation: flow 5s linear infinite; }
+.logo { transition: transform var(--transition); }
+.logo:hover { transform: scale(1.05); }
+.logo:hover span { display: inline-block; animation: wiggle .5s ease; }
+.theme-toggle #themeIcon { display: inline-block; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.theme-toggle:hover #themeIcon { transform: rotate(180deg) scale(1.15); }
+.nav-dropdown-btn .arrow { display: inline-block; transition: transform .3s ease; }
+.nav-dropdown-btn .arrow.open { transform: rotate(180deg); }
+.nav-menu.open { animation: menuIn .28s cubic-bezier(.2, .8, .2, 1) both; transform-origin: top right; }
+.nav-menu.open a { animation: slideIn .35s ease both; }
+.nav-menu.open a:nth-child(1) { animation-delay: .04s; } .nav-menu.open a:nth-child(2) { animation-delay: .08s; }
+.nav-menu.open a:nth-child(3) { animation-delay: .12s; } .nav-menu.open a:nth-child(4) { animation-delay: .16s; }
+.nav-menu.open a:nth-child(5) { animation-delay: .2s; }  .nav-menu.open a:nth-child(6) { animation-delay: .24s; }
+.nav-menu a { transition: background var(--transition), padding-left var(--transition), border-color var(--transition), color var(--transition); }
+.nav-menu a:hover { padding-left: 18px; }
+
+/* ----- Hero: texto em cascata + esferas flutuando ----- */
+.welcome-banner { animation: fadeUp .8s cubic-bezier(.2, .8, .2, 1) .05s both; }
+.welcome-banner h1 { animation: fadeUp .8s cubic-bezier(.2, .8, .2, 1) .2s both; }
+.welcome-banner p { animation: fadeUp .8s cubic-bezier(.2, .8, .2, 1) .32s both; }
+.welcome-banner .badge-group .badge { animation: popIn .55s cubic-bezier(.34, 1.56, .64, 1) both; transition: transform var(--transition), box-shadow var(--transition); }
+.welcome-banner .badge-group .badge:nth-child(1) { animation-delay: .5s; }
+.welcome-banner .badge-group .badge:nth-child(2) { animation-delay: .62s; }
+.welcome-banner .badge-group .badge:nth-child(3) { animation-delay: .74s; }
+.welcome-banner .badge-group .badge:hover { transform: translateY(-3px) scale(1.04); }
+.author-credit { animation: fadeUp .8s ease .9s both; }
+.welcome-banner::before { animation: sphereA 7s ease-in-out infinite; }
+.welcome-banner::after  { animation: sphereB 5.5s ease-in-out infinite; }
+
+/* ----- Cards e blocos entram em cascata ----- */
+.card { animation: fadeUp .8s cubic-bezier(.2, .8, .2, 1) .3s both; }
+.card ~ .card { animation-delay: .45s; }
+.barra-acoes .btn { animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+.barra-acoes .btn:nth-child(1) { animation-delay: .55s; } .barra-acoes .btn:nth-child(2) { animation-delay: .62s; }
+.barra-acoes .btn:nth-child(3) { animation-delay: .69s; } .barra-acoes .btn:nth-child(4) { animation-delay: .76s; }
+.card-header h2::before { animation: bob 2.6s ease-in-out infinite; }
+.card-header .badge, .badge-selecionados { transition: transform var(--transition); }
+.card-header .badge:hover, .badge-selecionados:hover { transform: translateY(-2px) scale(1.05); }
+
+.resumo-item { animation: popIn .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+.resumo-item:nth-child(1) { animation-delay: .6s; } .resumo-item:nth-child(2) { animation-delay: .7s; }
+.resumo-item:nth-child(3) { animation-delay: .8s; } .resumo-item:nth-child(4) { animation-delay: .9s; } .resumo-item:nth-child(5) { animation-delay: 1s; }
+.resumo-item::after { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.resumo-item:hover::after { transform: translateX(6px); }
+.resumo-item .valor { transition: transform var(--transition); transform-origin: left center; }
+.resumo-item:hover .valor { transform: scale(1.05); }
+
+/* ----- Botões vivos ----- */
+.btn, .btn-toggle, .btn-submit { position: relative; overflow: hidden; }
+.btn:active, .btn-toggle:active, .btn-submit:active { transform: scale(.96); }
+.btn-primary::after, .btn-submit::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+    animation: shine 3.8s ease-in-out infinite; pointer-events: none;
+}
+.orcamento-container .btn-primary { animation: glowPulse 2.8s ease-in-out infinite; }
+.btn .icon, .btn-toggle .icon { display: inline-block; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.btn:hover .icon { transform: scale(1.3) rotate(-8deg); }
+
+/* ----- Tabela e campos ----- */
+tbody tr { transition: background .25s ease, box-shadow .25s ease; }
+tbody tr:hover { box-shadow: inset 4px 0 0 var(--accent); }
+tbody tr.selecionado { transition: background .35s ease, box-shadow .35s ease; }
+input[type="checkbox"]:checked { animation: checkPop .3s ease; }
+input, select, textarea { transition: border-color .2s ease, box-shadow .25s ease, transform .2s ease, background .2s ease; }
+input:focus, select:focus, textarea:focus { transform: translateY(-1px); }
+.row-actions .btn:hover { transform: translateY(-2px) scale(1.08); }
+.empty-state .icon { display: inline-block; animation: bob 3s ease-in-out infinite; }
+.link-destaque, .campo-detalhe-link a { transition: color .2s ease, letter-spacing .2s ease; }
+
+/* ----- Ícones circulares, cards de páginas ----- */
+.feature, .pagina-item, .contact-item { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease; }
+.feature:hover, .pagina-item:hover, .contact-item:hover { transform: translateY(-6px); }
+.feature:hover .icon, .contact-item:hover .icon, .pagina-item:hover .icon { animation: wiggle .6s ease; }
+.badge-tech { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.badge-tech:hover { transform: translateY(-3px) scale(1.06); }
+.faq-item { transition: transform .25s ease, box-shadow .25s ease; }
+.faq-item:hover { transform: translateX(6px); box-shadow: var(--shadow-hover); }
+.counter-wrapper, .char-count, .contador { transition: color .3s ease, transform .3s ease; }
+
+/* ----- Modal, toast, rodapé ----- */
+.modal-overlay.active { animation: popFade .25s ease both; }
+@keyframes popFade { from { opacity: 0; } to { opacity: 1; } }
+.modal-overlay.active .modal-content { animation: modalPop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
+.modal-close { transition: transform .25s ease, background .2s ease; }
+.modal-close:hover { transform: rotate(90deg) scale(1.1); }
+.modal-body .item { transition: transform .2s ease, background .2s ease; }
+.modal-body .item:hover { transform: translateX(4px); }
+.toast.show .icon { display: inline-block; animation: popIn .6s cubic-bezier(.34, 1.56, .64, 1) .1s both; }
+.creditos::before, .footer::before { background-size: 200% 100%; animation: flow 3s linear infinite; }
+.creditos strong, .footer strong { transition: color .2s ease; }
+
+/* ----- Rolagem: revelação ao entrar na tela + barra de progresso ----- */
+@supports (animation-timeline: view()) {
+    .feature, .pagina-item, .contact-item, .faq-item, .info-box, .security-box, .nota-header, .textarea-wrapper, .creditos, .footer {
+        animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+}
+@supports (animation-timeline: scroll()) {
+    body::before {
+        content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999;
+        background: linear-gradient(90deg, var(--accent), #ffb06b); transform-origin: left; transform: scaleX(0);
+        animation: grow linear both; animation-timeline: scroll(root);
+    }
+}
+
+/* ----- Preferência do sistema: sem movimento ----- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
