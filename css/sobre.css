@@ -631,3 +631,60 @@ body {
         font-size: 12px;
     }
 }
+
+/* ===== NOVIDADES ===== */
+.novidades { position: relative; overflow: hidden; }
+.novidades::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--accent-gradient);
+}
+.novidades-topo {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    margin-bottom: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color);
+}
+.novidades-topo h2 { margin-bottom: 4px; }
+.novidades-topo p { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+.novidades-selo {
+    flex-shrink: 0; padding: 5px 14px; border-radius: 30px; font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent);
+    animation: novidadePulso 2.4s ease-in-out infinite;
+}
+.novidades-grupo { margin-top: 20px; }
+.novidades-grupo h3 {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 10px;
+    font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.novidades-grupo h3::after { content: ""; flex: 1; height: 1px; background: var(--border-color); }
+.novidades-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.novidade {
+    display: flex; gap: 14px; align-items: flex-start; padding: 16px;
+    background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 14px;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.novidade:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.novidade-icone {
+    flex-shrink: 0; width: 42px; height: 42px; display: grid; place-items: center; font-size: 20px;
+    border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
+    transition: transform .3s ease;
+}
+.novidade:hover .novidade-icone { transform: scale(1.12) rotate(-6deg); }
+.novidade-texto h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.novidade-texto p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+.novidade-tag {
+    padding: 2px 8px; border-radius: 20px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; background: var(--accent); color: #fff;
+}
+@keyframes novidadePulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 101, 0, .35); } 50% { box-shadow: 0 0 0 7px rgba(255, 101, 0, 0); } }
+@supports (animation-timeline: view()) {
+    .novidade { animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@media (max-width: 768px) {
+    .novidades-grid { grid-template-columns: 1fr; }
+    .novidades-topo { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .novidades-selo { animation: none; }
+}
+.novidades-grid .novidade:last-child:nth-child(odd) { grid-column: 1 / -1; }

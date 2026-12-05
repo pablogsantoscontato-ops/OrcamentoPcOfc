@@ -141,7 +141,7 @@
                                 <td><div class="campo-detalhe">${escapeHtml(l.rgb || '-')}</div></td>
                                 <td><div class="campo-detalhe">${escapeHtml(l.cor || '-')}</div></td>
                                 <td><div class="campo-detalhe">${l.quantidade || 1}</div></td>
-                                <td><div class="campo-detalhe">R$ ${(parseFloat(l.valor) || 0).toFixed(2)}</div></td>
+                                <td><div class="campo-detalhe">R$ ${fmt2(parseFloat(l.valor) || 0)}</div></td>
                                 <td><div class="campo-detalhe">${escapeHtml(l.prioridade || '-')}</div></td>
                                 <td><div class="campo-detalhe">${escapeHtml(l.status || '-')}</div></td>
                                 <td><div class="campo-detalhe">${l.dataCompra ? new Date(l.dataCompra).toLocaleDateString('pt-BR') : '-'}</div></td>
@@ -169,19 +169,19 @@
                                 </div>
                                 <div class="resumo-item">
                                     <div class="label">Orçamento Máximo</div>
-                                    <div class="valor">R$ ${orcamento.toFixed(2)}</div>
+                                    <div class="valor">R$ ${fmt2(orcamento)}</div>
                                 </div>
                                 <div class="resumo-item">
                                     <div class="label">Total Atual</div>
-                                    <div class="valor ${total > orcamento ? 'negativo' : total <= orcamento * 0.8 ? 'positivo' : 'neutro'}">R$ ${total.toFixed(2)}</div>
+                                    <div class="valor ${total > orcamento ? 'negativo' : total <= orcamento * 0.8 ? 'positivo' : 'neutro'}">R$ ${fmt2(total)}</div>
                                 </div>
                                 <div class="resumo-item">
                                     <div class="label">Sobrou</div>
-                                    <div class="valor ${sobrou >= 0 ? 'positivo' : 'negativo'}">${sobrou >= 0 ? '✅' : '❌'} R$ ${sobrou >= 0 ? sobrou.toFixed(2) : '0,00'}</div>
+                                    <div class="valor ${sobrou >= 0 ? 'positivo' : 'negativo'}">${sobrou >= 0 ? '✅' : '❌'} R$ ${sobrou >= 0 ? fmt2(sobrou) : '0,00'}</div>
                                 </div>
                                 <div class="resumo-item">
                                     <div class="label">Passou</div>
-                                    <div class="valor ${passou > 0 ? 'negativo' : 'positivo'}">${passou > 0 ? '❌' : '✅'} R$ ${passou > 0 ? passou.toFixed(2) : '0,00'}</div>
+                                    <div class="valor ${passou > 0 ? 'negativo' : 'positivo'}">${passou > 0 ? '❌' : '✅'} R$ ${passou > 0 ? fmt2(passou) : '0,00'}</div>
                                 </div>
                             </div>
                         </div>
@@ -344,12 +344,12 @@
             texto += 'ORCAMENTO PARA PC - ITENS SELECIONADOS\n';
             texto += '='.repeat(50) + '\n\n';
             texto += `Gerado em: ${dataStr}\n\n`;
-            texto += `ORCAMENTO MAXIMO: R$ ${orcamento.toFixed(2)}\n`;
-            texto += `TOTAL SELECIONADO: R$ ${totalSelecionado.toFixed(2)}\n`;
+            texto += `ORCAMENTO MAXIMO: R$ ${fmt2(orcamento)}\n`;
+            texto += `TOTAL SELECIONADO: R$ ${fmt2(totalSelecionado)}\n`;
             if (sobrou >= 0) {
-                texto += `SOBROU: R$ ${sobrou.toFixed(2)}\n`;
+                texto += `SOBROU: R$ ${fmt2(sobrou)}\n`;
             } else {
-                texto += `PASSOU: R$ ${passou.toFixed(2)}\n`;
+                texto += `PASSOU: R$ ${fmt2(passou)}\n`;
             }
             texto += `TOTAL DE ITENS: ${selecionados.length}\n`;
             texto += '\n';
@@ -375,8 +375,8 @@
                     texto += `      RGB: ${l.rgb || '—'}\n`;
                     texto += `      Cor: ${l.cor || '—'}\n`;
                     texto += `      Quantidade: ${qtd}\n`;
-                    texto += `      Valor unitario: R$ ${valor.toFixed(2)}\n`;
-                    texto += `      Subtotal: R$ ${subtotal.toFixed(2)}\n`;
+                    texto += `      Valor unitario: R$ ${fmt2(valor)}\n`;
+                    texto += `      Subtotal: R$ ${fmt2(subtotal)}\n`;
                     texto += `      Prioridade: ${l.prioridade || '—'}\n`;
                     texto += `      Status: ${l.status || '—'}\n`;
                     texto += `      Data Compra: ${l.dataCompra || '—'}\n`;
@@ -388,7 +388,6 @@
 
             texto += '-'.repeat(50) + '\n';
             texto += 'Orcamento PC v1.0 - Todos os dados sao locais\n';
-            texto += 'Feito por Pablo Gonçalves Santos\n';
 
             return texto;
         }
@@ -398,8 +397,6 @@
 
             let textoFormatado = texto.replace(/(Link: )(https?:\/\/[^\s]+)/g, '$1<span class="link-destaque">$2</span>');
             textoFormatado = textoFormatado.replace(/(\[(\d+)\])/g, '<span class="num-destaque">$1</span>');
-            textoFormatado = textoFormatado.replace(/(Feito por Pablo Gonçalves Santos)/g,
-                '<span class="credito-destaque">$1</span>');
             textoFormatado = textoFormatado.replace(/\n/g, '<br>');
             textoFormatado = textoFormatado.replace(/ /g, '&nbsp;');
 
@@ -569,18 +566,18 @@
                 y += 14;
 
                 doc.setFont('helvetica', 'bold');
-                doc.text(`ORCAMENTO MAXIMO: R$ ${orcamento.toFixed(2)}`, margin, y);
+                doc.text(`ORCAMENTO MAXIMO: R$ ${fmt2(orcamento)}`, margin, y);
                 y += 14;
-                doc.text(`TOTAL SELECIONADO: R$ ${totalSelecionado.toFixed(2)}`, margin, y);
+                doc.text(`TOTAL SELECIONADO: R$ ${fmt2(totalSelecionado)}`, margin, y);
                 y += 14;
                 doc.setFont('helvetica', 'normal');
 
                 if (sobrou >= 0) {
                     doc.setTextColor(0, 128, 0);
-                    doc.text(`SOBROU: R$ ${sobrou.toFixed(2)}`, margin, y);
+                    doc.text(`SOBROU: R$ ${fmt2(sobrou)}`, margin, y);
                 } else {
                     doc.setTextColor(220, 38, 38);
-                    doc.text(`PASSOU: R$ ${passou.toFixed(2)}`, margin, y);
+                    doc.text(`PASSOU: R$ ${fmt2(passou)}`, margin, y);
                 }
                 doc.setTextColor(0, 0, 0);
                 y += 14;
@@ -655,8 +652,8 @@
                             `      RGB: ${l.rgb || '—'}`,
                             `      Cor: ${l.cor || '—'}`,
                             `      Quantidade: ${qtd}`,
-                            `      Valor unitario: R$ ${valor.toFixed(2)}`,
-                            `      Subtotal: R$ ${subtotal.toFixed(2)}`,
+                            `      Valor unitario: R$ ${fmt2(valor)}`,
+                            `      Subtotal: R$ ${fmt2(subtotal)}`,
                             `      Prioridade: ${l.prioridade || '—'}`,
                             `      Status: ${l.status || '—'}`,
                             `      Data Compra: ${l.dataCompra || '—'}`,
@@ -682,10 +679,6 @@
                 doc.setFont('helvetica', 'italic');
                 doc.text('Orcamento PC v1.0 - Todos os dados sao locais', pageWidth / 2, y, { align: 'center' });
                 y += 14;
-                doc.setFont('helvetica', 'bold');
-                doc.setTextColor(0, 100, 255);
-                doc.text('Feito por Pablo Gonçalves Santos', pageWidth / 2, y, { align: 'center' });
-                doc.setTextColor(0, 0, 0);
 
                 doc.save('orcamento_pc_itens_selecionados.pdf');
                 showToast('✅', `PDF exportado com ${selecionados.length} itens!`);
@@ -697,7 +690,7 @@
         }
 
         function voltarIndex() {
-            window.location.href = 'index.html';
+            (window.irParaPagina || function (u) { window.location.href = u; })('index.html');
         }
 
         // ============================================================
