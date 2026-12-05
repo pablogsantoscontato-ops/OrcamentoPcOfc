@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Orçamento PC · Histórico</title>
-    <link rel="stylesheet" href="css/historico.css" />
+    <title>Orçamento PC · Detalhes</title>
+    <link rel="stylesheet" href="css/detalhes.css" />
     <link rel="stylesheet" href="css/tema.css" />
+    <script src="js/transicao.js"></script>
+    <script src="js/moeda.js"></script>
 </head>
 <body>
 
@@ -29,8 +31,8 @@
                     </button>
                     <div class="nav-menu" id="navMenu">
                         <a href="index.html"><span>🏠</span> Início</a>
-                        <a href="detalhes.html"><span>📄</span> Detalhes</a>
-                        <a href="historico.html" class="active"><span>📜</span> Histórico</a>
+                        <a href="detalhes.html" class="active"><span>📄</span> Detalhes</a>
+                        <a href="historico.html"><span>📜</span> Histórico</a>
                         <a href="notas.html"><span>📝</span> Notas <span class="badge primary">Novo</span></a>
                         <a href="sobre.html"><span>ℹ️</span> Sobre</a>
                         <a href="contato.html"><span>📧</span> Contato</a>
@@ -41,24 +43,21 @@
 
         <!-- BANNER -->
         <div class="welcome-banner">
-            <h1>📜 Histórico de Orçamentos</h1>
-            <p>Visualize, recupere e gerencie todos os orçamentos salvos do seu PC.</p>
+            <h1>📄 Detalhes do Orçamento</h1>
+            <p>Visualize, gerencie e exporte todos os componentes da sua build com facilidade.</p>
             <div class="badge-group">
-                <span class="badge">📊 Análise histórica</span>
-                <span class="badge">🔄 Recuperação rápida</span>
+                <span class="badge">📊 Análise completa</span>
+                <span class="badge">📄 Exportação PDF/TXT</span>
                 <span class="badge">🔒 Dados locais</span>
-            </div>
-            <div class="author-credit">
-                Feito por <strong>Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
             </div>
         </div>
 
         <!-- CARD PRINCIPAL -->
         <div class="card">
             <div class="card-header">
-                <h2>📋 Orçamentos Salvos</h2>
+                <h2>📋 Componentes do PC</h2>
                 <div>
-                    <span class="badge" id="totalHistorico">0 orçamentos</span>
+                    <span class="badge" id="dataOrcamento">Carregando...</span>
                     <span class="badge-selecionados" id="selecionadosCount">0 selecionados</span>
                 </div>
             </div>
@@ -71,38 +70,20 @@
                         <span id="toggleTexto">Marcar Todos</span>
                     </button>
                     <button class="btn btn-danger" onclick="excluirSelecionados()">🗑️ Excluir Selecionados</button>
-                    <button class="btn btn-warning" onclick="limparHistorico()">🗑️ Limpar Tudo</button>
+                    <button class="btn btn-warning" onclick="limparTabela()">🗑️ Limpar Tudo</button>
                 </div>
                 <div class="btn-group">
                     <button class="btn btn-success" onclick="exportarPDF()">📄 Exportar PDF</button>
-                    <button class="btn btn-primary" onclick="gerarTextoExportacao()">📝 Gerar Texto</button>
-                    <button class="btn btn-recuperar" onclick="recuperarSelecionado()">🔄 Recuperar</button>
+                    <button class="btn btn-primary" onclick="gerarTextoExportacao()">📝 Gerar Orçamento</button>
+                    <button class="btn btn-outline" onclick="voltarIndex()">⬅️ Voltar</button>
                 </div>
             </div>
 
-            <div id="conteudoHistorico">
+            <div id="conteudoDetalhes">
                 <!-- Renderizado pelo JavaScript -->
             </div>
         </div>
 
-        <!-- CRÉDITOS -->
-        <div class="creditos">
-            Feito por <strong>Pablo Gonçalves Santos</strong> com ajuda do <strong>DeepSeek</strong> 🚀
-        </div>
-
-    </div>
-
-    <!-- MODAL DE VISUALIZAÇÃO -->
-    <div class="modal-overlay" id="modalVisualizar">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modalTitulo">📄 Detalhes do Orçamento</h2>
-                <button class="modal-close" onclick="fecharModal()">✕</button>
-            </div>
-            <div class="modal-body" id="modalBody">
-                <!-- Conteúdo renderizado pelo JavaScript -->
-            </div>
-        </div>
     </div>
 
     <!-- TOAST -->
@@ -111,7 +92,7 @@
         <span class="msg" id="toastMsg">Pronto!</span>
     </div>
 
-    <script src="js/historico.js"></script>
+    <script src="js/detalhes.js"></script>
 
 </body>
 </html>

@@ -123,7 +123,6 @@
             output += texto + '\n\n';
             output += '-'.repeat(50) + '\n';
             output += 'Orcamento PC v1.0 - Todos os dados sao locais\n';
-            output += 'Feito por Pablo Gonçalves Santos\n';
 
             mostrarTextoExportacao(output);
             showToast('📝', 'Texto gerado com sucesso!');
@@ -134,8 +133,6 @@
 
             let textoFormatado = texto.replace(/\n/g, '<br>');
             textoFormatado = textoFormatado.replace(/ /g, '&nbsp;');
-            textoFormatado = textoFormatado.replace(/(Feito por Pablo Gonçalves Santos)/g,
-                '<span class="credito-destaque">$1</span>');
 
             let html = `
                         <div style="margin-top: 16px;">
@@ -311,10 +308,6 @@
                 doc.setFont('helvetica', 'italic');
                 doc.text('Orcamento PC v1.0 - Todos os dados sao locais', pageWidth / 2, y, { align: 'center' });
                 y += 14;
-                doc.setFont('helvetica', 'bold');
-                doc.setTextColor(0, 100, 255);
-                doc.text('Feito por Pablo Gonçalves Santos', pageWidth / 2, y, { align: 'center' });
-                doc.setTextColor(0, 0, 0);
 
                 doc.save('minhas_notas.pdf');
                 showToast('✅', 'PDF exportado com sucesso!');

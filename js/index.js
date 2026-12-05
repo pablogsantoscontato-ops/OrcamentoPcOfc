@@ -2,6 +2,31 @@
         // FUNÇÕES DE FORMATAÇÃO DE MOEDA (LEVES E RÁPIDAS)
         // ============================================================
 
+        // Limites para evitar valores absurdos que quebrem o sistema
+        const MAX_PRECO = 99999.99;       // por peça
+        const MAX_ORCAMENTO = 999999.99;  // orçamento máximo
+        const MAX_QUANTIDADE = 99;
+
+        // Limite de caracteres por campo (com folga para uso real)
+        const LIMITES_TEXTO = {
+            modelo: 100,
+            garantia: 30,
+            link: 500,
+            rgb: 30,
+            cor: 30,
+            status: 30,
+            observacoes: 200
+        };
+
+        function limiteDoCampo(input) {
+            return input.id === 'orcamentoMaximo' ? MAX_ORCAMENTO : MAX_PRECO;
+        }
+
+        // Arredonda para centavos (evita erros de ponto flutuante como 0.1+0.2 = 0.30000000000000004)
+        function centavos(n) {
+            return Math.round(((Number(n) || 0) + Number.EPSILON) * 100) / 100;
+        }
+
         function parseMoedaBRL(valor) {
             if (!valor) return 0;
             let limpo = valor.toString().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
@@ -10,36 +35,72 @@
 
         function formatarMoedaBRL(valor) {
             if (isNaN(valor) || valor === 0) return 'R$ 0,00';
-            let negativo = valor < 0;
-            let abs = Math.abs(valor);
-            let str = abs.toFixed(2).replace('.', ',');
-            let partes = str.split(',');
-            let inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-            return (negativo ? '- ' : '') + 'R$ ' + inteiro + ',' + partes[1];
+            const centavos = Math.round(Math.abs(valor) * 100 + 1e-9);
+            const inteiro = String(Math.floor(centavos / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            const dec = String(centavos % 100).padStart(2, '0');
+            return (valor < 0 && centavos > 0 ? '- ' : '') + 'R$ ' + inteiro + ',' + dec;
+        }
+
+        // Máscara ao vivo: "4000" vira "R$ 4.000", "4000,5" vira "R$ 4.000,5" (centavos completam ao sair do campo).
+        // Mantém o cursor no lugar certo e não perde nenhum dígito digitado.
+        function aplicarMascaraMoeda(input) {
+            const bruto = input.value;
+            const cursor = input.selectionStart == null ? bruto.length : input.selectionStart;
+            const simbolosAntes = bruto.slice(0, cursor).replace(/[^\d,]/g, '').length;
+
+            let limpo = bruto.replace(/[^\d,]/g, '');
+            const posVirgula = limpo.indexOf(',');
+            let inteiro = posVirgula === -1 ? limpo : limpo.slice(0, posVirgula);
+            let decimal = posVirgula === -1 ? null : limpo.slice(posVirgula + 1).replace(/,/g, '').slice(0, 2);
+
+            inteiro = inteiro.replace(/^0+(?=\d)/, '');
+            if (inteiro === '' && decimal === null) {
+                input.value = '';
+                return;
+            }
+            if (inteiro === '') inteiro = '0';
+            const inteiroFmt = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            const formatado = 'R$ ' + inteiroFmt + (decimal === null ? '' : ',' + decimal);
+
+            // bloqueia valores acima do limite (volta ao último valor válido)
+            const numero = parseFloat(inteiro + '.' + (decimal || '0')) || 0;
+            const maximo = limiteDoCampo(input);
+            if (numero > maximo) {
+                input.value = input.dataset.ultimo || '';
+                const pos = Math.min(Math.max(cursor - 1, 0), input.value.length);
+                try { input.setSelectionRange(pos, pos); } catch (e) {}
+                showToast('⚠️', `Valor máximo permitido: ${formatarMoedaBRL(maximo)}`);
+                return;
+            }
+            input.dataset.ultimo = formatado;
+            input.value = formatado;
+
+            // reposiciona o cursor
+            let contados = 0, novaPos = formatado.length;
+            if (simbolosAntes === 0) {
+                novaPos = formatado.indexOf(inteiroFmt.charAt(0));
+            } else {
+                for (let i = 0; i < formatado.length; i++) {
+                    if (/[\d,]/.test(formatado[i]) && i >= 3) contados++;
+                    if (contados === simbolosAntes) { novaPos = i + 1; break; }
+                }
+            }
+            try { input.setSelectionRange(novaPos, novaPos); } catch (e) {}
+        }
+
+        // Ao sair do campo, completa os centavos (R$ 4.000 -> R$ 4.000,00)
+        function finalizarMoeda(input) {
+            const valor = getValorMoeda(input);
+            input.value = input.value.trim() === '' ? '' : formatarMoedaBRL(valor);
+            if (input.id === 'orcamentoMaximo') {
+                atualizarResumo();
+            } else {
+                formatarValorCampo(input, true);
+            }
         }
 
         function formatarMoeda(input) {
-            let valor = input.value;
-            valor = valor.replace(/[^\d,]/g, '');
-            if (valor === '') {
-                input.value = '';
-                atualizarResumo();
-                return;
-            }
-            if (!valor.includes(',')) {
-                valor = valor + ',00';
-            }
-            let partes = valor.split(',');
-            let inteiro = partes[0];
-            let decimal = partes[1] || '00';
-            decimal = decimal.substring(0, 2);
-            if (decimal.length < 2) {
-                decimal = decimal.padEnd(2, '0');
-            }
-            inteiro = inteiro.replace(/^0+/, '');
-            if (inteiro === '') inteiro = '0';
-            inteiro = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-            input.value = 'R$ ' + inteiro + ',' + decimal;
+            aplicarMascaraMoeda(input);
             atualizarResumo();
         }
 
@@ -49,50 +110,22 @@
             return parseFloat(valor) || 0;
         }
 
-        function formatarValorCampo(input) {
-            let valor = input.value;
-            valor = valor.replace(/[^\d,]/g, '');
-            if (valor === '') {
-                input.value = '';
-                const id = parseInt(input.dataset.id);
-                const linha = linhas.find(l => l.id === id);
-                if (linha) {
-                    linha.valor = 0;
-                    salvarDados();
-                    atualizarResumo();
-                }
-                return;
-            }
-            if (!valor.includes(',')) {
-                valor = valor + ',00';
-            }
-            let partes = valor.split(',');
-            let inteiro = partes[0];
-            let decimal = partes[1] || '00';
-            decimal = decimal.substring(0, 2);
-            if (decimal.length < 2) {
-                decimal = decimal.padEnd(2, '0');
-            }
-            inteiro = inteiro.replace(/^0+/, '');
-            if (inteiro === '') inteiro = '0';
-            inteiro = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-            const valorFormatado = 'R$ ' + inteiro + ',' + decimal;
-            input.value = valorFormatado;
+        function formatarValorCampo(input, semMascara) {
+            if (!semMascara) aplicarMascaraMoeda(input);
             const id = parseInt(input.dataset.id);
             const linha = linhas.find(l => l.id === id);
-            if (linha) {
-                let numStr = inteiro.replace(/\./g, '') + '.' + decimal;
-                linha.valor = parseFloat(numStr) || 0;
-                if (camposInvalidos[id] && camposInvalidos[id]['valor']) {
-                    delete camposInvalidos[id]['valor'];
-                    if (Object.keys(camposInvalidos[id]).length === 0) {
-                        delete camposInvalidos[id];
-                    }
-                    input.classList.remove('invalido');
+            if (!linha) return;
+
+            linha.valor = centavos(getValorMoeda(input));
+            if (camposInvalidos[id] && camposInvalidos[id]['valor'] && linha.valor > 0) {
+                delete camposInvalidos[id]['valor'];
+                if (Object.keys(camposInvalidos[id]).length === 0) {
+                    delete camposInvalidos[id];
                 }
-                salvarDados();
-                atualizarResumo();
+                input.classList.remove('invalido');
             }
+            salvarDados();
+            atualizarResumo();
         }
 
         // ============================================================
@@ -147,7 +180,7 @@
             'Comprado', 'Instalado', 'Testado', 'Troca/Upgrade futuro',
             'Cancelado', 'Planejando', 'Pronto'
         ];
-        const compativelOpcoes = ['Sim', 'Não'];
+        const compativelOpcoes = ['Sim', 'Não', 'Analisar com IA'];
 
         // ============================================================
         // ESTADO
@@ -163,6 +196,13 @@
             if (saved) {
                 try {
                     linhas = JSON.parse(saved);
+                    linhas.forEach(l => {
+                        if ((parseFloat(l.valor) || 0) > MAX_PRECO) l.valor = MAX_PRECO;
+                        if ((parseInt(l.quantidade) || 1) > MAX_QUANTIDADE) l.quantidade = MAX_QUANTIDADE;
+                        Object.keys(LIMITES_TEXTO).forEach(c => {
+                            if (typeof l[c] === 'string' && l[c].length > LIMITES_TEXTO[c]) l[c] = l[c].slice(0, LIMITES_TEXTO[c]);
+                        });
+                    });
                     contadorId = linhas.reduce((max, l) => Math.max(max, l.id || 0), 0) + 1;
                     return true;
                 } catch (e) {
@@ -213,11 +253,11 @@
                             </td>
                             <td>${categoriaSelect(linha.categoria, linha.id, inv.categoria)}</td>
                             <td>${marcaSelect(linha.marca, linha.id, inv.marca)}</td>
-                            <td>${campoTexto(linha.modelo, linha.id, 'modelo', 'Ex: Ryzen 5 5600', inv.modelo, 100)}</td>
+                            <td>${campoTexto(linha.modelo, linha.id, 'modelo', 'Ex: Ryzen 5 5600', inv.modelo, LIMITES_TEXTO.modelo)}</td>
                             <td>${compatibilidadeSelect(linha.compatibilidade, linha.id, inv.compatibilidade)}</td>
-                            <td>${campoTexto(linha.garantia, linha.id, 'garantia', 'Ex: 12 meses', false, 50)}</td>
+                            <td>${campoTexto(linha.garantia, linha.id, 'garantia', 'Ex: 12 meses', false, LIMITES_TEXTO.garantia)}</td>
                             <td>${lojaSelect(linha.loja, linha.id, inv.loja)}</td>
-                            <td>${campoTexto(linha.link, linha.id, 'link', 'https://...', false, 200)}</td>
+                            <td>${campoTexto(linha.link, linha.id, 'link', 'https://...', false, LIMITES_TEXTO.link)}</td>
                             <td>${rgbSelect(linha.rgb, linha.id, false)}</td>
                             <td>${corSelect(linha.cor, linha.id, false)}</td>
                             <td>${campoNumero(linha.quantidade, linha.id, 'quantidade', inv.quantidade)}</td>
@@ -225,7 +265,7 @@
                             <td>${prioridadeSelect(linha.prioridade, linha.id, false)}</td>
                             <td>${statusSelect(linha.status, linha.id, false)}</td>
                             <td>${campoData(linha.dataCompra, linha.id)}</td>
-                            <td>${campoTexto(linha.observacoes, linha.id, 'observacoes', 'Obs...', false, 300)}</td>
+                            <td>${campoTexto(linha.observacoes, linha.id, 'observacoes', 'Obs...', false, LIMITES_TEXTO.observacoes)}</td>
                             <td>${compativelSelect(linha.compativel, linha.id)}</td>
                             <td>
                                 <div class="row-actions">
@@ -267,15 +307,15 @@
             const width = campo === 'quantidade' ? '60px' : '80px';
             return `<input type="number" value="${val}" data-id="${id}" data-campo="${campo}" 
                         oninput="atualizarCampoNumero(${id}, '${campo}', this.value)" 
-                        min="${min}" step="${step}" style="width:${width};" class="${classe}" />`;
+                        min="${min}" ${campo === 'quantidade' ? `max="${MAX_QUANTIDADE}"` : ''} step="${step}" style="width:${width};" class="${classe}" />`;
         }
 
         function campoValor(valor, id, invalido) {
             const classe = invalido ? 'invalido' : '';
             const val = valor || 0;
-            return `<input type="text" value="${formatarMoedaBRL(val)}" data-id="${id}" data-campo="valor" 
-                        oninput="formatarValorCampo(this)" 
-                        placeholder="Ex: R$ 1.500,00" style="width:80px;" class="${classe} input-money" />`;
+            return `<input type="text" inputmode="decimal" autocomplete="off" value="${val ? formatarMoedaBRL(val) : ''}" data-id="${id}" data-campo="valor" 
+                        oninput="formatarValorCampo(this)" onblur="finalizarMoeda(this)" 
+                        placeholder="R$ 0,00" style="width:110px;" class="${classe} input-money" />`;
         }
 
         function campoData(valor, id) {
@@ -293,6 +333,7 @@
                                data-id="${id}" data-campo="${campo}" 
                                oninput="atualizarCampo(${id}, '${campo}', this.value)" 
                                placeholder="${placeholder || 'Digite ou selecione...'}" 
+                               ${LIMITES_TEXTO[campo] ? `maxlength="${LIMITES_TEXTO[campo]}"` : ''} 
                                class="${classe}" />
                         <datalist id="${listId}">
                 `;
@@ -340,7 +381,8 @@
             html += `<option value="">Selecione...</option>`;
             compativelOpcoes.forEach(op => {
                 const selected = op === valor ? 'selected' : '';
-                html += `<option value="${escapeHtml(op)}" ${selected}>${escapeHtml(op)}</option>`;
+                const rotulo = op === 'Analisar com IA' ? '🤖 ' + op : op;
+                html += `<option value="${escapeHtml(op)}" ${selected}>${escapeHtml(rotulo)}</option>`;
             });
             html += `</select>`;
             return html;
@@ -523,8 +565,14 @@
         function atualizarCampoNumero(id, campo, valor) {
             const linha = linhas.find(l => l.id === id);
             if (linha) {
-                const num = parseFloat(valor);
-                linha[campo] = (campo === 'quantidade' ? (num > 0 ? num : 1) : (num >= 0 ? num : 0));
+                let num = parseFloat(valor);
+                if (campo === 'quantidade' && num > MAX_QUANTIDADE) {
+                    num = MAX_QUANTIDADE;
+                    const campoQtd = document.querySelector(`input[data-id="${id}"][data-campo="quantidade"]`);
+                    if (campoQtd) campoQtd.value = MAX_QUANTIDADE;
+                    showToast('⚠️', `Quantidade máxima permitida: ${MAX_QUANTIDADE}`);
+                }
+                linha[campo] = (campo === 'quantidade' ? (num > 0 ? Math.floor(num) : 1) : (num >= 0 ? num : 0));
                 if (camposInvalidos[id] && camposInvalidos[id][campo]) {
                     delete camposInvalidos[id][campo];
                     if (Object.keys(camposInvalidos[id]).length === 0) {
@@ -617,15 +665,23 @@
         // ============================================================
 
         function atualizarResumo() {
-            const total = linhas.reduce((sum, l) => sum + (parseFloat(l.valor) || 0) * (parseInt(l.quantidade) || 1), 0);
+            const selecionadas = linhas.filter(l => l.selecionado);
+            const base = selecionadas.length > 0 ? selecionadas : linhas;
+            const total = centavos(base.reduce((sum, l) => sum + centavos((parseFloat(l.valor) || 0) * (parseInt(l.quantidade) || 1)), 0));
+            const labelTotal = document.getElementById('totalAtualLabel');
+            if (labelTotal) {
+                labelTotal.textContent = selecionadas.length > 0
+                    ? `💰 Total Atual · ${selecionadas.length} selecionado${selecionadas.length > 1 ? 's' : ''}`
+                    : '💰 Total Atual';
+            }
             const inputOrcamento = document.getElementById('orcamentoMaximo');
-            const orcamento = getValorMoeda(inputOrcamento);
+            const orcamento = centavos(getValorMoeda(inputOrcamento));
 
             document.getElementById('totalAtual').textContent = formatarMoedaBRL(total);
             document.getElementById('orcamentoMaximoDisplay').textContent = formatarMoedaBRL(orcamento);
 
-            const sobrou = orcamento - total;
-            const passou = total - orcamento;
+            const sobrou = centavos(orcamento - total);
+            const passou = centavos(total - orcamento);
 
             const sobrouEl = document.getElementById('sobrou');
             const passouEl = document.getElementById('passou');
@@ -695,12 +751,12 @@
             });
 
             const inputOrcamento = document.getElementById('orcamentoMaximo');
-            const orcamento = getValorMoeda(inputOrcamento);
+            const orcamento = centavos(getValorMoeda(inputOrcamento));
 
             const dados = {
                 linhas: selecionados,
                 orcamentoMaximo: orcamento,
-                total: selecionados.reduce((sum, l) => sum + (parseFloat(l.valor) || 0) * (parseInt(l.quantidade) || 1), 0),
+                total: centavos(selecionados.reduce((sum, l) => sum + centavos((parseFloat(l.valor) || 0) * (parseInt(l.quantidade) || 1)), 0)),
                 data: new Date().toISOString()
             };
 
@@ -717,7 +773,7 @@
             showToast('✅', `${selecionados.length} item(ns) enviado(s) para Detalhes!`);
 
             setTimeout(() => {
-                window.location.href = 'detalhes.html';
+                (window.irParaPagina || function (u) { window.location.href = u; })('detalhes.html');
             }, 800);
         }
 
@@ -833,6 +889,11 @@
         const orcamentoInput = document.getElementById('orcamentoMaximo');
         orcamentoInput.value = '';
         orcamentoInput.placeholder = 'Ex: R$ 3.000,00';
+
+        document.addEventListener('focusin', (e) => {
+            const el = e.target;
+            if (el && el.matches && el.matches('.input-money, #orcamentoMaximo')) el.dataset.ultimo = el.value;
+        });
 
         console.log('🚀 index.html carregado');
         console.log(`📊 ${linhas.length} linhas carregadas`);

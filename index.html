@@ -6,6 +6,7 @@
     <title>Orçamento PC · Início</title>
     <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/tema.css" />
+    <script src="js/transicao.js"></script>
 </head>
 <body>
 
@@ -47,9 +48,6 @@
                 <span class="badge">🛠️ 20+ categorias</span>
                 <span class="badge">📊 Controle financeiro</span>
                 <span class="badge">🔒 Dados locais</span>
-            </div>
-            <div class="author-credit">
-                Feito por <strong>Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
             </div>
         </div>
 
@@ -121,7 +119,7 @@
                 <div class="orcamento-container">
                     <label>
                         💰 Orçamento Máximo:
-                        <input type="text" id="orcamentoMaximo" placeholder="Ex: R$ 3.000,00" oninput="formatarMoeda(this)" />
+                        <input type="text" id="orcamentoMaximo" placeholder="Ex: R$ 3.000,00" oninput="formatarMoeda(this)" onblur="finalizarMoeda(this)" inputmode="decimal" autocomplete="off" />
                     </label>
                     <button class="btn btn-primary" onclick="confirmarEnviar()">
                         ✅ Confirmar e enviar para Detalhes
@@ -130,7 +128,7 @@
 
                 <div class="resumo-grid" id="resumoGrid">
                     <div class="resumo-item">
-                        <div class="label">💰 Total Atual</div>
+                        <div class="label" id="totalAtualLabel">💰 Total Atual</div>
                         <div class="valor" id="totalAtual">R$ 0,00</div>
                     </div>
                     <div class="resumo-item">
@@ -147,11 +145,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- CRÉDITOS -->
-        <div class="creditos">
-            Feito por <strong>Pablo Gonçalves Santos</strong> com ajuda do <strong>DeepSeek</strong> 🚀
         </div>
 
     </div>

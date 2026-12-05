@@ -6,6 +6,7 @@
     <title>Orçamento PC · Sobre</title>
     <link rel="stylesheet" href="css/sobre.css" />
     <link rel="stylesheet" href="css/tema.css" />
+    <script src="js/transicao.js"></script>
 </head>
 <body>
 
@@ -67,6 +68,97 @@
                 otimizada com validação de dados, exportação em PDF e TXT, e histórico automático
                 de todos os orçamentos criados.
             </p>
+        </div>
+
+        <!-- NOVIDADES -->
+        <div class="card novidades">
+            <div class="novidades-topo">
+                <div>
+                    <h2>🆕 Novidades</h2>
+                    <p>As principais melhorias desta versão, organizadas por área.</p>
+                </div>
+                <span class="novidades-selo">Atualização</span>
+            </div>
+
+            <div class="novidades-grupo">
+                <h3><span>🎨</span> Experiência de uso</h3>
+                <div class="novidades-grid">
+                    <div class="novidade">
+                        <span class="novidade-icone">🎨</span>
+                        <div class="novidade-texto">
+                            <h4>Novo design e animações <span class="novidade-tag">Novo</span></h4>
+                            <p>Interface renovada com identidade visual em laranja, animações suaves de entrada e elementos que respondem ao passar o mouse.</p>
+                        </div>
+                    </div>
+                    <div class="novidade">
+                        <span class="novidade-icone">🔄</span>
+                        <div class="novidade-texto">
+                            <h4>Transição entre páginas <span class="novidade-tag">Novo</span></h4>
+                            <p>A navegação agora usa um efeito discreto de esmaecimento, simples, profissional e adaptado a qualquer tamanho de tela.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="novidades-grupo">
+                <h3><span>📊</span> Valores e cálculos</h3>
+                <div class="novidades-grid">
+                    <div class="novidade">
+                        <span class="novidade-icone">💰</span>
+                        <div class="novidade-texto">
+                            <h4>Campos de valor em tempo real <span class="novidade-tag">Novo</span></h4>
+                            <p>A digitação é formatada em reais enquanto você escreve, com separador de milhar, e o cursor permanece no lugar correto.</p>
+                        </div>
+                    </div>
+                    <div class="novidade">
+                        <span class="novidade-icone">📊</span>
+                        <div class="novidade-texto">
+                            <h4>Resumo sempre atualizado <span class="novidade-tag">Novo</span></h4>
+                            <p>Total Atual, Orçamento Máximo, Sobrou e Passou são recalculados a cada tecla. Ao marcar itens, o total considera apenas os selecionados.</p>
+                        </div>
+                    </div>
+                    <div class="novidade">
+                        <span class="novidade-icone">🧮</span>
+                        <div class="novidade-texto">
+                            <h4>Precisão em centavos <span class="novidade-tag">Novo</span></h4>
+                            <p>Todos os cálculos são arredondados em centavos, eliminando diferenças de ponto flutuante nos totais e na comparação com o orçamento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="novidades-grupo">
+                <h3><span>🛡️</span> Proteção e padronização</h3>
+                <div class="novidades-grid">
+                    <div class="novidade">
+                        <span class="novidade-icone">🛡️</span>
+                        <div class="novidade-texto">
+                            <h4>Limites de valores <span class="novidade-tag">Novo</span></h4>
+                            <p>Preço por peça até R$ 99.999,99, orçamento máximo até R$ 999.999,99 e quantidade até 99 unidades, evitando entradas irreais.</p>
+                        </div>
+                    </div>
+                    <div class="novidade">
+                        <span class="novidade-icone">✂️</span>
+                        <div class="novidade-texto">
+                            <h4>Limites de texto <span class="novidade-tag">Novo</span></h4>
+                            <p>Link com até 500 caracteres, garantia, RGB, cor e status com até 30 e observações com até 200, sempre com folga para uso real.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="novidades-grupo">
+                <h3><span>🧩</span> Compatibilidade</h3>
+                <div class="novidades-grid">
+                    <div class="novidade">
+                        <span class="novidade-icone">🤖</span>
+                        <div class="novidade-texto">
+                            <h4>Opção “Analisar com IA” <span class="novidade-tag">Novo</span></h4>
+                            <p>No campo Compatível, é possível sinalizar as peças que serão analisadas por IA. A marcação aparece nos detalhes, no histórico e nas exportações.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- PÁGINAS DO SISTEMA -->
@@ -323,10 +415,10 @@
                     Feito por <strong>Pablo Gonçalves Santos</strong>
                 </p>
                 <p style="font-size:15px; color:var(--text-muted);">
-                    com a poderosa ajuda do <strong style="color:var(--accent);">DeepSeek</strong> 🚀
+                    com a poderosa ajuda do <strong style="color:var(--accent);">Claude</strong> e do <strong style="color:var(--accent);">DeepSeek</strong> 🚀
                 </p>
                 <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-                    <span class="badge-tech primary">🧠 IA Assistente</span>
+                    <span class="badge-tech primary">🧠 Claude + DeepSeek</span>
                     <span class="badge-tech">🎨 Design Moderno</span>
                     <span class="badge-tech">⚡ Código Limpo</span>
                     <span class="badge-tech">🚀 Performance</span>
@@ -351,7 +443,7 @@
 
         <!-- FOOTER -->
         <div class="footer">
-            Feito por <strong>Pablo Gonçalves Santos</strong> com 🧠 DeepSeek
+            Feito por <strong>Pablo Gonçalves Santos</strong>, <strong>Claude</strong> e <strong>DeepSeek</strong>
         </div>
 
     </div>
