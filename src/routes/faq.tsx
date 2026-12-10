@@ -158,6 +158,9 @@ export const Route = createFileRoute("/faq")({
 function FaqPage() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("Tudo");
+  const [verPedido, setVerPedido] = useState(false);
+  const [pedidoCopiado, setPedidoCopiado] = useState(false);
+  const [pedidoErro, setPedidoErro] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   // Aceita ?q=termo no endereço
@@ -262,7 +265,52 @@ function FaqPage() {
                   <MessageCircle className="h-4 w-4" />
                   Pedir um tour ao Atlas
                 </Button>
+                <Button
+                  variant="ghost"
+                  className="pc-btn pc-btn-outline"
+                  aria-expanded={verPedido}
+                  aria-controls="faq-pedido-ia"
+                  onClick={() => setVerPedido((v) => !v)}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  {verPedido ? "Ocultar pedido para IA" : "Ver pedido para IA"}
+                </Button>
               </div>
+              {verPedido && (
+                <div id="faq-pedido-ia" className="faq-pedido-ia">
+                  <div className="faq-pedido-ia-topo">
+                    <strong>Pedido pronto para colar na IA</strong>
+                    <Button
+                      variant="ghost"
+                      className="pc-btn pc-btn-accent"
+                      onClick={async () => {
+                        try {
+                          await copiarTexto(EXTERNAL_AI_PROMPT);
+                          setPedidoCopiado(true);
+                          setPedidoErro(false);
+                          window.setTimeout(() => setPedidoCopiado(false), 2500);
+                        } catch {
+                          setPedidoErro(true);
+                        }
+                      }}
+                    >
+                      {pedidoCopiado ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                      {pedidoCopiado ? "Pedido copiado!" : "Copiar pedido"}
+                    </Button>
+                  </div>
+                  <p className="faq-pedido-ia-dica">
+                    Cole na IA que preferir (ChatGPT, Gemini, Copilot…) junto com o PDF do seu
+                    orçamento. Ela testa compatibilidade, energia e espaço e alerta gargalos. Para
+                    um pedido já com as suas peças, peça ao Atlas: “me dá um prompt”.
+                  </p>
+                  <pre>{EXTERNAL_AI_PROMPT}</pre>
+                  {pedidoErro && (
+                    <p role="alert">
+                      Não foi possível copiar. Selecione o texto acima e copie manualmente.
+                    </p>
+                  )}
+                </div>
+              )}
             </section>
 
             <section className="faq-secao" aria-labelledby="faq-pop">

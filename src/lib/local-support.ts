@@ -477,7 +477,7 @@ const R: Record<Intencao, (d: Dados, n: string) => string> = {
       "- Marque as peças (no Início ou em Detalhes) ou os orçamentos no Histórico.",
       "- Na barra **Exportar**, escolha o formato: **PDF** ou **TXT**.",
       "- Clique em **Visualizar** para conferir antes, ou em **Baixar PDF** / **Baixar TXT** para salvar direto.",
-      "- O ícone de copiar coloca o texto na área de transferência.",
+      "- Em Notas, o ícone de copiar coloca o texto na área de transferência.",
       "O PDF traz resumo, avisos de compatibilidade, um cartão por peça, o total e os créditos no final.",
     ].join("\n"),
   adicionar: () =>

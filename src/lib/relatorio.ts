@@ -17,7 +17,7 @@ import {
 } from "./orcamento";
 import { analisarCompat, ordenarAvisos, type NivelCompat } from "./compat";
 import {
-  EXTERNAL_AI_GUIDANCE,
+  AVISO_IA_PDF,
   PEDIDO_IA_FECHO,
   PEDIDO_IA_INTRO,
   PEDIDO_IA_ITENS,
@@ -163,7 +163,7 @@ export function blocosOrcamento(
   if (lista.some((l) => l.compativel === "Analisar com IA")) {
     blocos.push({
       t: "info",
-      linhas: [`Revisão em IA externa: ${EXTERNAL_AI_GUIDANCE}`],
+      linhas: [`Revisão em IA externa: ${AVISO_IA_PDF}`],
     });
   }
 

@@ -431,7 +431,9 @@ export function RelatorioPreview({ relatorio }: { relatorio: Relatorio }) {
               {TEXTO_IA_LINHAS.map((l, n) => (
                 <p
                   key={n}
-                  className={n === 0 || n === TEXTO_IA_LINHAS.length - 1 ? "forte" : "item"}
+                  className={
+                    n === 0 || n === TEXTO_IA_LINHAS.length - 1 ? "pv-ia-forte" : "pv-ia-item"
+                  }
                 >
                   {l}
                 </p>

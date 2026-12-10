@@ -388,7 +388,7 @@ function HistoricoPage() {
           <p className="export-ajuda">
             Marque um ou mais orçamentos, escolha PDF ou TXT e visualize ou baixe.
           </p>
-          <ExportBar montar={montarRelatorio} />
+          <ExportBar montar={montarRelatorio} semCopiar />
         </section>
       )}
 
@@ -397,7 +397,7 @@ function HistoricoPage() {
           titulo={`Orçamento — ${fmtDataHora(modalItem.data || modalItem.timestamp || Date.now())}`}
           onClose={() => setModalItem(null)}
           largo
-          rodape={<ExportBar montar={() => relatorioDoItem(modalItem)} />}
+          rodape={<ExportBar montar={() => relatorioDoItem(modalItem)} semCopiar />}
         >
           <RelatorioPreview relatorio={relatorioDoItem(modalItem)} />
         </Modal>

@@ -19,6 +19,9 @@ export const EXTERNAL_AI_PROMPT = [
   ...PEDIDO_IA_ITENS.map((t, n) => `${n + 1}. ${t}`),
   PEDIDO_IA_FECHO,
 ].join("\n");
+/** Aviso curto que vai no PDF/TXT (a explicação completa fica no FAQ). */
+export const AVISO_IA_PDF =
+  "Peças marcadas como “Analisar com IA” devem ser revisadas por uma IA externa com o pedido no final deste documento: ela testa compatibilidade, energia e espaço e alerta gargalos. Confirme as especificações oficiais antes de comprar. Mais detalhes: página FAQ do PC Orçamento.";
 export const EXTERNAL_AI_GUIDANCE =
   "‘Analisar com IA’ apenas marca o componente no PDF para revisão em uma inteligência artificial fora deste site. Exporte o PDF, anexe-o à IA que você escolher e envie o pedido de revisão abaixo. O site e o Atlas não analisam o arquivo nem aprovam a compra. Só prossiga após esclarecer incompatibilidades e dados faltantes e conferir as especificações oficiais: a resposta de uma IA pode conter erros. Ao anexar o PDF fora do site, seus dados passam a ser tratados pelo serviço escolhido; revise o arquivo antes de enviá-lo. " +
   PEDIDO_IA_RESUMO;
@@ -366,7 +369,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Exportação",
     q: "Como funciona a barra Exportar?",
-    a: "Escolha o formato (PDF ou TXT) no seletor e clique em Visualizar para conferir antes, ou em Baixar para salvar direto. O ícone de copiar coloca o texto na área de transferência. O formato escolhido fica lembrado neste navegador.",
+    a: "Escolha o formato (PDF ou TXT) no seletor e clique em Visualizar para conferir antes, ou em Baixar para salvar direto. Na página Notas, o ícone de copiar coloca o texto na área de transferência. O formato escolhido fica lembrado neste navegador.",
     keywords: ["barra exportar", "visualizar", "formato", "pdf ou txt", "baixar direto"],
   },
   {

@@ -281,6 +281,21 @@ describe("Créditos no PDF/TXT", () => {
 });
 
 describe("Atlas e prompt para IA", () => {
+  it("o aviso de IA no PDF é curto e aponta para o FAQ", () => {
+    const blocos = blocosOrcamento(
+      [
+        linha(1, {
+          categoria: "Processador",
+          modelo: "Ryzen 5 5600",
+          compativel: "Analisar com IA",
+        }),
+      ],
+      3000,
+    );
+    const txt = paraTexto({ titulo: "T", arquivo: "t", ia: true, data: new Date(), blocos });
+    expect(txt).toContain("Mais detalhes: página FAQ");
+    expect(txt).not.toContain("O site e o Atlas não analisam");
+  });
   it("o pedido manda a IA alertar gargalos mesmo com tudo compatível", () => {
     const r = responderAtlas("me dá um prompt pra IA");
     expect(r.copiar).toContain("Tudo compatível, mas com gargalo");

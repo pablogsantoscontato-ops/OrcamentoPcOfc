@@ -4058,10 +4058,10 @@
   margin-bottom: 4px;
   overflow-wrap: anywhere;
 }
-.pv-pedido-ia p.forte {
+.pv-pedido-ia p.pv-ia-forte {
   font-weight: 700;
 }
-.pv-pedido-ia p.item {
+.pv-pedido-ia p.pv-ia-item {
   padding-left: 10px;
 }
 
@@ -4172,4 +4172,66 @@
   color: var(--text-primary);
   border-radius: 8px;
   padding: 8px 12px;
+}
+
+/* Pedido para IA na prévia: cores fixas de "papel", iguais ao PDF, em qualquer tema */
+.pv-pedido-ia,
+.pv-pedido-ia p {
+  color: #111827 !important;
+  background-color: transparent;
+}
+.pv-pedido-ia {
+  background-color: #fff7ed !important;
+}
+.pv-pedido-ia .pv-pedido-ia-titulo {
+  color: #b85c1e !important;
+}
+.pv-pedido-ia p {
+  border: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-radius: 0;
+}
+.faq-pedido-ia {
+  margin-top: 14px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-brand);
+  border-radius: 10px;
+  background: var(--bg-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq-pedido-ia-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--text-primary);
+}
+.faq-pedido-ia-dica {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.faq-pedido-ia pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 14px;
+  max-height: 340px;
+  overflow: auto;
+  margin: 0;
+}
+.faq-pedido-ia [role="alert"] {
+  color: var(--danger);
+  font-size: 12.5px;
 }
