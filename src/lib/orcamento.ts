@@ -44,7 +44,7 @@ export interface ContatoMensagem {
 export const MAX_PRECO = 99999.99;
 export const MAX_ORCAMENTO = 999999.99;
 export const MAX_QUANTIDADE = 99;
-export const LIMITE_NOTAS = 3000;
+export const LIMITE_NOTAS = 4000;
 
 export const LIMITES_TEXTO: Record<string, number> = {
   modelo: 100,

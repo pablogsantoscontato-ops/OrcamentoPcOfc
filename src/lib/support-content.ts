@@ -1,10 +1,31 @@
-export const EXTERNAL_AI_PROMPT =
-  "Analise a configuração completa deste PDF, especialmente os itens marcados como ‘Analisar com IA’. Confira socket, chipset e versão de BIOS, tipo e capacidade de RAM, interfaces de armazenamento, dimensões de placa de vídeo e cooler, formato da placa-mãe e gabinete, potência e conectores da fonte. Avalie também o equilíbrio das peças para o uso pretendido e o orçamento. Consulte especificações oficiais, liste incompatibilidades, dados faltantes e possíveis ajustes. Não presuma informações que não estejam no PDF e diferencie o que foi confirmado do que ainda precisa ser verificado antes da compra.";
+/** Pedido para IA externa: direto, em tópicos, cobrindo tudo o que precisa ser testado. */
+export const PEDIDO_IA_TITULO = "Pedido para revisão por IA (copie e cole junto com este PDF)";
+export const PEDIDO_IA_INTRO =
+  "Teste a compatibilidade e o desempenho deste orçamento de PC peça por peça e responda de forma direta, em tópicos:";
+export const PEDIDO_IA_ITENS = [
+  "Compatibilidade: socket e chipset da placa-mãe com o processador (e a versão de BIOS necessária), tipo/velocidade/capacidade de memória aceitos, slots M.2 e SATA para o armazenamento.",
+  "Energia: some o consumo do processador, da placa de vídeo e do resto do sistema; diga se a potência da fonte tem folga de 30 a 40%, se a certificação e a qualidade são adequadas e se ela tem os conectores necessários (CPU 8 pinos, PCIe 8 pinos ou 12VHPWR).",
+  "Espaço e refrigeração: comprimento da placa de vídeo e altura do cooler no gabinete, formato da placa-mãe (ATX, mATX, ITX), espaço para radiador e ventilação; o cooler dá conta do TDP do processador?",
+  "Desempenho e gargalos: mesmo que tudo seja compatível, avise se alguma peça vai limitar as outras ou deixar o PC travando, lento ou com poucos FPS (processador fraco para a placa de vídeo ou o contrário, pouca memória RAM, HD no lugar de SSD, fonte ou refrigeração no limite) para o uso e a resolução informados, e diga o que trocar.",
+  "Faltando ou sobrando: peças essenciais ausentes, itens desnecessários e onde economizar sem perder desempenho.",
+];
+export const PEDIDO_IA_FECHO =
+  'Comece com um veredito curto, em uma destas formas: "Tudo compatível e equilibrado", "Tudo compatível, mas com gargalo em: ..." ou "Incompatível: ...". Separe o que está CONFIRMADO do que eu PRECISO VERIFICAR, não presuma dados que não estão no PDF e cite as especificações oficiais a conferir antes da compra.';
+/** Resumo em uma frase do que a IA faz com o pedido (usado no site, FAQ, Sobre e Atlas). */
+export const PEDIDO_IA_RESUMO =
+  "O pedido faz a IA testar a compatibilidade (socket, memória, energia, espaço) e alertar gargalos: se tudo for compatível, ela confirma isso, mas avisa quando alguma peça vai deixar o PC travando ou lento e diz o que trocar.";
+export const EXTERNAL_AI_PROMPT = [
+  PEDIDO_IA_INTRO,
+  ...PEDIDO_IA_ITENS.map((t, n) => `${n + 1}. ${t}`),
+  PEDIDO_IA_FECHO,
+].join("\n");
 export const EXTERNAL_AI_GUIDANCE =
-  "‘Analisar com IA’ apenas marca o componente no PDF para revisão em uma inteligência artificial fora deste site. Exporte o PDF, anexe-o à IA que você escolher e envie o pedido de revisão abaixo. O site e o Atlas não analisam o arquivo nem aprovam a compra. Só prossiga após esclarecer incompatibilidades e dados faltantes e conferir as especificações oficiais: a resposta de uma IA pode conter erros. Ao anexar o PDF fora do site, seus dados passam a ser tratados pelo serviço escolhido; revise o arquivo antes de enviá-lo.";
+  "‘Analisar com IA’ apenas marca o componente no PDF para revisão em uma inteligência artificial fora deste site. Exporte o PDF, anexe-o à IA que você escolher e envie o pedido de revisão abaixo. O site e o Atlas não analisam o arquivo nem aprovam a compra. Só prossiga após esclarecer incompatibilidades e dados faltantes e conferir as especificações oficiais: a resposta de uma IA pode conter erros. Ao anexar o PDF fora do site, seus dados passam a ser tratados pelo serviço escolhido; revise o arquivo antes de enviá-lo. " +
+  PEDIDO_IA_RESUMO;
 
 export const HELP_TOPICS = [
   "Tudo",
+  "Primeiros passos",
   "Orçamentos",
   "Exportação",
   "Histórico",
@@ -40,7 +61,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     ],
     topic: "Exportação",
     q: "Como baixar um PDF ou gerar um texto?",
-    a: "Marque os componentes e use os botões de exportação (no Início, em Detalhes, no Histórico e em Notas): Pré-visualizar PDF abre a prévia com o botão Baixar PDF; Baixar TXT salva um arquivo de texto com data no nome; Copiar texto copia tudo para colar onde quiser. O PDF traz resumo, cada peça em um cartão, avisos de compatibilidade e o total.",
+    a: "Marque os componentes e use a barra Exportar (no Início, em Detalhes, no Histórico e em Notas): escolha o formato PDF ou TXT, depois clique em Visualizar para ver antes ou em Baixar PDF / Baixar TXT para salvar direto. O ícone de copiar copia o texto para colar onde quiser. O PDF traz resumo, cada peça em um cartão, avisos de compatibilidade, o total e os créditos.",
   },
   {
     keywords: [
@@ -109,7 +130,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     keywords: ["nota", "notas", "anotacao", "anotacoes", "caracteres"],
     topic: "Orçamentos",
     q: "Como usar as notas?",
-    a: "A página Notas salva automaticamente seu texto neste navegador. O contador mostra quantos caracteres você usou (limite de 3.000) e fica em destaque perto do fim. Você pode pré-visualizar e baixar o PDF, baixar TXT ou copiar o texto.",
+    a: "A página Notas salva automaticamente seu texto neste navegador. O contador mostra quantos caracteres você usou (limite de 4.000) e fica em destaque perto do fim. Você pode pré-visualizar e baixar o PDF, baixar TXT ou copiar o texto.",
   },
   {
     keywords: ["escolher", "pecas", "componentes", "montagem", "montar", "gamer", "trabalho"],
@@ -201,15 +222,8 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Privacidade",
     q: "Como levar os dados para outro aparelho?",
-    a: "Não há conta nem sincronização. Abra a página Backup e clique em Exportar JSON: o arquivo guarda peças, histórico, notas e configurações. No outro aparelho, abra Backup → Importar backup, confira a prévia e escolha Substituir ou Mesclar. PDF, TXT e CSV servem para consulta e não voltam para o editor.",
-    keywords: [
-      "outro aparelho",
-      "outro computador",
-      "transferir",
-      "backup",
-      "importar",
-      "trocar celular",
-    ],
+    a: "Não há conta nem sincronização: os dados ficam apenas no navegador em que foram criados. Para consultar em outro aparelho, use o menu Exportar e baixe o PDF ou o TXT do orçamento ou das notas. Esses arquivos servem para leitura e para compartilhar; não voltam para o editor.",
+    keywords: ["outro aparelho", "outro computador", "transferir", "trocar celular"],
   },
   {
     topic: "Privacidade",
@@ -281,7 +295,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Montagem",
     q: "O que é gargalo?",
-    a: "Gargalo acontece quando uma peça limita o desempenho da outra, como um processador fraco com uma placa de vídeo muito forte. Equilibre processador e placa de vídeo para o uso (jogos, edição, trabalho) e a resolução do monitor.",
+    a: "Gargalo acontece quando uma peça limita o desempenho da outra, como um processador fraco com uma placa de vídeo muito forte. Equilibre processador e placa de vídeo para o uso (jogos, edição, trabalho) e a resolução do monitor. Peças compatíveis ainda podem ter gargalo: o pedido pronto para IA (no PDF e no Atlas) pede que ela confirme a compatibilidade e avise se o PC vai travar ou ficar lento.",
     keywords: ["gargalo", "bottleneck", "limita", "equilibrio"],
   },
   {
@@ -305,14 +319,14 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   },
   {
     topic: "Privacidade",
-    q: "Como fazer backup dos meus dados?",
-    a: "Abra a página Backup. Exportar JSON gera um arquivo completo que pode ser importado depois; PDF e TXT servem para leitura; CSV abre no Excel ou Google Planilhas. Para restaurar, use Importar backup, confira a prévia e escolha Substituir (troca tudo) ou Mesclar (junta sem duplicar). O site não envia lembretes: faça backup quando quiser.",
-    keywords: ["backup", "json", "csv", "restaurar", "importar", "exportar dados"],
+    q: "Como guardar uma cópia do meu orçamento?",
+    a: "Na barra Exportar (no Início, em Detalhes, no Histórico ou em Notas), escolha PDF ou TXT e clique em Baixar. O arquivo fica salvo no seu aparelho e pode ser enviado a quem quiser. Os dados do editor continuam apenas neste navegador.",
+    keywords: ["copia", "guardar", "salvar arquivo", "exportar dados", "backup"],
   },
   {
     topic: "Privacidade",
     q: "Como apagar todos os meus dados?",
-    a: "Na página Backup, use Apagar todos os dados e confirme duas vezes. Isso remove peças, histórico, notas, configurações e a conversa do Atlas deste navegador. Não dá para desfazer: exporte um backup antes, se quiser guardar.",
+    a: "No Início, use Limpar Tudo para apagar as peças; no Histórico, exclua os orçamentos salvos; em Notas, use Excluir; no Atlas, a lixeira apaga a conversa. Para remover tudo de uma vez, limpe os dados deste site nas configurações do navegador. Não dá para desfazer: baixe o PDF antes, se quiser guardar.",
     keywords: ["apagar tudo", "apagar dados", "resetar", "zerar", "excluir tudo"],
   },
   {
@@ -326,6 +340,76 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     q: "O site funciona sem internet?",
     a: "Depois de aberto, o site funciona no navegador: os dados ficam no seu aparelho e não há servidor nem API. Não há notificações, lembretes ou envio de e-mail. Para abrir o endereço pela primeira vez, é preciso conexão.",
     keywords: ["offline", "sem internet", "servidor", "notificacao", "lembrete"],
+  },
+  // ---- Primeiros passos e uso do site
+  {
+    topic: "Primeiros passos",
+    q: "Como usar o site? (passo a passo)",
+    a: "1) No Início, clique em Adicionar Linha e preencha cada peça: categoria, marca, modelo, compatibilidade, loja, valor e quantidade. 2) Informe o Orçamento Máximo para ver quanto sobra ou falta. 3) Marque as peças que entram na conta: o total soma só as marcadas. 4) Confira os ícones de compatibilidade na coluna # (e o painel completo em Detalhes). 5) Clique em Confirmar e enviar para Detalhes para revisar e salvar no Histórico. 6) Na barra Exportar, escolha PDF ou TXT e clique em Visualizar ou Baixar.",
+    keywords: [
+      "como usar",
+      "como uso",
+      "usar o site",
+      "passo a passo",
+      "tutorial",
+      "primeiros passos",
+      "como funciona o site",
+      "comecar a usar",
+    ],
+  },
+  {
+    topic: "Primeiros passos",
+    q: "Para que serve cada página?",
+    a: "Início: editor das peças, orçamento máximo e total. Detalhes: revisão das peças confirmadas, painel de compatibilidade com filtros e exportação. Histórico: orçamentos salvos para comparar, recuperar ou exportar. Notas: bloco de anotações com até 4.000 caracteres. FAQ: esta central de perguntas. Sobre: o que o site faz e os créditos. O Atlas, no canto da tela, responde dúvidas em qualquer página.",
+    keywords: ["paginas", "cada pagina", "navegar", "para que serve", "onde fica", "telas"],
+  },
+  {
+    topic: "Exportação",
+    q: "Como funciona a barra Exportar?",
+    a: "Escolha o formato (PDF ou TXT) no seletor e clique em Visualizar para conferir antes, ou em Baixar para salvar direto. O ícone de copiar coloca o texto na área de transferência. O formato escolhido fica lembrado neste navegador.",
+    keywords: ["barra exportar", "visualizar", "formato", "pdf ou txt", "baixar direto"],
+  },
+  {
+    topic: "Exportação",
+    q: "O que vem no PDF?",
+    a: "Cabeçalho com data, cartões de resumo (orçamento máximo, total selecionado, diferença e total de itens), avisos de compatibilidade, um cartão por peça com todos os campos e links clicáveis, o total e, no final, o rodapé com os créditos do autor. Todas as páginas trazem numeração Página X de Y.",
+    keywords: ["o que vem no pdf", "conteudo do pdf", "creditos", "rodape", "layout do pdf"],
+  },
+  {
+    topic: "Montagem",
+    q: "Como filtrar os avisos de compatibilidade?",
+    a: "Em Detalhes, o painel de compatibilidade tem filtros por nível (Atenção, Conferir, Ok), por tipo (Socket, Memória, Fonte, Cooler, Armazenamento) e um campo de busca por palavra-chave, como o modelo da peça ou AM5. O site reconhece sockets, chipsets (ex.: B550, B650, Z790), tipos de memória e potência da fonte pelo texto que você escreve.",
+    keywords: ["filtrar avisos", "filtro", "palavra chave", "chipset", "b550", "b650", "z790"],
+  },
+  {
+    topic: "Montagem",
+    q: "O que eu escrevo para a IA revisar meu PC? (prompt pronto)",
+    a: 'Peça ao Atlas: "como peço para a IA?" ou "me dá um prompt". Ele monta um pedido completo já com as suas peças, o total e o orçamento, e mostra o botão Copiar pedido para a IA. Depois é só colar no ChatGPT, Gemini, Copilot, Claude ou outra IA, completar o uso principal do PC (jogos, trabalho, estudo) e, se quiser, anexar o PDF. O pedido solicita a análise de compatibilidade, equilíbrio entre processador e placa de vídeo, peças faltando e onde economizar. Confira a resposta nas especificações oficiais: IA também erra.',
+    keywords: [
+      "prompt",
+      "chatgpt",
+      "gemini",
+      "copilot",
+      "pedir para ia",
+      "pedir pra ia",
+      "o que escrever",
+    ],
+  },
+  {
+    topic: "Montagem",
+    q: "A IA avisa se o PC vai travar mesmo com tudo compatível?",
+    a: "Sim. O pedido pronto (no final do PDF, no FAQ e no Atlas) pede que a IA teste a compatibilidade e também os gargalos. Se tudo encaixar, ela confirma que é compatível, mas avisa quando uma peça vai limitar as outras ou deixar o PC travando, lento ou com poucos FPS, como processador fraco para a placa de vídeo, pouca memória RAM, HD no lugar de SSD ou fonte no limite, e diz o que trocar. A resposta começa com um veredito: tudo compatível e equilibrado, compatível com gargalo ou incompatível.",
+    keywords: [
+      "travar",
+      "travando",
+      "lento",
+      "fps",
+      "gargalo",
+      "ia avisa",
+      "compativel mas",
+      "desempenho",
+      "engasgar",
+    ],
   },
 ];
 export function filterHelp(query: string, topic: string) {

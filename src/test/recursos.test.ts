@@ -3,7 +3,6 @@ import { criarLinha, type ComponenteLinha } from "@/lib/orcamento";
 import { analisarCompat, socketPorModeloCPU } from "@/lib/compat";
 import { blocosOrcamento, blocosNota, paraTexto, pdfLimpar, type Relatorio } from "@/lib/relatorio";
 import { buscarAjuda, partesDestacadas } from "@/lib/busca";
-import { gerarCSV, mesclar, validarBackup, montarBackup, type DadosBackup } from "@/lib/backup";
 import { responderAtlas, detectarIntencoes } from "@/lib/local-support";
 import { STORAGE_KEYS } from "@/lib/storage";
 
@@ -87,7 +86,16 @@ describe("Relatório (PDF/TXT)", () => {
     const txt = paraTexto(m);
     expect(txt).toContain("PC Orçamento v1.0 — Todos os dados são locais");
     expect(txt).toContain("Passou R$ 799,80");
-    expect(txt).toContain("Para uma segunda opinião");
+    expect(txt).toContain("PEDIDO PARA REVISÃO POR IA");
+    expect(txt).toContain("Energia:");
+    expect(txt).toContain("12VHPWR");
+    expect(
+      txt
+        .trim()
+        .endsWith(
+          "Desenvolvido por Pablo Gonçalves Santos · PC Orçamento " + new Date().getFullYear(),
+        ),
+    ).toBe(true);
   });
 
   it("nota vazia vira aviso e nota cheia mantém o texto", () => {
@@ -117,69 +125,6 @@ describe("Busca de perguntas", () => {
   it("destaca sem depender de acento", () => {
     const partes = partesDestacadas("Memória e fonte", ["memoria"]);
     expect(partes[0]).toEqual({ t: "Memória", marcado: true });
-  });
-});
-
-describe("Backup", () => {
-  beforeEach(() => localStorage.clear());
-
-  it("CSV usa ponto e vírgula, vírgula decimal e protege fórmulas", () => {
-    const csv = gerarCSV([linha(1, { modelo: "=HACK()", valor: 1234.5, quantidade: 2 })]);
-    expect(csv.split("\r\n")[0]).toContain("Categoria;Marca;Modelo");
-    expect(csv).toContain("'=HACK()");
-    expect(csv).toContain("1234,50;2469,00");
-  });
-
-  it("valida o formato e limpa campos desconhecidos", () => {
-    expect(() => validarBackup("{")).toThrow("JSON válido");
-    expect(() => validarBackup(JSON.stringify({ formato: "outro" }))).toThrow();
-    const v = validarBackup(
-      JSON.stringify({
-        formato: "pc-orcamento-backup",
-        versao: 1,
-        dados: {
-          linhas: [{ modelo: "<img src=x onerror=alert(1)>", valor: "999999", hack: true }],
-          notas: "a".repeat(4000),
-        },
-      }),
-    );
-    expect(v.dados.linhas[0]?.modelo).toBe("<img src=x onerror=alert(1)>"); // fica como texto
-    expect(v.dados.linhas[0]?.valor).toBe(99999.99);
-    expect((v.dados.linhas[0] as unknown as Record<string, unknown>)["hack"]).toBeUndefined();
-    expect(v.dados.notas.length).toBe(3000);
-    expect(v.avisos.length).toBe(1);
-  });
-
-  it("exporta e reimporta o mesmo conteúdo", () => {
-    localStorage.setItem(
-      STORAGE_KEYS.linhas,
-      JSON.stringify([linha(1, { modelo: "RTX 4060", valor: 2000 })]),
-    );
-    localStorage.setItem(STORAGE_KEYS.notas, "minha nota");
-    const v = validarBackup(JSON.stringify(montarBackup()));
-    expect(v.dados.linhas[0]?.modelo).toBe("RTX 4060");
-    expect(v.dados.notas).toBe("minha nota");
-  });
-
-  it("mesclar não duplica peças", () => {
-    const base: DadosBackup = {
-      linhas: [linha(1, { modelo: "A", valor: 10 })],
-      atual: null,
-      historico: [],
-      notas: "x",
-      notasData: "",
-      config: { tema: "", orcamentoMaximo: 0, ocultarAvisos: false },
-      atlas: [],
-    };
-    const novo: DadosBackup = {
-      ...base,
-      linhas: [linha(1, { modelo: "A", valor: 10 }), linha(2, { modelo: "B" })],
-      notas: "y",
-    };
-    const r = mesclar(base, novo);
-    expect(r.addPecas).toBe(1);
-    expect(r.dados.linhas.map((l) => l.modelo)).toEqual(["A", "B"]);
-    expect(r.dados.notas).toContain("--- Nota importada ---");
   });
 });
 
@@ -227,5 +172,149 @@ describe("Atlas", () => {
     const r = responderAtlas("asdfgh qwerty");
     expect(r.texto).toContain("Ainda não tenho uma resposta");
     expect(r.opcoes?.length).toBe(4);
+  });
+});
+
+describe("Compatibilidade por palavras-chave", () => {
+  it("reconhece peças atuais do mercado", () => {
+    const n = (t: string) => t.toLowerCase().replace(/-/g, " ");
+    expect(socketPorModeloCPU(n("Ryzen 7 9800X3D"))).toBe("AM5");
+    expect(socketPorModeloCPU(n("Ryzen 5 8600G"))).toBe("AM5");
+    expect(socketPorModeloCPU(n("Core Ultra 7 265K"))).toBe("LGA1851");
+    expect(socketPorModeloCPU(n("Core i5-14400F"))).toBe("LGA1700");
+    expect(socketPorModeloCPU(n("Core 5 120F"))).toBe("LGA1700");
+    // Ryzen 9000 em placa AM4 (B550) é incompatível; em B850 está ok
+    const ruim = analisarCompat([
+      linha(1, { categoria: "Processador", modelo: "Ryzen 7 9800X3D" }),
+      linha(2, { categoria: "Placa-mãe", modelo: "MSI B550 Tomahawk" }),
+    ]);
+    expect(ruim.find((a) => a.titulo === "Socket")?.nivel).toBe("atencao");
+    const bom = analisarCompat([
+      linha(1, { categoria: "Processador", modelo: "Ryzen 7 9800X3D" }),
+      linha(2, { categoria: "Placa-mãe", modelo: "ASUS TUF B850-Plus" }),
+      linha(3, { categoria: "Memória RAM", modelo: "Kingston Fury 32GB 6000MHz" }),
+    ]);
+    expect(bom.find((a) => a.titulo === "Socket")?.nivel).toBe("ok");
+    expect(bom.some((a) => a.titulo === "Memória" && a.nivel === "atencao")).toBe(false);
+    // RTX 5090 numa fonte de 650W passa do limite
+    const fonte = analisarCompat([
+      linha(1, { categoria: "Processador", modelo: "Core Ultra 9 285K" }),
+      linha(2, { categoria: "Placa de Vídeo", modelo: "RTX 5090" }),
+      linha(3, { categoria: "Fonte", modelo: "650W 80 Plus Gold" }),
+    ]);
+    expect(fonte.find((a) => a.titulo === "Fonte")?.nivel).toBe("atencao");
+  });
+  it("reconhece chipset da placa-mãe e memória pela frequência", () => {
+    const av = analisarCompat([
+      linha(1, { categoria: "Processador", modelo: "Ryzen 7 7700X" }),
+      linha(2, { categoria: "Placa-mãe", modelo: "ASUS TUF B550M-Plus" }),
+      linha(3, { categoria: "Memória RAM", modelo: "Fury Beast 16GB 3200MHz" }),
+    ]);
+    expect(av.find((a) => a.titulo === "Socket")?.mensagem).toContain("AM4");
+    expect(av.find((a) => a.titulo === "Socket")?.nivel).toBe("atencao");
+    expect(av.some((a) => a.titulo === "Memória" && a.mensagem.includes("DDR4"))).toBe(true);
+  });
+  it("plataforma só DDR5 deduz a memória da placa", () => {
+    const av = analisarCompat([
+      linha(1, { categoria: "Placa-mãe", modelo: "B650M Aorus" }),
+      linha(2, { categoria: "Memória RAM", modelo: "Vengeance DDR4 16GB" }),
+    ]);
+    expect(av.find((a) => a.titulo === "Memória")?.nivel).toBe("atencao");
+  });
+  it("filtra avisos por nível, tipo e palavra-chave", async () => {
+    const { filtrarAvisos } = await import("@/components/Compat");
+    const av = analisarCompat([
+      linha(1, { categoria: "Processador", modelo: "Ryzen 7 7700X" }),
+      linha(2, { categoria: "Placa-mãe", modelo: "B550M" }),
+      linha(3, { categoria: "Fonte", modelo: "Corsair 750W" }),
+    ]);
+    expect(filtrarAvisos(av, "atencao", "Todos", "").every((a) => a.nivel === "atencao")).toBe(
+      true,
+    );
+    expect(filtrarAvisos(av, "todos", "Fonte", "").every((a) => a.titulo === "Fonte")).toBe(true);
+    expect(filtrarAvisos(av, "todos", "Todos", "am5").length).toBeGreaterThan(0);
+    expect(filtrarAvisos(av, "todos", "Todos", "xyzxyz")).toEqual([]);
+  });
+});
+
+describe("Atlas conversando", () => {
+  beforeEach(() => localStorage.clear());
+  it("explica como usar o site por palavras-chave", () => {
+    for (const q of ["como usa o site?", "como uso isso", "me ensina", "tutorial"]) {
+      expect(responderAtlas(q).texto).toContain("Adicionar Linha");
+    }
+  });
+  it("lembra o nome e cumprimenta", () => {
+    expect(responderAtlas("oi, meu nome é ana").texto).toContain("Ana");
+    expect(responderAtlas("oi").texto).toContain("Ana");
+    expect(responderAtlas("qual é meu nome?").texto).toContain("Ana");
+  });
+  it("sugere divisão de orçamento e não confunde modelo com valor", () => {
+    expect(responderAtlas("quero montar um pc gamer com 5 mil").texto).toContain("R$ 5.000,00");
+    expect(responderAtlas("meu pc com rtx 4060 serve?").texto).not.toContain("Sugestão de divisão");
+  });
+  it("aponta peças essenciais faltando", () => {
+    localStorage.setItem(
+      STORAGE_KEYS.linhas,
+      JSON.stringify([linha(1, { categoria: "Processador", modelo: "Core i5-12400F" })]),
+    );
+    const t = responderAtlas("falta alguma peça?").texto;
+    expect(t).toContain("Placa-mãe");
+    expect(t).toContain("precisa de placa de vídeo");
+  });
+  it("dá os créditos completos", () => {
+    expect(responderAtlas("quem criou o site?").texto).toContain("Pablo Gonçalves Santos");
+  });
+});
+
+describe("Créditos no PDF/TXT", () => {
+  it("TXT termina com o nome do autor", () => {
+    const m: Relatorio = {
+      titulo: "Minhas notas",
+      arquivo: "n",
+      ia: false,
+      data: new Date(),
+      blocos: blocosNota("teste"),
+    };
+    expect(paraTexto(m)).toContain("Desenvolvido por Pablo Gonçalves Santos");
+  });
+});
+
+describe("Atlas e prompt para IA", () => {
+  it("o pedido manda a IA alertar gargalos mesmo com tudo compatível", () => {
+    const r = responderAtlas("me dá um prompt pra IA");
+    expect(r.copiar).toContain("Tudo compatível, mas com gargalo");
+    expect(r.copiar).toContain("travando");
+  });
+  beforeEach(() => localStorage.clear());
+  it("entende pedidos de prompt e monta com as peças", () => {
+    localStorage.setItem(
+      STORAGE_KEYS.linhas,
+      JSON.stringify([
+        linha(1, {
+          categoria: "Processador",
+          modelo: "Ryzen 5 5600",
+          valor: 700,
+          selecionado: true,
+        }),
+      ]),
+    );
+    for (const q of [
+      "como eu peço para a IA?",
+      "me dá um prompt",
+      "o que escrevo no chatgpt",
+      "como uso o gemini pra analisar",
+    ]) {
+      const r = responderAtlas(q);
+      expect(r.copiar).toContain("Ryzen 5 5600");
+      expect(r.texto).toContain("Pedido pronto");
+    }
+  });
+  it("não confunde com outras perguntas", () => {
+    expect(responderAtlas("você é uma ia?").copiar).toBeUndefined();
+    expect(responderAtlas("quanto custa tudo?").copiar).toBeUndefined();
+  });
+  it("sem peças, deixa um espaço para colar a lista", () => {
+    expect(responderAtlas("qual prompt usar?").copiar).toContain("[cole aqui a lista das peças");
   });
 });

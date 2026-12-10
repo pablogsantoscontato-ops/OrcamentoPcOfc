@@ -7,6 +7,8 @@ export interface ChatMessage {
   parts: { type: "text"; text: string }[];
   /** opções clicáveis que o Atlas oferece (ex.: quando a pergunta é ambígua) */
   opcoes?: string[];
+  /** texto pronto que a pessoa pode copiar com um botão (ex.: pedido para uma IA) */
+  copiar?: string;
 }
 
 export const CHAT_KEY = STORAGE_KEYS.chat;
@@ -44,6 +46,8 @@ export function readChat(storage: Pick<Storage, "getItem">): ChatMessage[] {
         "opcoes" in m && Array.isArray(m.opcoes)
           ? m.opcoes.filter((o: unknown): o is string => typeof o === "string").slice(0, 6)
           : undefined;
+      const copiar =
+        "copiar" in m && typeof m.copiar === "string" ? m.copiar.slice(0, 8000) : undefined;
       return text
         ? [
             {
@@ -51,6 +55,7 @@ export function readChat(storage: Pick<Storage, "getItem">): ChatMessage[] {
               role: m.role,
               parts: [{ type: "text", text }],
               ...(opcoes ? { opcoes } : {}),
+              ...(copiar ? { copiar } : {}),
             },
           ]
         : [];

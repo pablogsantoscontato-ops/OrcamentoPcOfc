@@ -1,9 +1,11 @@
 # PC Orçamento
 
-Site para planejar a montagem de um PC: peças, valores, compatibilidade, histórico, notas, backup e o assistente local **Atlas**.
+Site para planejar a montagem de um PC: peças, valores, compatibilidade, histórico, notas, FAQ e o assistente local **Atlas**.
+
+Desenvolvido por **Pablo Gonçalves Santos**.
 
 - 100% no navegador, sem servidor, sem API e sem conta
-- Dados salvos no `localStorage` deste navegador (use a página **Backup** para levar a outro aparelho)
+- Dados salvos no `localStorage` deste navegador (para levar o orçamento, baixe o PDF ou o TXT)
 - Sem notificações, sem lembretes, sem pop-ups automáticos
 
 Projeto independente: não usa Lovable, Supabase nem nenhum serviço externo.
@@ -54,15 +56,14 @@ Basta `npm run build` (base `/`) e publicar a pasta `dist/`.
 ## Segurança
 
 - Não há chaves nem variáveis de ambiente. `.env` está no `.gitignore`; `.env.example` só tem comentários.
-- Backups importados são validados e tratados sempre como texto; campos desconhecidos são ignorados.
 
 ## Estrutura
 
 ```
 src/
-  routes/        páginas (Início, Detalhes, Histórico, Notas, Backup, Perguntas, Sobre)
+  routes/        páginas (Início, Detalhes, Histórico, Notas, FAQ, Sobre)
   components/    AppShell, ExportPreview (PDF/TXT/copiar), Compat, SupportChat (Atlas)
-  lib/           orcamento, storage, relatorio (PDF/TXT), compat, busca, backup, local-support (Atlas)
+  lib/           orcamento, storage, relatorio (PDF/TXT), compat, busca, local-support (Atlas)
   test/          testes
 public/fonts/    fonte Roboto embutida no PDF (acentos corretos)
 ```

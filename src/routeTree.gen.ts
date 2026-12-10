@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BackupRouteImport } from './routes/backup'
 import { Route as DetalhesRouteImport } from './routes/detalhes'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HistoricoRouteImport } from './routes/historico'
 import { Route as NotasRouteImport } from './routes/notas'
 import { Route as PerguntasRouteImport } from './routes/perguntas'
@@ -22,14 +22,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BackupRoute = BackupRouteImport.update({
-  id: '/backup',
-  path: '/backup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DetalhesRoute = DetalhesRouteImport.update({
   id: '/detalhes',
   path: '/detalhes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoricoRoute = HistoricoRouteImport.update({
@@ -55,8 +55,8 @@ const SobreRoute = SobreRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/backup': typeof BackupRoute
   '/detalhes': typeof DetalhesRoute
+  '/faq': typeof FaqRoute
   '/historico': typeof HistoricoRoute
   '/notas': typeof NotasRoute
   '/perguntas': typeof PerguntasRoute
@@ -64,8 +64,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/backup': typeof BackupRoute
   '/detalhes': typeof DetalhesRoute
+  '/faq': typeof FaqRoute
   '/historico': typeof HistoricoRoute
   '/notas': typeof NotasRoute
   '/perguntas': typeof PerguntasRoute
@@ -74,8 +74,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/backup': typeof BackupRoute
   '/detalhes': typeof DetalhesRoute
+  '/faq': typeof FaqRoute
   '/historico': typeof HistoricoRoute
   '/notas': typeof NotasRoute
   '/perguntas': typeof PerguntasRoute
@@ -85,8 +85,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/backup'
     | '/detalhes'
+    | '/faq'
     | '/historico'
     | '/notas'
     | '/perguntas'
@@ -94,8 +94,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/backup'
     | '/detalhes'
+    | '/faq'
     | '/historico'
     | '/notas'
     | '/perguntas'
@@ -103,8 +103,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/backup'
     | '/detalhes'
+    | '/faq'
     | '/historico'
     | '/notas'
     | '/perguntas'
@@ -113,8 +113,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BackupRoute: typeof BackupRoute
   DetalhesRoute: typeof DetalhesRoute
+  FaqRoute: typeof FaqRoute
   HistoricoRoute: typeof HistoricoRoute
   NotasRoute: typeof NotasRoute
   PerguntasRoute: typeof PerguntasRoute
@@ -130,18 +130,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/backup': {
-      id: '/backup'
-      path: '/backup'
-      fullPath: '/backup'
-      preLoaderRoute: typeof BackupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/detalhes': {
       id: '/detalhes'
       path: '/detalhes'
       fullPath: '/detalhes'
       preLoaderRoute: typeof DetalhesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/historico': {
@@ -177,8 +177,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BackupRoute: BackupRoute,
   DetalhesRoute: DetalhesRoute,
+  FaqRoute: FaqRoute,
   HistoricoRoute: HistoricoRoute,
   NotasRoute: NotasRoute,
   PerguntasRoute: PerguntasRoute,

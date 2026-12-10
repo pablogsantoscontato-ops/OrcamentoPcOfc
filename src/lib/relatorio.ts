@@ -16,13 +16,27 @@ import {
   type ComponenteLinha,
 } from "./orcamento";
 import { analisarCompat, ordenarAvisos, type NivelCompat } from "./compat";
-import { EXTERNAL_AI_GUIDANCE } from "./support-content";
+import {
+  EXTERNAL_AI_GUIDANCE,
+  PEDIDO_IA_FECHO,
+  PEDIDO_IA_INTRO,
+  PEDIDO_IA_ITENS,
+  PEDIDO_IA_TITULO,
+} from "./support-content";
 import { normalizar } from "./texto";
 
 export const VERSAO = "1.0";
+export const AUTOR = "Pablo Gonçalves Santos";
 export const RODAPE = `PC Orçamento v${VERSAO} — Todos os dados são locais`;
-export const TEXTO_IA =
-  'Para uma segunda opinião, copie esta lista e cole em uma IA de sua preferência com o pedido: "Analise a compatibilidade entre estas peças de PC (socket, memória, fonte, refrigeração, gabinete e possíveis gargalos) e aponte qualquer problema."';
+export const CREDITOS = `Desenvolvido por ${AUTOR} · PC Orçamento ${new Date().getFullYear()}`;
+export const TEXTO_IA_TITULO = PEDIDO_IA_TITULO;
+/** Linhas do pedido para IA (as mesmas no PDF, no TXT e na prévia). */
+export const TEXTO_IA_LINHAS = [
+  PEDIDO_IA_INTRO,
+  ...PEDIDO_IA_ITENS.map((t, n) => `${n + 1}. ${t}`),
+  PEDIDO_IA_FECHO,
+];
+export const TEXTO_IA = TEXTO_IA_LINHAS.join("\n");
 
 export type CorCard = "verde" | "vermelho" | "";
 export interface Campo {
@@ -261,7 +275,8 @@ export function paraTexto(modelo: Relatorio): string {
     }
   }
   L.push("", fina, RODAPE);
-  if (modelo.ia) L.push("", TEXTO_IA);
+  if (modelo.ia) L.push("", fina, TEXTO_IA_TITULO.toUpperCase(), fina, ...TEXTO_IA_LINHAS);
+  L.push("", CREDITOS);
   return `${L.join("\r\n")}\r\n`;
 }
 
@@ -827,6 +842,35 @@ export async function gerarPDF(modelo: Relatorio): Promise<jsPDF> {
     );
   };
 
+  // Caixa destacada com o pedido para a IA (antes do rodapé e dos créditos)
+  const blocoPedidoIA = () => {
+    const ls: LinhaCaixa[] = [];
+    fonte("bold", 10.5);
+    ls.push({
+      h: 7,
+      desenhar: (yy) => {
+        fonte("bold", 10.5, COR.cobre);
+        doc.text(LIMPA(TEXTO_IA_TITULO), M + 6, yy + 4.6);
+      },
+    });
+    TEXTO_IA_LINHAS.forEach((linha, n) => {
+      const negrito = n === 0 || n === TEXTO_IA_LINHAS.length - 1;
+      const recuo = /^\d+\. /.test(linha) ? 4 : 0;
+      fonte(negrito ? "bold" : "normal", 8.6);
+      const partes = quebrar(linha, W - 14 - recuo);
+      partes.forEach((t, k) => {
+        ls.push({
+          h: lh(8.6) + (k === partes.length - 1 ? 1.2 : 0),
+          desenhar: (yy) => {
+            fonte(negrito ? "bold" : "normal", 8.6, COR.texto);
+            doc.text(t, M + 6 + (k > 0 ? recuo : 0), yy + 3.3);
+          },
+        });
+      });
+    });
+    caixa(ls, { fundo: [255, 247, 237], borda: [253, 215, 170], faixa: COR.laranja, pad: 4 });
+  };
+
   const rodapeFinal = () => {
     const linhas: LinhaCaixa[] = [
       {
@@ -837,18 +881,14 @@ export async function gerarPDF(modelo: Relatorio): Promise<jsPDF> {
         },
       },
     ];
-    if (modelo.ia) {
-      fonte("normal", 7.8, COR.cinza);
-      for (const t of quebrar(TEXTO_IA, W - 20)) {
-        linhas.push({
-          h: lh(7.8),
-          desenhar: (yy) => {
-            fonte("normal", 7.8, COR.cinza);
-            doc.text(t, PW / 2, yy + 3, { align: "center" });
-          },
-        });
-      }
-    }
+    // Créditos sempre por último
+    linhas.push({
+      h: 8,
+      desenhar: (yy) => {
+        fonte("bold", 9, COR.cobre);
+        doc.text(LIMPA(CREDITOS), PW / 2, yy + 5.5, { align: "center" });
+      },
+    });
     const h = linhas.reduce((s, l) => s + l.h, 0) + 4;
     garantir(h + 2);
     draw(COR.linha!);
@@ -891,6 +931,7 @@ export async function gerarPDF(modelo: Relatorio): Promise<jsPDF> {
         break;
     }
   }
+  if (modelo.ia) blocoPedidoIA();
   rodapeFinal();
 
   // Rodapé "Página X de Y" em todas as páginas
@@ -901,7 +942,7 @@ export async function gerarPDF(modelo: Relatorio): Promise<jsPDF> {
     doc.setLineWidth(0.3);
     doc.line(M, PH - 11, PW - M, PH - 11);
     fonte("normal", 7.5, COR.cinza);
-    doc.text(`PC Orçamento v${VERSAO}`, M, PH - 6.5);
+    doc.text(LIMPA(`PC Orçamento v${VERSAO} · ${AUTOR}`), M, PH - 6.5);
     doc.text(LIMPA(`Página ${p} de ${paginas}`), PW - M, PH - 6.5, { align: "right" });
   }
   return doc;

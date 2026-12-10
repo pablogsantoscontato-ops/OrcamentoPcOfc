@@ -222,7 +222,7 @@ function NotasPage() {
         <p className="export-ajuda">
           <Info className="h-3.5 w-3.5" /> O mesmo PDF bonito serve para o orçamento e para as
           notas: aqui ele sai com o título &ldquo;Minhas notas&rdquo;, data e o seu texto completo,
-          sem cortes. Para exportar as peças, use os botões do Início ou de Detalhes.
+          sem cortes. Escolha PDF ou TXT e visualize ou baixe.
         </p>
         <ExportBar montar={montarRelatorio} />
       </section>

@@ -432,7 +432,7 @@ function DetalhesPage() {
 
             <div className="mt-5">
               <p className="export-ajuda">
-                Exporte os itens marcados: veja a prévia do PDF, baixe em TXT ou copie o texto.
+                Exportar os itens marcados: escolha PDF ou TXT, visualize ou baixe.
               </p>
               <ExportBar montar={montarRelatorio} />
             </div>

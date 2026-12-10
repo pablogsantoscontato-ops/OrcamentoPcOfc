@@ -24,6 +24,18 @@ export const REGRAS = {
     { id: "LGA1700", re: /\blga ?1700\b/ },
     { id: "LGA1851", re: /\blga ?1851\b/ },
   ],
+  // Chipsets de placa-mãe → socket (palavra-chave no modelo, ex.: "ASUS TUF B550M")
+  chipsets: [
+    { id: "AM4", re: /\b(a320|b350|x370|b450|x470|a520|b550|x570)[a-z]?\b/ },
+    { id: "AM5", re: /\b(a620|b650|x670|b840|b850|x870)[a-z]?\b/ },
+    { id: "LGA1700", re: /\b(h610|b660|h670|z690|b760|h770|z790)[a-z]?\b/ },
+    { id: "LGA1851", re: /\b(h810|b860|z890)[a-z]?\b/ },
+    { id: "LGA1200", re: /\b(h410|b460|h470|z490|h510|b560|h570|z590)[a-z]?\b/ },
+    {
+      id: "LGA1151",
+      re: /\b(h110|b150|h170|z170|b250|h270|z270|h310|b360|b365|h370|z370|z390)[a-z]?\b/,
+    },
+  ],
   // Memória que cada socket aceita
   memoriaPorSocket: {
     AM4: ["DDR4"],
@@ -35,15 +47,15 @@ export const REGRAS = {
   } as Record<string, string[]>,
   // Como reconhecer cada tipo de peça pela Categoria
   tipos: [
-    { tipo: "placaMae", re: /\b(placa ?mae|motherboard|mobo|mainboard)\b/ },
+    { tipo: "placaMae", re: /\b(placa ?mae|motherboard|mobo|mainboard|pm|placa base)\b/ },
     {
       tipo: "cooler",
       re: /\b(cooler|water ?cooler|air ?cooler|watercooler|refrigeracao|dissipador)\b/,
     },
     { tipo: "gpu", re: /\b(placa de video|gpu|vga|geforce|radeon|rtx|gtx)\b/ },
     { tipo: "cpu", re: /\b(processador|cpu)\b/ },
-    { tipo: "ram", re: /\b(memoria( ram)?|ram)\b/ },
-    { tipo: "fonte", re: /\b(fonte|psu)\b/ },
+    { tipo: "ram", re: /\b(memoria( ram)?|ram|pente|pentes|dimm|sodimm)\b/ },
+    { tipo: "fonte", re: /\b(fonte|psu|fonte de alimentacao|power supply)\b/ },
     { tipo: "armazenamento", re: /\b(ssd|hd|hdd|nvme|m ?2|armazenamento)\b/ },
   ] as { tipo: Tipo; re: RegExp }[],
   // Consumo aproximado em watts. A primeira regra que bater vale.
@@ -64,6 +76,7 @@ export const REGRAS = {
     { re: /\b5070\b/, w: 250 },
     { re: /\b5060 ?ti\b/, w: 180 },
     { re: /\b5060\b/, w: 145 },
+    { re: /\b5050\b/, w: 130 },
     { re: /\b4090\b/, w: 450 },
     { re: /\b4080\b/, w: 320 },
     { re: /\b4070 ?ti\b/, w: 285 },
@@ -90,7 +103,8 @@ export const REGRAS = {
     { re: /\b6650\b/, w: 180 },
     { re: /\b6600\b/, w: 132 },
     { re: /\b6500\b/, w: 107 },
-    { re: /\barc\b/, w: 190 },
+    { re: /\bb770\b/, w: 225 },
+    { re: /\barc\b|\bb5[78]0\b/, w: 190 },
   ],
   consumoBaseSistema: 80, // placa-mãe, SSD, ventoinhas etc.
   limiteFonte: 0.8, // avisa acima de 80% da potência informada
@@ -136,11 +150,19 @@ function tipoDe(l: LinhaCompat): Tipo | null {
   const mod = normalizar(l.modelo);
   if (/\bryzen\b|\bcore ?i ?[3579]\b|\bcore ultra\b/.test(mod)) return "cpu";
   if (/\b(rtx|gtx|radeon|rx ?\d{4})\b/.test(mod)) return "gpu";
+  if (REGRAS.chipsets.some((c) => c.re.test(mod))) return "placaMae";
+  if (/\bddr ?[345]\b/.test(mod)) return "ram";
+  if (/\b\d{3,4} ?w\b/.test(mod)) return "fonte";
   return null;
 }
 
 function socketsNoTexto(t: string): string[] {
   return REGRAS.sockets.filter((s) => s.re.test(t)).map((s) => s.id);
+}
+
+/** Socket pelo chipset escrito no modelo da placa-mãe (ex.: "B550M" → AM4). */
+export function socketPorChipset(t: string): string | null {
+  return REGRAS.chipsets.find((c) => c.re.test(t))?.id ?? null;
 }
 
 /** Deduz o socket pelo modelo do processador (ex.: "Ryzen 7 5700X" → AM4). */
@@ -149,6 +171,7 @@ export function socketPorModeloCPU(t: string): string | null {
   if (m) {
     const serie = parseInt(m[1] ?? "0", 10);
     if (serie >= 1 && serie <= 5) return "AM4";
+    // 7000, 8000G/8000F e 9000 (inclusive X3D) usam AM5
     if (serie >= 7 && serie <= 9) return "AM5";
   }
   m = /\bi ?[3579] ?(\d{4,5})[a-z]*\b/.exec(t);
@@ -160,12 +183,24 @@ export function socketPorModeloCPU(t: string): string | null {
     if (num.length === 4 && ger >= 6 && ger <= 9) return "LGA1151";
   }
   if (/\bultra ?[579] ?2\d{2}[a-z]*\b/.test(t)) return "LGA1851";
+  // Core 3/5/7 série 100 (ex.: "Core 5 120F"), sem "Ultra", usa LGA1700
+  if (/\bcore ?[357] ?1\d{2}[a-z]*\b/.test(t)) return "LGA1700";
   return null;
 }
 
 function memoriaNoTexto(t: string): string | null {
   const m = /\bddr ?([345])\b/.exec(t);
   return m ? `DDR${m[1]}` : null;
+}
+
+/** Deduz DDR4/DDR5 pela frequência (ex.: "3200MHz" → DDR4, "6000MHz" → DDR5). */
+export function memoriaPorFrequencia(t: string): string | null {
+  const m = /\b(\d{4}) ?(mhz|mt s)\b/.exec(t);
+  if (!m) return null;
+  const f = parseInt(m[1] ?? "0", 10);
+  if (f >= 4800 && f <= 9600) return "DDR5";
+  if (f >= 2133 && f <= 4400) return "DDR4";
+  return null;
 }
 
 function consumo(t: string, tabela: { re: RegExp; w: number }[]): number {
@@ -227,7 +262,7 @@ export function analisarCompat(linhas: readonly LinhaCompat[] | unknown): AvisoC
     const cpu = grupos.cpu[0];
     const mobo = grupos.placaMae[0];
     const socketCPU = cpu ? socketsNoTexto(cpu.t)[0] || socketPorModeloCPU(cpu.t) : null;
-    const socketMobo = mobo ? socketsNoTexto(mobo.t)[0] || null : null;
+    const socketMobo = mobo ? socketsNoTexto(mobo.t)[0] || socketPorChipset(mobo.t) : null;
 
     // 1) Socket processador × placa-mãe
     if (cpu && !mobo) {
@@ -274,8 +309,12 @@ export function analisarCompat(linhas: readonly LinhaCompat[] | unknown): AvisoC
     // 2) Tipo de memória
     const ram = grupos.ram[0];
     if (ram) {
-      const memRam = memoriaNoTexto(ram.t);
-      const memMobo = mobo ? memoriaNoTexto(mobo.t) : null;
+      const memRam = memoriaNoTexto(ram.t) || memoriaPorFrequencia(ram.t);
+      // Placa-mãe sem DDR escrito: plataformas só-DDR5 ou só-DDR4 dão a resposta
+      const soUmTipo = socketMobo ? REGRAS.memoriaPorSocket[socketMobo] : undefined;
+      const memMobo = mobo
+        ? memoriaNoTexto(mobo.t) || (soUmTipo?.length === 1 ? (soUmTipo[0] ?? null) : null)
+        : null;
       const aceitas = socketCPU ? REGRAS.memoriaPorSocket[socketCPU] : undefined;
       if (memRam && memMobo) {
         if (memRam !== memMobo)

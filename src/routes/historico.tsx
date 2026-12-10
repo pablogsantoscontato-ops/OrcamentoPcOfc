@@ -386,7 +386,7 @@ function HistoricoPage() {
       {historico.length > 0 && (
         <section className="pc-card">
           <p className="export-ajuda">
-            Marque um ou mais orçamentos e exporte: prévia do PDF, TXT ou texto copiado.
+            Marque um ou mais orçamentos, escolha PDF ou TXT e visualize ou baixe.
           </p>
           <ExportBar montar={montarRelatorio} />
         </section>

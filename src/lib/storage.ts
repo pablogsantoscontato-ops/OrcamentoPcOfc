@@ -12,7 +12,6 @@ export const STORAGE_KEYS = {
   contatos: "orcamento_pc_contatos",
   chat: "orcamento_pc_support_chat",
   ocultarAvisos: "orcamento_pc_ocultar_avisos",
-  ultimoBackup: "orcamento_pc_ultimo_backup",
   theme: "theme",
 } as const;
 
@@ -29,7 +28,7 @@ function avisarErro(erro: unknown) {
   window.dispatchEvent(
     new CustomEvent(EVENTO_ERRO_ARMAZENAMENTO, {
       detail: cheio
-        ? "O armazenamento do navegador está cheio. Faça um backup e apague itens antigos."
+        ? "O armazenamento do navegador está cheio. Apague itens antigos do histórico ou das notas."
         : "O navegador bloqueou o armazenamento local. Seus dados podem não ser salvos.",
     }),
   );
@@ -100,7 +99,7 @@ export function salvarConfig(c: ConfigApp): boolean {
   return salvarJSON(STORAGE_KEYS.config, c);
 }
 
-/** Avisa as páginas abertas que os dados mudaram (ex.: após importar um backup). */
+/** Avisa as páginas abertas que os dados mudaram (ex.: em outra aba). */
 export function avisarDadosAlterados(): void {
   if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(EVENTO_DADOS_ALTERADOS));
 }

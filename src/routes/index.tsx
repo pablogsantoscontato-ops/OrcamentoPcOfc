@@ -18,7 +18,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { ExportBar } from "@/components/ExportPreview";
 import { CompatIcone, useAvisosOcultos } from "@/components/Compat";
@@ -101,7 +101,7 @@ function IndexPage() {
     setHydrated(true);
   }, []);
 
-  // Recarrega se os dados mudarem em outra aba ou após importar um backup
+  // Recarrega se os dados mudarem em outra aba
   useEffect(() => {
     const recarregar = () => {
       const iniciais = loadLinhasInicial();
@@ -132,12 +132,30 @@ function IndexPage() {
   const [avisosOcultos] = useAvisosOcultos();
   const iconesCompat = useMemo(() => avisosPorPeca(analisarCompat(linhas)), [linhas]);
 
-  const montarRelatorio = (): Relatorio | null => {
-    const selecionados = linhas.filter((l) => l.selecionado);
-    if (selecionados.length === 0) {
-      showToast("⚠️", "Marque as peças que deseja exportar.");
-      return null;
+  // Exportar ou enviar para Detalhes exige orçamento máximo e ao menos uma peça marcada
+  const refOrcamento = useRef<HTMLInputElement>(null);
+  const [orcamentoInvalido, setOrcamentoInvalido] = useState(false);
+  const pendencia = (acao: string): boolean => {
+    if (!(orcamentoNumero > 0)) {
+      setOrcamentoInvalido(true);
+      showToast("⚠️", `Defina o Orçamento Máximo para ${acao}.`);
+      refOrcamento.current?.focus();
+      refOrcamento.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return true;
     }
+    if (!linhas.some((l) => l.selecionado)) {
+      showToast("⚠️", `Marque pelo menos uma peça para ${acao}.`);
+      return true;
+    }
+    return false;
+  };
+  useEffect(() => {
+    if (orcamentoNumero > 0) setOrcamentoInvalido(false);
+  }, [orcamentoNumero]);
+
+  const montarRelatorio = (): Relatorio | null => {
+    if (pendencia("exportar")) return null;
+    const selecionados = linhas.filter((l) => l.selecionado);
     return {
       titulo: "Orçamento para PC",
       arquivo: "orcamento-pc",
@@ -278,10 +296,7 @@ function IndexPage() {
     const selecionados = linhas.filter((l) => l.selecionado);
     const naoSelecionados = linhas.filter((l) => !l.selecionado);
 
-    if (selecionados.length === 0) {
-      showToast("⚠️", "Selecione pelo menos um item para enviar!");
-      return;
-    }
+    if (pendencia("enviar para Detalhes")) return;
     if (
       naoSelecionados.length > 0 &&
       !window.confirm(
@@ -765,8 +780,13 @@ function IndexPage() {
           <div className="orcamento-container">
             <label>
               <Target className="h-4 w-4 text-[var(--accent-brand)]" />
-              Orçamento Máximo:
+              <span>
+                Orçamento Máximo<span className="obrigatorio">*</span>:
+              </span>
               <input
+                ref={refOrcamento}
+                aria-required="true"
+                aria-invalid={orcamentoInvalido}
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
@@ -774,7 +794,7 @@ function IndexPage() {
                 onChange={(e) => atualizarOrcamento(e.target.value)}
                 onBlur={finalizarOrcamento}
                 placeholder="Ex: R$ 3.000,00"
-                className="pc-input input-money"
+                className={`pc-input input-money ${orcamentoInvalido ? "invalido" : ""}`}
               />
             </label>
             <Button
@@ -839,9 +859,17 @@ function IndexPage() {
 
           <div className="mt-5">
             <p className="export-ajuda">
-              Exporte as peças marcadas: veja a prévia do PDF, baixe em TXT ou copie o texto.
+              Exportar as peças marcadas: escolha PDF ou TXT, visualize ou baixe.
             </p>
-            <ExportBar montar={montarRelatorio} />
+            {(!(orcamentoNumero > 0) || resumo.selecionadasCount === 0) && (
+              <p className="export-requisito" role="status">
+                Para exportar ou enviar para Detalhes:{" "}
+                {!(orcamentoNumero > 0) && <strong>defina o Orçamento Máximo</strong>}
+                {!(orcamentoNumero > 0) && resumo.selecionadasCount === 0 && " e "}
+                {resumo.selecionadasCount === 0 && <strong>marque pelo menos uma peça</strong>}.
+              </p>
+            )}
+            <ExportBar montar={montarRelatorio} semCopiar />
           </div>
 
           {resumo.orcamento > 0 && (

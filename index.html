@@ -20,15 +20,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%favicon.png" />
-    <script>
-      // Aplica o tema salvo antes de pintar a página (evita "piscar" claro/escuro).
-      try {
-        var t = localStorage.getItem("theme");
-        if (t !== "dark" && t !== "light")
-          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    </script>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script src="%BASE_URL%tema.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -66,7 +66,7 @@ const PAGINAS = [
   {
     Icon: NotebookPen,
     title: "Notas",
-    desc: "Bloco de notas técnico com salvamento automático e limite de 3.000 caracteres.",
+    desc: "Bloco de notas técnico com salvamento automático e limite de 4.000 caracteres.",
     badge: "Anotações",
   },
   {
@@ -138,19 +138,19 @@ const FAQS = [
   },
   {
     q: "Como faço para exportar meu orçamento?",
-    a: "Marque os itens (no Início ou em Detalhes) e use Pré-visualizar PDF, Baixar TXT ou Copiar texto. A prévia mostra o PDF antes de baixar.",
+    a: "Marque os itens e, na barra Exportar, escolha PDF ou TXT. Use Visualizar para conferir antes ou Baixar para salvar direto.",
   },
   {
     q: "Posso apagar um orçamento do histórico?",
     a: "Sim. Na página Histórico, selecione os itens e clique em Excluir Selecionados ou Limpar Tudo.",
   },
   {
-    q: "Como guardo uma cópia dos meus dados?",
-    a: "Na página Backup você exporta um arquivo JSON completo (e também PDF, TXT ou CSV) e depois pode importar de volta, substituindo ou mesclando sem duplicar. Nada é enviado pela internet.",
+    q: "Como guardo uma cópia do meu orçamento?",
+    a: "Na barra Exportar, escolha PDF ou TXT e clique em Baixar. O arquivo fica no seu aparelho e pode ser compartilhado. Nada é enviado pela internet.",
   },
   {
     q: "O que posso fazer na página de Notas?",
-    a: "Registrar ideias e especificações com limite de 3.000 caracteres, salvamento automático e exportação em PDF/TXT.",
+    a: "Registrar ideias e especificações com limite de 4.000 caracteres, salvamento automático e exportação em PDF/TXT.",
   },
   {
     q: "Funciona no celular?",
@@ -247,9 +247,10 @@ function SobrePage() {
                   Opção “Analisar com IA” <span className="novidade-tag">Novo</span>
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  Marque peças no PDF e anexe o arquivo a uma IA fora deste site para revisar a
-                  configuração. Confira incompatibilidades e especificações oficiais antes de
-                  comprar; o site não realiza a análise.
+                  Marque peças no PDF e anexe o arquivo a uma IA fora deste site. O pedido pronto
+                  faz a IA testar a compatibilidade e alertar gargalos: se tudo for compatível, ela
+                  confirma, mas avisa quando alguma peça vai deixar o PC travando ou lento. Confira
+                  as especificações oficiais antes de comprar; o site não realiza a análise.
                 </p>
               </div>
             </div>
@@ -304,13 +305,17 @@ function SobrePage() {
             </div>
           ))}
         </div>
+        <Link to="/faq" className="pc-btn pc-btn-outline mt-4 inline-flex">
+          Ver todas as perguntas no FAQ
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
 
       <section className="pc-card border-2 border-[var(--accent-brand)] text-center">
         <Award className="mx-auto mb-3 h-10 w-10 text-[var(--accent-brand)]" />
         <h2 className="justify-center">Créditos</h2>
         <p className="mt-2 text-base font-medium">
-          Feito por <strong>Pablo Santos</strong> · <strong>com Claude</strong>
+          Desenvolvido por <strong>Pablo Gonçalves Santos</strong>
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-2">
           <span className="badge-tech primary">React</span>
@@ -320,7 +325,7 @@ function SobrePage() {
           <span className="badge-tech">jsPDF</span>
         </div>
         <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
-          © 2026 Orçamento PC · Versão 1.0
+          © 2026 PC Orçamento · Versão 1.0 · Pablo Gonçalves Santos
         </p>
       </section>
 
@@ -332,7 +337,7 @@ function SobrePage() {
       </div>
 
       <footer className="pc-footer">
-        Feito por <strong>Pablo Santos</strong> · <strong>com Claude</strong>
+        Desenvolvido por <strong>Pablo Gonçalves Santos</strong>
       </footer>
     </AppShell>
   );

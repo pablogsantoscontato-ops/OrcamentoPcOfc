@@ -48,7 +48,7 @@ describe("Ajuda e conversa local", () => {
     expect(findSupportArticle("Qual a capital da Austrália?")).toBeUndefined();
   });
   it("responde sobre PDF sem chamar serviços externos", () => {
-    expect(localSupportReply("Como exportar meu PDF?", "Tudo")).toContain("Pré-visualizar PDF");
+    expect(localSupportReply("Como exportar meu PDF?", "Tudo")).toContain("Baixar PDF");
     expect(localSupportReply("Como escolher memória DDR5?", "Tudo")).toContain(
       "DDR4 e DDR5 não são intercambiáveis",
     );
@@ -62,7 +62,9 @@ describe("Ajuda e conversa local", () => {
     const result = filterHelp("PDF", "Exportação");
     expect(result.length).toBeGreaterThan(0);
     expect(result.every((q) => q.topic === "Exportação")).toBe(true);
-    expect(filterHelp("PDF", "Montagem")).toEqual([HELP_QUESTIONS[5]]);
+    const montagem = filterHelp("PDF", "Montagem");
+    expect(montagem[0]).toBe(HELP_QUESTIONS[5]);
+    expect(montagem.every((q) => q.topic === "Montagem")).toBe(true);
   });
   it("restaura uma conversa neste navegador", () => {
     saveChat(localStorage, [

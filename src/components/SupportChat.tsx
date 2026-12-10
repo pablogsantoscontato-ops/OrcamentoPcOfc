@@ -1,12 +1,24 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp, MessageCircle, Search, Send, Trash2, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  Copy,
+  MessageCircle,
+  Search,
+  Send,
+  Trash2,
+  X,
+} from "lucide-react";
 import logo from "@/assets/pc-logo.png";
 import { Button } from "@/components/ui/button";
-import { responderAtlas } from "@/lib/local-support";
+import { nomeUsuario, responderAtlas } from "@/lib/local-support";
+import { copiarTexto } from "@/lib/relatorio";
 import { HELP_TOPICS, supportSuggestions } from "@/lib/support-content";
 import { readChat, saveChat, clearChat, messageText, type ChatMessage } from "@/lib/chat-storage";
 import { EVENTO_DADOS_ALTERADOS } from "@/lib/storage";
+import { EVENTO_ABRIR_ATLAS } from "@/lib/atlas-eventos";
 
 function novoId() {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -65,6 +77,8 @@ export default function SupportChat() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [noFim, setNoFim] = useState(true);
+  const [pendente, setPendente] = useState<string | null>(null);
+  const [copiadoId, setCopiadoId] = useState<string | null>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const explore = useRef<HTMLDetailsElement>(null);
@@ -128,6 +142,7 @@ export default function SupportChat() {
         role: "assistant",
         parts: [{ type: "text", text: resposta.texto }],
         ...(resposta.opcoes ? { opcoes: resposta.opcoes } : {}),
+        ...("copiar" in resposta && resposta.copiar ? { copiar: resposta.copiar } : {}),
       },
     ];
     setMessages(next);
@@ -135,6 +150,24 @@ export default function SupportChat() {
     setBusy(false);
     textarea.current?.focus();
   };
+
+  // Outras páginas (FAQ) podem abrir o Atlas já com uma pergunta
+  useEffect(() => {
+    const abrir = (e: Event) => {
+      setOpen(true);
+      const q = (e as CustomEvent<string>).detail;
+      if (typeof q === "string" && q.trim()) setPendente(q.trim());
+    };
+    window.addEventListener(EVENTO_ABRIR_ATLAS, abrir);
+    return () => window.removeEventListener(EVENTO_ABRIR_ATLAS, abrir);
+  }, []);
+  useEffect(() => {
+    if (pendente && open && !busy) {
+      setPendente(null);
+      void send(pendente);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendente, open, busy]);
 
   const wipe = () => {
     if (busy || !window.confirm("Apagar toda a conversa salva neste navegador?")) return;
@@ -229,16 +262,19 @@ export default function SupportChat() {
             {messages.length === 0 && (
               <div className="support-welcome">
                 <img src={logo} alt="" width={60} height={60} />
-                <h3>Vamos montar suas ideias?</h3>
+                <h3>{nomeUsuario() ? `Olá, ${nomeUsuario()}!` : "Vamos montar seu PC?"}</h3>
                 <p>
-                  Olá, sou Atlas. Pergunte sobre o seu orçamento (total, peça mais cara,
-                  compatibilidade) ou sobre montagem de PC.
+                  Sou o Atlas. Converse comigo do seu jeito: pergunte como usar o site, o total, a
+                  compatibilidade das peças ou peça uma divisão de orçamento. Tudo funciona sem
+                  internet.
                 </p>
                 <div className="support-suggestions">
                   {[
+                    "Como usar o site?",
                     "Quanto custa tudo?",
                     "Está tudo compatível?",
-                    ...supportSuggestions(topic).slice(0, 3),
+                    "Falta alguma peça?",
+                    "Montar PC gamer com R$ 5.000",
                   ].map((q) => (
                     <Button variant="outline" key={q} disabled={busy} onClick={() => void send(q)}>
                       {q}
@@ -257,6 +293,29 @@ export default function SupportChat() {
                 >
                   <Texto texto={messageText(m)} />
                 </div>
+                {m.role === "assistant" && m.copiar && (
+                  <button
+                    type="button"
+                    className="support-copiar"
+                    onClick={() => {
+                      copiarTexto(m.copiar ?? "")
+                        .then(() => {
+                          setCopiadoId(m.id);
+                          setTimeout(() => setCopiadoId(null), 1800);
+                        })
+                        .catch(() =>
+                          setError("Não foi possível copiar. Selecione o texto e copie."),
+                        );
+                    }}
+                  >
+                    {copiadoId === m.id ? (
+                      <Check className="h-3.5 w-3.5" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    {copiadoId === m.id ? "Pedido copiado!" : "Copiar pedido para a IA"}
+                  </button>
+                )}
                 {m.role === "assistant" && m.opcoes && m.id === ultimaId && !search && (
                   <div className="support-opcoes">
                     {m.opcoes.map((o) => (
@@ -324,8 +383,8 @@ export default function SupportChat() {
                 }}
               />
               <div className="support-input-rodape">
-                <Link to="/perguntas" className="text-xs text-muted-foreground">
-                  Perguntas e dicas
+                <Link to="/faq" className="text-xs text-muted-foreground">
+                  FAQ completo
                 </Link>
                 <Button
                   type="submit"

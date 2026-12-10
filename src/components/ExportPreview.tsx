@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Download, Eye, FileText, Loader2, X } from "lucide-react";
+import { Check, Copy, Download, Eye, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   NIVEL_ROTULO,
   RODAPE,
-  TEXTO_IA,
+  CREDITOS,
+  TEXTO_IA_LINHAS,
+  TEXTO_IA_TITULO,
   baixarPDF,
   baixarTXT,
   copiarTexto,
@@ -16,22 +18,47 @@ import {
 } from "@/lib/relatorio";
 import { useApp } from "./AppShell";
 
+type Formato = "pdf" | "txt";
+const CHAVE_FORMATO = "orcamento_pc_formato_export";
+
+function formatoSalvo(): Formato {
+  try {
+    return localStorage.getItem(CHAVE_FORMATO) === "txt" ? "txt" : "pdf";
+  } catch {
+    return "pdf";
+  }
+}
+
 /**
- * Barra padrão de exportação, igual em Início, Detalhes, Histórico e Notas:
- * Pré-visualizar PDF · Baixar TXT · Copiar texto.
+ * Barra de exportação compacta, igual em Início, Detalhes, Histórico e Notas:
+ * escolha o formato (PDF ou TXT) e use Visualizar ou Baixar. Copiar fica num ícone.
  * `montar` devolve o relatório na hora do clique (ou null se não houver o que exportar).
  */
 export function ExportBar({
   montar,
   className = "",
+  semCopiar = false,
 }: {
   montar: () => Relatorio | null;
   className?: string;
+  /** esconde o botão de copiar texto (ex.: tela inicial) */
+  semCopiar?: boolean;
 }) {
   const { showToast } = useApp();
-  const [aberto, setAberto] = useState<Relatorio | null>(null);
+  const [formato, setFormatoState] = useState<Formato>(formatoSalvo);
+  const [aberto, setAberto] = useState<{ rel: Relatorio; formato: Formato } | null>(null);
   const [copiado, setCopiado] = useState(false);
+  const [gerando, setGerando] = useState(false);
   const [textoManual, setTextoManual] = useState<string | null>(null);
+
+  const setFormato = (f: Formato) => {
+    setFormatoState(f);
+    try {
+      localStorage.setItem(CHAVE_FORMATO, f);
+    } catch {
+      /* preferência não é essencial */
+    }
+  };
 
   const obter = () => {
     try {
@@ -42,11 +69,23 @@ export function ExportBar({
     }
   };
 
-  const handleTXT = () => {
+  const baixar = async () => {
     const m = obter();
     if (!m) return;
-    if (baixarTXT(m)) showToast("💾", "TXT baixado!");
-    else showToast("❌", "O navegador bloqueou o download.");
+    if (formato === "txt") {
+      if (baixarTXT(m)) showToast("💾", "TXT baixado!");
+      else showToast("❌", "O navegador bloqueou o download.");
+      return;
+    }
+    setGerando(true);
+    try {
+      await baixarPDF(m);
+      showToast("✅", "PDF baixado!");
+    } catch {
+      showToast("❌", "Não foi possível gerar o PDF. Tente de novo.");
+    } finally {
+      setGerando(false);
+    }
   };
 
   const handleCopiar = async () => {
@@ -67,34 +106,67 @@ export function ExportBar({
   return (
     <>
       <div className={`export-bar ${className}`} role="group" aria-label="Exportar">
-        <Button
-          variant="ghost"
-          type="button"
-          className="pc-btn pc-btn-document"
-          onClick={() => {
-            const m = obter();
-            if (m) setAberto(m);
-          }}
-        >
-          <Eye className="h-3.5 w-3.5" />
-          Pré-visualizar PDF
-        </Button>
-        <Button variant="ghost" type="button" className="pc-btn pc-btn-text" onClick={handleTXT}>
-          <FileText className="h-3.5 w-3.5" />
-          Baixar TXT
-        </Button>
+        <div className="export-formato" role="radiogroup" aria-label="Formato do arquivo">
+          {(["pdf", "txt"] as const).map((f) => (
+            <button
+              key={f}
+              type="button"
+              role="radio"
+              aria-checked={formato === f}
+              className={formato === f ? "ativo" : ""}
+              onClick={() => setFormato(f)}
+            >
+              {f.toUpperCase()}
+            </button>
+          ))}
+        </div>
         <Button
           variant="ghost"
           type="button"
           className="pc-btn pc-btn-outline"
-          onClick={() => void handleCopiar()}
-          disabled={copiado}
+          onClick={() => {
+            const m = obter();
+            if (m) setAberto({ rel: m, formato });
+          }}
         >
-          {copiado ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          {copiado ? "Copiado!" : "Copiar texto"}
+          <Eye className="h-3.5 w-3.5" />
+          Visualizar
         </Button>
+        <Button
+          variant="ghost"
+          type="button"
+          className="pc-btn pc-btn-accent"
+          onClick={() => void baixar()}
+          disabled={gerando}
+        >
+          {gerando ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <Download className="h-3.5 w-3.5" />
+          )}
+          {gerando ? "Gerando..." : `Baixar ${formato.toUpperCase()}`}
+        </Button>
+        {!semCopiar && (
+          <Button
+            variant="ghost"
+            type="button"
+            className="pc-btn pc-btn-outline export-copiar"
+            onClick={() => void handleCopiar()}
+            disabled={copiado}
+            title="Copiar texto"
+            aria-label={copiado ? "Texto copiado" : "Copiar texto"}
+          >
+            {copiado ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          </Button>
+        )}
       </div>
-      {aberto && <PreviewModal relatorio={aberto} onClose={() => setAberto(null)} />}
+      {aberto && (
+        <PreviewModal
+          relatorio={aberto.rel}
+          formato={aberto.formato}
+          onClose={() => setAberto(null)}
+        />
+      )}
       {textoManual !== null && (
         <Modal titulo="Copiar texto" onClose={() => setTextoManual(null)}>
           <p className="mb-3 text-sm text-muted-foreground">
@@ -177,10 +249,23 @@ export function Modal({
   );
 }
 
-function PreviewModal({ relatorio, onClose }: { relatorio: Relatorio; onClose: () => void }) {
+function PreviewModal({
+  relatorio,
+  formato,
+  onClose,
+}: {
+  relatorio: Relatorio;
+  formato: Formato;
+  onClose: () => void;
+}) {
   const { showToast } = useApp();
   const [gerando, setGerando] = useState(false);
   const baixar = async () => {
+    if (formato === "txt") {
+      if (baixarTXT(relatorio)) showToast("💾", "TXT baixado!");
+      else showToast("❌", "O navegador bloqueou o download.");
+      return;
+    }
     setGerando(true);
     try {
       await baixarPDF(relatorio);
@@ -193,7 +278,7 @@ function PreviewModal({ relatorio, onClose }: { relatorio: Relatorio; onClose: (
   };
   return (
     <Modal
-      titulo="Pré-visualizar PDF"
+      titulo={formato === "pdf" ? "Visualizar PDF" : "Visualizar TXT"}
       onClose={onClose}
       largo
       rodape={
@@ -214,12 +299,16 @@ function PreviewModal({ relatorio, onClose }: { relatorio: Relatorio; onClose: (
             ) : (
               <Download className="h-3.5 w-3.5" />
             )}
-            {gerando ? "Gerando..." : "Baixar PDF"}
+            {gerando ? "Gerando..." : formato === "pdf" ? "Baixar PDF" : "Baixar TXT"}
           </Button>
         </>
       }
     >
-      <RelatorioPreview relatorio={relatorio} />
+      {formato === "pdf" ? (
+        <RelatorioPreview relatorio={relatorio} />
+      ) : (
+        <pre className="pv-txt">{paraTexto(relatorio)}</pre>
+      )}
     </Modal>
   );
 }
@@ -336,9 +425,23 @@ export function RelatorioPreview({ relatorio }: { relatorio: Relatorio }) {
                 return null;
             }
           })}
+          {relatorio.ia && (
+            <div className="pv-pedido-ia">
+              <div className="pv-pedido-ia-titulo">{TEXTO_IA_TITULO}</div>
+              {TEXTO_IA_LINHAS.map((l, n) => (
+                <p
+                  key={n}
+                  className={n === 0 || n === TEXTO_IA_LINHAS.length - 1 ? "forte" : "item"}
+                >
+                  {l}
+                </p>
+              ))}
+            </div>
+          )}
           <div className="pv-rodape">
             <strong>{RODAPE}</strong>
-            {relatorio.ia && <p>{TEXTO_IA}</p>}
+
+            <div className="pv-creditos">{CREDITOS}</div>
           </div>
         </div>
       </div>

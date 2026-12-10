@@ -17,10 +17,12 @@ export const SINONIMOS: string[][] = [
   ["gabinete", "case", "torre"],
   ["pdf", "exportar", "exportacao", "baixar", "txt", "imprimir"],
   ["excluir", "apagar", "remover", "deletar", "limpar"],
-  ["backup", "copia de seguranca", "importar", "transferir", "outro aparelho"],
+  ["transferir", "outro aparelho", "outro computador"],
   ["orcamento", "teto", "limite", "gastar", "preco", "valor"],
   ["compatibilidade", "compativel", "socket", "serve", "encaixa"],
   ["celular", "mobile", "smartphone", "tablet"],
+  ["como usar", "tutorial", "passo a passo", "comecar", "primeiros passos", "usar o site"],
+  ["faq", "ajuda", "duvida", "duvidas", "perguntas"],
 ];
 
 const IGNORAR = new Set([

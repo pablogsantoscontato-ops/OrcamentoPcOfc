@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   ChevronDown,
   BookOpen,
-  DatabaseBackup,
   FileText,
   History,
   Home,
@@ -68,7 +67,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       document.documentElement.setAttribute("data-theme", initial);
     };
     aplicar();
-    // Tema pode mudar ao importar um backup
+    // Tema pode mudar em outra aba
     window.addEventListener(EVENTO_DADOS_ALTERADOS, aplicar);
     return () => window.removeEventListener(EVENTO_DADOS_ALTERADOS, aplicar);
   }, []);
@@ -122,9 +121,9 @@ const NAV_ITEMS = [
   { to: "/detalhes" as const, Icon: FileText, label: "Detalhes" },
   { to: "/historico" as const, Icon: History, label: "Histórico" },
   { to: "/notas" as const, Icon: NotebookPen, label: "Notas" },
+  // Ajuda e informações institucionais no fim: Sobre, depois FAQ (o último)
   { to: "/sobre" as const, Icon: Info, label: "Sobre" },
-  { to: "/perguntas" as const, Icon: BookOpen, label: "Perguntas e dicas" },
-  { to: "/backup" as const, Icon: DatabaseBackup, label: "Backup" },
+  { to: "/faq" as const, Icon: BookOpen, label: "FAQ" },
 ];
 
 interface PageBannerProps {
