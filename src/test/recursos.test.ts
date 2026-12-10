@@ -176,6 +176,26 @@ describe("Atlas", () => {
 });
 
 describe("Compatibilidade por palavras-chave", () => {
+  it("estimativa de energia avisa que é aproximada, com data de revisão", async () => {
+    const { CONSUMO_REVISAO } = await import("@/lib/compat");
+    const pecas = [
+      linha(1, { categoria: "Processador", modelo: "Ryzen 5 5600" }),
+      linha(2, { categoria: "Placa de Vídeo", modelo: "RTX 4060" }),
+      linha(3, { categoria: "Fonte", modelo: "650W" }),
+    ];
+    const msg = analisarCompat(pecas).find((a) => a.titulo === "Fonte")?.mensagem ?? "";
+    expect(msg).toContain("aproximado");
+    expect(msg).toContain(CONSUMO_REVISAO.curto);
+    const txt = paraTexto({
+      titulo: "T",
+      ia: false,
+      arquivo: "t",
+      data: new Date(),
+      blocos: blocosOrcamento(pecas, 5000),
+    });
+    expect(txt).toContain(`revisada em ${CONSUMO_REVISAO.rotulo}`);
+    expect(txt).toContain("exige atualização");
+  });
   it("reconhece peças atuais do mercado", () => {
     const n = (t: string) => t.toLowerCase().replace(/-/g, " ");
     expect(socketPorModeloCPU(n("Ryzen 7 9800X3D"))).toBe("AM5");

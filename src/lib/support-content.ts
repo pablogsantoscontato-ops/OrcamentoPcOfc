@@ -292,7 +292,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Hardware",
     q: "Qual potência de fonte eu preciso?",
-    a: "Some o consumo do processador e da placa de vídeo, acrescente cerca de 80 W para o resto do sistema e deixe folga de 30% a 40%. Ficar acima de 80% da capacidade da fonte o tempo todo não é recomendado. A verificação de compatibilidade do site faz essa estimativa quando você informa os modelos e a potência (ex.: 650W).",
+    a: "Some o consumo do processador e da placa de vídeo, acrescente cerca de 80 W para o resto do sistema e deixe folga de 30% a 40%. Ficar acima de 80% da capacidade da fonte o tempo todo não é recomendado. A verificação de compatibilidade do site faz essa estimativa quando você informa os modelos e a potência (ex.: 650W). Atenção: a estimativa é aproximada. A tabela de consumo do site tem data de revisão (aparece no aviso de energia) e exige atualização periódica, então confira sempre o consumo oficial (TDP/TBP) e a fonte recomendada no site do fabricante.",
     keywords: ["potencia", "quantos watts", "650w", "750w", "consumo"],
   },
   {

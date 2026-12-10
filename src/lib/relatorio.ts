@@ -15,7 +15,7 @@ import {
   urlValida,
   type ComponenteLinha,
 } from "./orcamento";
-import { analisarCompat, ordenarAvisos, type NivelCompat } from "./compat";
+import { AVISO_CONSUMO, analisarCompat, ordenarAvisos, type NivelCompat } from "./compat";
 import {
   AVISO_IA_PDF,
   PEDIDO_IA_FECHO,
@@ -157,6 +157,9 @@ export function blocosOrcamento(
           texto: `${a.titulo}: ${a.mensagem}${a.pecas.length ? ` (${a.pecas.join(", ")})` : ""}`,
         })),
       });
+      if (avisos.some((a) => a.titulo === "Fonte")) {
+        blocos.push({ t: "info", linhas: [`Sobre a estimativa de energia: ${AVISO_CONSUMO}`] });
+      }
     }
   }
 

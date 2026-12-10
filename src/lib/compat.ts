@@ -14,6 +14,20 @@ import { STORAGE_KEYS, ler, remover, salvar } from "./storage";
 export type NivelCompat = "atencao" | "conferir" | "ok";
 type Tipo = "cpu" | "placaMae" | "ram" | "fonte" | "cooler" | "gpu" | "armazenamento";
 
+/**
+ * Revisão da tabela de consumo (consumoCPU / consumoGPU).
+ * Os valores em watts são fixos e envelhecem: a cada lançamento de processador ou
+ * placa de vídeo, revise a tabela e atualize esta data.
+ */
+export const CONSUMO_REVISAO = {
+  data: "2026-12-10",
+  rotulo: "dezembro de 2026",
+  curto: "dez/2026",
+};
+/** Aviso mostrado ao usuário sempre que a estimativa de consumo aparece. */
+export const AVISO_CONSUMO = `Consumo estimado é aproximado: a tabela de watts do site foi revisada em ${CONSUMO_REVISAO.rotulo} e exige atualização periódica, então peças novas ou versões diferentes podem consumir mais. Confira o consumo oficial (TDP do processador e TBP/TGP da placa de vídeo) e a fonte recomendada no site do fabricante antes de comprar.`;
+const SUFIXO_CONSUMO = ` Valor aproximado (tabela revisada em ${CONSUMO_REVISAO.curto}, exige atualização): confira o consumo oficial no site do fabricante.`;
+
 export const REGRAS = {
   // Sockets reconhecidos (texto já normalizado: "AM-4" vira "am 4")
   sockets: [
@@ -58,7 +72,7 @@ export const REGRAS = {
     { tipo: "fonte", re: /\b(fonte|psu|fonte de alimentacao|power supply)\b/ },
     { tipo: "armazenamento", re: /\b(ssd|hd|hdd|nvme|m ?2|armazenamento)\b/ },
   ] as { tipo: Tipo; re: RegExp }[],
-  // Consumo aproximado em watts. A primeira regra que bater vale.
+  // Consumo APROXIMADO em watts (ver CONSUMO_REVISAO). A primeira regra que bater vale.
   consumoCPU: [
     { re: /\bryzen ?9\b/, w: 170 },
     { re: /\bryzen ?7\b/, w: 105 },
@@ -381,21 +395,21 @@ export function analisarCompat(linhas: readonly LinhaCompat[] | unknown): AvisoC
           add(
             "atencao",
             "Fonte",
-            `Consumo estimado de ~${estimado}W passa da potência da fonte (${w}W).`,
+            `Consumo estimado de ~${estimado}W passa da potência da fonte (${w}W).${SUFIXO_CONSUMO}`,
             [fonte.l],
           );
         else if (uso > REGRAS.limiteFonte)
           add(
             "conferir",
             "Fonte",
-            `Consumo estimado de ~${estimado}W usa ${pct}% da fonte de ${w}W. Confira se há folga suficiente.`,
+            `Consumo estimado de ~${estimado}W usa ${pct}% da fonte de ${w}W. Confira se há folga suficiente.${SUFIXO_CONSUMO}`,
             [fonte.l],
           );
         else
           add(
             "ok",
             "Fonte",
-            `Consumo estimado de ~${estimado}W para uma fonte de ${w}W (${pct}%).`,
+            `Consumo estimado de ~${estimado}W para uma fonte de ${w}W (${pct}%).${SUFIXO_CONSUMO}`,
             [fonte.l],
           );
       }
@@ -403,7 +417,7 @@ export function analisarCompat(linhas: readonly LinhaCompat[] | unknown): AvisoC
       add(
         "conferir",
         "Fonte",
-        `Cadastre a fonte para conferir a potência (consumo estimado ~${estimado}W).`,
+        `Cadastre a fonte para conferir a potência (consumo estimado ~${estimado}W).${SUFIXO_CONSUMO}`,
         [],
       );
     }

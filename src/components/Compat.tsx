@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2, Eye, EyeOff, Puzzle, Search, X } from "luc
 import { palavras, parecido } from "@/lib/texto";
 import { Button } from "@/components/ui/button";
 import {
+  AVISO_CONSUMO,
   ROTULO,
   avisosOcultos,
   definirAvisosOcultos,
@@ -289,6 +290,9 @@ export function CompatPainel({ avisos }: { avisos: AvisoCompat[] }) {
       <p className="compat-rodape">
         Verificação básica e local (socket, chipset, memória, fonte, cooler e M.2). Confirme sempre
         no site do fabricante.
+      </p>
+      <p className="compat-rodape compat-consumo" role="note">
+        <strong>Energia:</strong> {AVISO_CONSUMO}
       </p>
     </section>
   );

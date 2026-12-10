@@ -4235,3 +4235,8 @@
   color: var(--danger);
   font-size: 12.5px;
 }
+.compat-consumo {
+  border-left: 3px solid var(--warning);
+  padding-left: 10px;
+  margin-top: 6px;
+}
