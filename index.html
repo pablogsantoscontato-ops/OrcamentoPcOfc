@@ -1,161 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Orçamento PC · Início</title>
-    <link rel="stylesheet" href="css/index.css" />
-    <link rel="stylesheet" href="css/tema.css" />
-    <script src="js/transicao.js"></script>
-</head>
-<body>
-
-    <div class="container">
-
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <a href="index.html" class="logo">
-                🖥️ PC<span>Orçamento</span>
-                <small>v1.0</small>
-            </a>
-            <div class="topbar-actions">
-                <button class="theme-toggle" id="themeToggle">
-                    <span id="themeIcon">🌙</span>
-                    <span id="themeLabel">Escuro</span>
-                </button>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-btn" id="navDropdownBtn">
-                        📂 Navegar
-                        <span class="arrow" id="navArrow">▾</span>
-                    </button>
-                    <div class="nav-menu" id="navMenu">
-                        <a href="index.html" class="active"><span>🏠</span> Início</a>
-                        <a href="detalhes.html"><span>📄</span> Detalhes</a>
-                        <a href="historico.html"><span>📜</span> Histórico</a>
-                        <a href="notas.html"><span>📝</span> Notas <span class="badge primary">Novo</span></a>
-                        <a href="sobre.html"><span>ℹ️</span> Sobre</a>
-                        <a href="contato.html"><span>📧</span> Contato</a>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- BANNER -->
-        <div class="welcome-banner">
-            <h1>💻 Monte seu PC dos Sonhos</h1>
-            <p>Adicione componentes, defina orçamento e organize sua build com facilidade.</p>
-            <div class="badge-group">
-                <span class="badge">🛠️ 20+ categorias</span>
-                <span class="badge">📊 Controle financeiro</span>
-                <span class="badge">🔒 Dados locais</span>
-            </div>
-        </div>
-
-        <!-- CARD PRINCIPAL -->
-        <div class="card">
-            <div class="card-header">
-                <h2>📋 Componentes do PC</h2>
-                <div>
-                    <span class="badge" id="totalLinhas">0 componentes</span>
-                    <span class="badge-selecionados" id="selecionadosCount">0 selecionados</span>
-                    <span class="badge badge-danger">* Obrigatório</span>
-                </div>
-            </div>
-
-            <!-- BARRA DE AÇÕES -->
-            <div class="barra-acoes">
-                <div class="btn-group">
-                    <button class="btn btn-success" onclick="adicionarLinha()">➕ Adicionar Linha</button>
-                    <button class="btn btn-toggle" id="btnToggleTodos" onclick="alternarTodos()">
-                        <span class="icon">☑️</span>
-                        <span id="toggleTexto">Marcar Todos</span>
-                    </button>
-                    <button class="btn btn-danger" onclick="excluirSelecionados()">🗑️ Excluir Selecionados</button>
-                    <button class="btn btn-warning" onclick="limparTabela()">🗑️ Limpar Tudo</button>
-                </div>
-                <div class="btn-group">
-                    <button class="btn btn-primary" onclick="confirmarEnviar()">
-                        ✅ Confirmar e enviar para Detalhes
-                    </button>
-                </div>
-            </div>
-
-            <!-- TABELA -->
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width:30px;">#</th>
-                            <th style="width:30px;">
-                                <input type="checkbox" id="selectAll" onchange="toggleAllCheckboxes()" />
-                            </th>
-                            <th style="min-width:100px;">Categoria <span class="obrigatorio">*</span></th>
-                            <th style="min-width:100px;">Marca <span class="obrigatorio">*</span></th>
-                            <th style="min-width:110px;">Modelo/Nome <span class="obrigatorio">*</span></th>
-                            <th style="min-width:100px;">Compatibilidade <span class="obrigatorio">*</span></th>
-                            <th style="min-width:80px;">Garantia</th>
-                            <th style="min-width:100px;">Loja <span class="obrigatorio">*</span></th>
-                            <th style="min-width:80px;">Link</th>
-                            <th style="min-width:60px;">RGB</th>
-                            <th style="min-width:60px;">Cor</th>
-                            <th style="min-width:70px;">Qtd <span class="obrigatorio">*</span></th>
-                            <th style="min-width:80px;">Valor R$</th>
-                            <th style="min-width:80px;">Prioridade</th>
-                            <th style="min-width:80px;">Status</th>
-                            <th style="min-width:80px;">Data Compra</th>
-                            <th style="min-width:100px;">Observações</th>
-                            <th style="min-width:70px;">Compatível?</th>
-                            <th style="width:90px;">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabelaBody">
-                        <!-- Linhas geradas pelo JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- RESUMO -->
-            <div style="margin-top:20px; padding-top:20px; border-top:2px solid var(--border-color);">
-                <div class="orcamento-container">
-                    <label>
-                        💰 Orçamento Máximo:
-                        <input type="text" id="orcamentoMaximo" placeholder="Ex: R$ 3.000,00" oninput="formatarMoeda(this)" onblur="finalizarMoeda(this)" inputmode="decimal" autocomplete="off" />
-                    </label>
-                    <button class="btn btn-primary" onclick="confirmarEnviar()">
-                        ✅ Confirmar e enviar para Detalhes
-                    </button>
-                </div>
-
-                <div class="resumo-grid" id="resumoGrid">
-                    <div class="resumo-item">
-                        <div class="label" id="totalAtualLabel">💰 Total Atual</div>
-                        <div class="valor" id="totalAtual">R$ 0,00</div>
-                    </div>
-                    <div class="resumo-item">
-                        <div class="label">📊 Orçamento Máximo</div>
-                        <div class="valor" id="orcamentoMaximoDisplay">R$ 0,00</div>
-                    </div>
-                    <div class="resumo-item">
-                        <div class="label">✅ Sobrou</div>
-                        <div class="valor positivo" id="sobrou">R$ 0,00</div>
-                    </div>
-                    <div class="resumo-item">
-                        <div class="label">⚠️ Passou</div>
-                        <div class="valor" id="passou">R$ 0,00</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- TOAST -->
-    <div class="toast" id="toast">
-        <span class="icon" id="toastIcon">✅</span>
-        <span class="msg" id="toastMsg">Pronto!</span>
-    </div>
-
-    <script src="js/index.js"></script>
-
-</body>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PC Orçamento</title>
+    <meta
+      name="description"
+      content="Monte, organize e exporte orçamentos de PC com controle financeiro em tempo real. Tudo salvo no seu navegador."
+    />
+    <meta name="author" content="Pablo Gonçalves Santos" />
+    <meta name="theme-color" content="#ea7a2c" />
+    <meta property="og:title" content="PC Orçamento" />
+    <meta
+      property="og:description"
+      content="Monte, organize e exporte orçamentos de PC com controle financeiro em tempo real."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%BASE_URL%og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.png" />
+    <script>
+      // Aplica o tema salvo antes de pintar a página (evita "piscar" claro/escuro).
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light")
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Ative o JavaScript para usar o PC Orçamento.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
