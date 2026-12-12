@@ -197,201 +197,205 @@ function HistoricoPage() {
           exportar depois em qualquer aparelho.
         </PedirLogin>
       ) : (
-      <>
-      <section className="pc-card">
-        <div className="pc-card-header">
-          <h2>
-            <History className="h-5 w-5 text-[var(--accent-brand)]" />
-            Orçamentos Salvos
-          </h2>
-          <div>
-            <span className="pc-badge">
-              {historico.length} orçamento{historico.length === 1 ? "" : "s"}
-            </span>
-            <span className="badge-selecionados">{selecionadosCount} selecionados</span>
-          </div>
-        </div>
-
-        <div className="barra-acoes">
-          <div className="btn-group">
-            <Button
-              variant="ghost"
-              type="button"
-              className={`btn-toggle ${allSelected ? "marcado" : ""}`}
-              onClick={alternarTodos}
-            >
-              {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
-              <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
-            </Button>
-            <Button
-              variant="ghost"
-              type="button"
-              className="pc-btn pc-btn-danger"
-              onClick={excluirSelecionados}
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              Excluir Selecionados
-            </Button>
-            <Button
-              variant="ghost"
-              type="button"
-              className="pc-btn pc-btn-warning"
-              onClick={limparHistorico}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Limpar Tudo
-            </Button>
-          </div>
-          <div className="btn-group">
-            <Button
-              variant="ghost"
-              type="button"
-              className="pc-btn pc-btn-recuperar"
-              onClick={recuperarSelecionado}
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Recuperar
-            </Button>
-          </div>
-        </div>
-
-        {historico.length === 0 ? (
-          <div className="empty-state">
-            <Inbox className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
-            <h3>Nenhum orçamento salvo</h3>
-            <p>Volte ao início e crie seu primeiro orçamento.</p>
-            <div className="mt-5">
-              <Button
-                variant="ghost"
-                type="button"
-                className="pc-btn pc-btn-primary"
-                onClick={() => void navigate({ to: "/" })}
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Ir para o Início
-              </Button>
+        <>
+          <section className="pc-card">
+            <div className="pc-card-header">
+              <h2>
+                <History className="h-5 w-5 text-[var(--accent-brand)]" />
+                Orçamentos Salvos
+              </h2>
+              <div>
+                <span className="pc-badge">
+                  {historico.length} orçamento{historico.length === 1 ? "" : "s"}
+                </span>
+                <span className="badge-selecionados">{selecionadosCount} selecionados</span>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="table-wrapper table-wrapper--cards">
-            <table className="pc-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>
-                    <input
-                      type="checkbox"
-                      className="pc-checkbox"
-                      checked={allSelected}
-                      onChange={alternarTodos}
-                      aria-label="Selecionar todos"
-                    />
-                  </th>
-                  <th>Data</th>
-                  <th>Componentes</th>
-                  <th>Total</th>
-                  <th>Orçamento Máx</th>
-                  <th>Situação</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                {historico.map((item, idx) => {
-                  const total = calcularTotalLinhas(item.linhas || []);
-                  const orcamento = item.orcamentoMaximo || 0;
-                  const dentro = orcamento - total >= 0;
-                  const dataStr = new Date(
-                    item.data || item.timestamp || Date.now(),
-                  ).toLocaleString("pt-BR");
-                  return (
-                    <tr key={item.id ?? idx} className={item.selecionado ? "selecionado" : ""}>
-                      <td
-                        data-label="Item"
-                        className="text-center font-semibold text-muted-foreground"
-                      >
-                        {idx + 1}
-                      </td>
-                      <td className="text-center">
+
+            <div className="barra-acoes">
+              <div className="btn-group">
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className={`btn-toggle ${allSelected ? "marcado" : ""}`}
+                  onClick={alternarTodos}
+                >
+                  {allSelected ? (
+                    <Square className="h-4 w-4" />
+                  ) : (
+                    <CheckSquare className="h-4 w-4" />
+                  )}
+                  <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className="pc-btn pc-btn-danger"
+                  onClick={excluirSelecionados}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Excluir Selecionados
+                </Button>
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className="pc-btn pc-btn-warning"
+                  onClick={limparHistorico}
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Limpar Tudo
+                </Button>
+              </div>
+              <div className="btn-group">
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className="pc-btn pc-btn-recuperar"
+                  onClick={recuperarSelecionado}
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  Recuperar
+                </Button>
+              </div>
+            </div>
+
+            {historico.length === 0 ? (
+              <div className="empty-state">
+                <Inbox className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
+                <h3>Nenhum orçamento salvo</h3>
+                <p>Volte ao início e crie seu primeiro orçamento.</p>
+                <div className="mt-5">
+                  <Button
+                    variant="ghost"
+                    type="button"
+                    className="pc-btn pc-btn-primary"
+                    onClick={() => void navigate({ to: "/" })}
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Ir para o Início
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="table-wrapper table-wrapper--cards">
+                <table className="pc-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>
                         <input
                           type="checkbox"
                           className="pc-checkbox"
-                          checked={Boolean(item.selecionado)}
-                          onChange={() =>
-                            atualizar(
-                              historico.map((h) =>
-                                h.id === item.id ? { ...h, selecionado: !h.selecionado } : h,
-                              ),
-                            )
-                          }
+                          checked={allSelected}
+                          onChange={alternarTodos}
+                          aria-label="Selecionar todos"
                         />
-                      </td>
-                      <td data-label="Data">{dataStr}</td>
-                      <td data-label="Componentes">{item.linhas?.length || 0} itens</td>
-                      <td data-label="Total">R$ {fmt2(total)}</td>
-                      <td data-label="Orçamento Máx">
-                        {orcamento > 0 ? `R$ ${fmt2(orcamento)}` : "Não definido"}
-                      </td>
-                      <td
-                        data-label="Situação"
-                        className={
-                          orcamento === 0
-                            ? "font-semibold text-muted-foreground"
-                            : dentro
-                              ? "font-semibold text-[var(--green)]"
-                              : "font-semibold text-[var(--danger)]"
-                        }
-                      >
-                        {orcamento === 0 ? "— Sem teto" : dentro ? "Dentro do teto" : "Excedeu"}
-                      </td>
-                      <td data-label="Ações" data-full="true">
-                        <div className="row-actions">
-                          <Button
-                            variant="ghost"
-                            type="button"
-                            className="pc-btn pc-btn-primary pc-btn-sm"
-                            onClick={() => setModalItem(item)}
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            Ver
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            type="button"
-                            className="pc-btn pc-btn-recuperar pc-btn-sm"
-                            onClick={() => recuperarOrcamento(item)}
-                          >
-                            <RefreshCw className="h-3.5 w-3.5" />
-                            Recuperar
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            type="button"
-                            className="pc-btn pc-btn-danger pc-btn-sm"
-                            onClick={() => excluirOrcamento(item.id)}
-                            aria-label="Excluir orçamento"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </Button>
-                        </div>
-                      </td>
+                      </th>
+                      <th>Data</th>
+                      <th>Componentes</th>
+                      <th>Total</th>
+                      <th>Orçamento Máx</th>
+                      <th>Situação</th>
+                      <th>Ações</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+                  </thead>
+                  <tbody>
+                    {historico.map((item, idx) => {
+                      const total = calcularTotalLinhas(item.linhas || []);
+                      const orcamento = item.orcamentoMaximo || 0;
+                      const dentro = orcamento - total >= 0;
+                      const dataStr = new Date(
+                        item.data || item.timestamp || Date.now(),
+                      ).toLocaleString("pt-BR");
+                      return (
+                        <tr key={item.id ?? idx} className={item.selecionado ? "selecionado" : ""}>
+                          <td
+                            data-label="Item"
+                            className="text-center font-semibold text-muted-foreground"
+                          >
+                            {idx + 1}
+                          </td>
+                          <td className="text-center">
+                            <input
+                              type="checkbox"
+                              className="pc-checkbox"
+                              checked={Boolean(item.selecionado)}
+                              onChange={() =>
+                                atualizar(
+                                  historico.map((h) =>
+                                    h.id === item.id ? { ...h, selecionado: !h.selecionado } : h,
+                                  ),
+                                )
+                              }
+                            />
+                          </td>
+                          <td data-label="Data">{dataStr}</td>
+                          <td data-label="Componentes">{item.linhas?.length || 0} itens</td>
+                          <td data-label="Total">R$ {fmt2(total)}</td>
+                          <td data-label="Orçamento Máx">
+                            {orcamento > 0 ? `R$ ${fmt2(orcamento)}` : "Não definido"}
+                          </td>
+                          <td
+                            data-label="Situação"
+                            className={
+                              orcamento === 0
+                                ? "font-semibold text-muted-foreground"
+                                : dentro
+                                  ? "font-semibold text-[var(--green)]"
+                                  : "font-semibold text-[var(--danger)]"
+                            }
+                          >
+                            {orcamento === 0 ? "— Sem teto" : dentro ? "Dentro do teto" : "Excedeu"}
+                          </td>
+                          <td data-label="Ações" data-full="true">
+                            <div className="row-actions">
+                              <Button
+                                variant="ghost"
+                                type="button"
+                                className="pc-btn pc-btn-primary pc-btn-sm"
+                                onClick={() => setModalItem(item)}
+                              >
+                                <Eye className="h-3.5 w-3.5" />
+                                Ver
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                type="button"
+                                className="pc-btn pc-btn-recuperar pc-btn-sm"
+                                onClick={() => recuperarOrcamento(item)}
+                              >
+                                <RefreshCw className="h-3.5 w-3.5" />
+                                Recuperar
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                type="button"
+                                className="pc-btn pc-btn-danger pc-btn-sm"
+                                onClick={() => excluirOrcamento(item.id)}
+                                aria-label="Excluir orçamento"
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </Button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
 
-      {historico.length > 0 && (
-        <section className="pc-card">
-          <p className="export-ajuda">
-            Marque um ou mais orçamentos, escolha PDF ou TXT e visualize ou baixe.
-          </p>
-          <ExportBar montar={montarRelatorio} semCopiar />
-        </section>
-      )}
-      </>
+          {historico.length > 0 && (
+            <section className="pc-card">
+              <p className="export-ajuda">
+                Marque um ou mais orçamentos, escolha PDF ou TXT e visualize ou baixe.
+              </p>
+              <ExportBar montar={montarRelatorio} semCopiar />
+            </section>
+          )}
+        </>
       )}
 
       {modalItem && (

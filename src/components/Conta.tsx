@@ -1,5 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { AlertTriangle, Archive, CloudOff, LogIn, ShieldCheck, Trash2, UserRound, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Archive,
+  CloudOff,
+  LogIn,
+  ShieldCheck,
+  Trash2,
+  UserRound,
+  X,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { EXEMPLOS_INICIAIS, type ComponenteLinha } from "@/lib/orcamento";
@@ -68,7 +77,10 @@ export function BotaoConta({ onClick }: { onClick?: () => void }) {
 export function PedirLogin({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <section className="pc-card pedir-login">
-      <ShieldCheck className="mx-auto mb-3 h-11 w-11 text-[var(--accent-brand)]" aria-hidden="true" />
+      <ShieldCheck
+        className="mx-auto mb-3 h-11 w-11 text-[var(--accent-brand)]"
+        aria-hidden="true"
+      />
       <h2>{titulo}</h2>
       <p>{children}</p>
       <div className="pedir-login-acoes">
@@ -153,7 +165,15 @@ export function visitanteTemOrcamento(): boolean {
   const linhas = lerJSON<unknown>(STORAGE_KEYS.linhas, null);
   if (!Array.isArray(linhas)) return false;
   const assinatura = (l: Partial<ComponenteLinha>) =>
-    [l.categoria, l.marca, l.modelo, l.compatibilidade, l.loja, Number(l.valor) || 0, Number(l.quantidade) || 0]
+    [
+      l.categoria,
+      l.marca,
+      l.modelo,
+      l.compatibilidade,
+      l.loja,
+      Number(l.valor) || 0,
+      Number(l.quantidade) || 0,
+    ]
       .map((x) => String(x ?? "").trim())
       .join("|");
   const exemplos = EXEMPLOS_INICIAIS.map(assinatura);
@@ -216,7 +236,11 @@ export function FaixaSemConta() {
         <Link to="/conta" search={{ modo: "criar" }} className="pc-btn pc-btn-primary pc-btn-sm">
           Criar conta
         </Link>
-        <Link to="/conta" search={{ modo: "entrar" }} className="pc-btn pc-btn-outline-light pc-btn-sm">
+        <Link
+          to="/conta"
+          search={{ modo: "entrar" }}
+          className="pc-btn pc-btn-outline-light pc-btn-sm"
+        >
           <LogIn className="h-3.5 w-3.5" /> Entrar
         </Link>
         <Button

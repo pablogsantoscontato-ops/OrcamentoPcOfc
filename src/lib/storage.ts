@@ -43,7 +43,9 @@ const NA_CONTA: Record<string, string> = {
   [STORAGE_KEYS.formato]: "formato_exportacao",
   [STORAGE_KEYS.atlasNome]: "atlas_nome",
 };
-const DA_CONTA: Record<string, string> = Object.fromEntries(Object.entries(NA_CONTA).map(([a, b]) => [b, a]));
+const DA_CONTA: Record<string, string> = Object.fromEntries(
+  Object.entries(NA_CONTA).map(([a, b]) => [b, a]),
+);
 
 /** Sem conta, estas valem enquanto a aba estiver aberta. Histórico e notas pedem login. */
 const NA_ABA = new Set<string>([
@@ -157,7 +159,9 @@ export function salvar(chave: string, valor: string): boolean {
     }
   }
   if (valor.length > LIMITE_VALOR) {
-    avisarErro("Este conteúdo é grande demais para salvar. Apague itens antigos do histórico ou das notas.");
+    avisarErro(
+      "Este conteúdo é grande demais para salvar. Apague itens antigos do histórico ou das notas.",
+    );
     return false;
   }
   if (mem.get(chave) === valor) return true;
@@ -292,7 +296,9 @@ export async function enviar(): Promise<void> {
               id,
               dados: item,
               total: Math.max(0, Math.min(99_999_999, Number(item.total) || 0)),
-              criado_em: Number.isNaN(criado.getTime()) ? new Date().toISOString() : criado.toISOString(),
+              criado_em: Number.isNaN(criado.getTime())
+                ? new Date().toISOString()
+                : criado.toISOString(),
             });
           }
         }
@@ -356,7 +362,10 @@ async function carregarDaConta(): Promise<void> {
     ultimoDados.set(d.chave, d.valor);
   }
   const historico = orcs.map((o) => {
-    const item = { ...(o.dados && typeof o.dados === "object" ? (o.dados as object) : {}), id: Number(o.id) };
+    const item = {
+      ...(o.dados && typeof o.dados === "object" ? (o.dados as object) : {}),
+      id: Number(o.id),
+    };
     ultimoHistorico.set(Number(o.id), JSON.stringify(item));
     return item;
   });
@@ -451,7 +460,10 @@ export function apagarDadosAntigos(): void {
 /* ---------- conta ---------- */
 
 /** Ao abrir o site (antes de mostrar as páginas). */
-export async function iniciarArmazenamento(): Promise<{ tipo: string | null; erro: string | null }> {
+export async function iniciarArmazenamento(): Promise<{
+  tipo: string | null;
+  erro: string | null;
+}> {
   carregarVisitante();
   let r: { tipo: string | null; erro: string | null } = { tipo: null, erro: null };
   try {
@@ -469,7 +481,9 @@ export async function iniciarArmazenamento(): Promise<{ tipo: string | null; err
       mudar({ status: "offline", erro: SB.traduzirErro(e) });
       const tentar = () => {
         if (!estado.usuario || carregado) return;
-        carregarDaConta().catch((err: unknown) => mudar({ status: "offline", erro: SB.traduzirErro(err) }));
+        carregarDaConta().catch((err: unknown) =>
+          mudar({ status: "offline", erro: SB.traduzirErro(err) }),
+        );
       };
       window.addEventListener("online", tentar);
       setTimeout(tentar, 15_000);
@@ -480,7 +494,12 @@ export async function iniciarArmazenamento(): Promise<{ tipo: string | null; err
     // fechando ou trocando de aba: envia na hora o que faltar
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") void enviar();
-      else if (estado.usuario && carregado && !sujos.size && Date.now() - ultimaConferencia > 60_000) {
+      else if (
+        estado.usuario &&
+        carregado &&
+        !sujos.size &&
+        Date.now() - ultimaConferencia > 60_000
+      ) {
         ultimaConferencia = Date.now();
         // voltou para a aba: confere se mudou algo em outro aparelho
         carregarDaConta().catch(() => mudar({ status: "salvo" }));

@@ -176,66 +176,66 @@ function NotasPage() {
           aparelho em que você entrar.
         </PedirLogin>
       ) : (
-      <>
-      <section className="pc-card">
-        <div className="nota-header">
-          <div className="info">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-              <NotebookPen className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
-              Notas
-            </span>
-            <span className={`contador ${classeContador}`} aria-live="polite">
-              {texto.length}/{LIMITE_NOTAS}
-            </span>
-            <span>{status}</span>
-          </div>
-          <div className="btn-group-acoes">
-            <Button
-              variant="ghost"
-              type="button"
-              className="pc-btn pc-btn-outline-light pc-btn-sm"
-              onClick={handleExcluir}
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              Excluir
-            </Button>
-          </div>
-        </div>
+        <>
+          <section className="pc-card">
+            <div className="nota-header">
+              <div className="info">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
+                  <NotebookPen className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
+                  Notas
+                </span>
+                <span className={`contador ${classeContador}`} aria-live="polite">
+                  {texto.length}/{LIMITE_NOTAS}
+                </span>
+                <span>{status}</span>
+              </div>
+              <div className="btn-group-acoes">
+                <Button
+                  variant="ghost"
+                  type="button"
+                  className="pc-btn pc-btn-outline-light pc-btn-sm"
+                  onClick={handleExcluir}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Excluir
+                </Button>
+              </div>
+            </div>
 
-        <div className="textarea-wrapper">
-          <textarea
-            ref={areaRef}
-            value={texto}
-            onChange={(e) => handleChange(e.target.value)}
-            onPaste={handlePaste}
-            onBeforeInput={handleBeforeInput}
-            placeholder={`Digite suas anotações aqui... (máximo ${LIMITE_NOTAS.toLocaleString("pt-BR")} caracteres)`}
-            maxLength={LIMITE_NOTAS}
-            spellCheck
-            aria-label="Suas notas"
-            aria-describedby="nota-limite"
-            className="pc-textarea"
-          />
-        </div>
-        <p id="nota-limite" className="nota-limite-msg" role="status" aria-live="polite">
-          {aviso}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
-          <span>Use a barra de rolagem para navegar por textos longos</span>
-          <span>Salvo automaticamente na sua conta</span>
-        </div>
-      </section>
+            <div className="textarea-wrapper">
+              <textarea
+                ref={areaRef}
+                value={texto}
+                onChange={(e) => handleChange(e.target.value)}
+                onPaste={handlePaste}
+                onBeforeInput={handleBeforeInput}
+                placeholder={`Digite suas anotações aqui... (máximo ${LIMITE_NOTAS.toLocaleString("pt-BR")} caracteres)`}
+                maxLength={LIMITE_NOTAS}
+                spellCheck
+                aria-label="Suas notas"
+                aria-describedby="nota-limite"
+                className="pc-textarea"
+              />
+            </div>
+            <p id="nota-limite" className="nota-limite-msg" role="status" aria-live="polite">
+              {aviso}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
+              <span>Use a barra de rolagem para navegar por textos longos</span>
+              <span>Salvo automaticamente na sua conta</span>
+            </div>
+          </section>
 
-      <section className="pc-card">
-        <h2 className="export-titulo">Exportar notas</h2>
-        <p className="export-ajuda">
-          <Info className="h-3.5 w-3.5" /> O mesmo PDF bonito serve para o orçamento e para as
-          notas: aqui ele sai com o título &ldquo;Minhas notas&rdquo;, data e o seu texto completo,
-          sem cortes. Escolha PDF ou TXT e visualize ou baixe.
-        </p>
-        <ExportBar montar={montarRelatorio} />
-      </section>
-      </>
+          <section className="pc-card">
+            <h2 className="export-titulo">Exportar notas</h2>
+            <p className="export-ajuda">
+              <Info className="h-3.5 w-3.5" /> O mesmo PDF bonito serve para o orçamento e para as
+              notas: aqui ele sai com o título &ldquo;Minhas notas&rdquo;, data e o seu texto
+              completo, sem cortes. Escolha PDF ou TXT e visualize ou baixe.
+            </p>
+            <ExportBar montar={montarRelatorio} />
+          </section>
+        </>
       )}
     </AppShell>
   );

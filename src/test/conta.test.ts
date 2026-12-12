@@ -34,7 +34,8 @@ function supabaseFalso(dados: { chave: string; valor: string }[] = [], orcs: unk
     });
     if (url.includes("grant_type=password")) {
       const b = JSON.parse(String(init?.body)) as { password: string };
-      if (b.password !== "Senha!123") return resp({ error_code: "invalid_credentials", msg: "Invalid login credentials" }, 400);
+      if (b.password !== "Senha!123")
+        return resp({ error_code: "invalid_credentials", msg: "Invalid login credentials" }, 400);
       return resp({
         access_token: "tok",
         refresh_token: "ref",
@@ -91,7 +92,14 @@ describe("Com conta", () => {
   it("ao entrar, traz os dados da conta e junta o rascunho da aba", async () => {
     supabaseFalso(
       [{ chave: "notas", valor: "nota da nuvem" }],
-      [{ id: 5, dados: { linhas: [], total: 10, data: "2026-12-01T10:00:00Z" }, total: 10, criado_em: "2026-12-01T10:00:00Z" }],
+      [
+        {
+          id: 5,
+          dados: { linhas: [], total: 10, data: "2026-12-01T10:00:00Z" },
+          total: 10,
+          criado_em: "2026-12-01T10:00:00Z",
+        },
+      ],
     );
     await iniciarArmazenamento();
     salvar(STORAGE_KEYS.linhas, '[{"id":1}]');
@@ -109,10 +117,15 @@ describe("Com conta", () => {
     await entrarConta("teste@exemplo.com", "Senha!123");
     pedidos.length = 0;
     salvar(STORAGE_KEYS.notas, "oi");
-    salvar(STORAGE_KEYS.historico, JSON.stringify([{ id: 7, linhas: [], total: 3, data: "2026-12-10T00:00:00Z" }]));
+    salvar(
+      STORAGE_KEYS.historico,
+      JSON.stringify([{ id: 7, linhas: [], total: 3, data: "2026-12-10T00:00:00Z" }]),
+    );
     await enviar();
     const dados = pedidos.find((p) => p.url.includes("/rest/v1/dados") && p.metodo === "POST");
-    expect(dados?.corpo).toEqual([expect.objectContaining({ chave: "notas", valor: "oi", user_id: "u1" })]);
+    expect(dados?.corpo).toEqual([
+      expect.objectContaining({ chave: "notas", valor: "oi", user_id: "u1" }),
+    ]);
     expect(dados?.auth).toBe("Bearer tok");
     const orc = pedidos.find((p) => p.url.includes("/rest/v1/orcamentos") && p.metodo === "POST");
     expect(orc?.corpo).toEqual([expect.objectContaining({ id: 7, total: 3 })]);
@@ -125,7 +138,10 @@ describe("Com conta", () => {
   });
 
   it("leva os dados da versão antiga para a conta e apaga do navegador", async () => {
-    localStorage.setItem(STORAGE_KEYS.historico, JSON.stringify([{ id: 1, linhas: [], total: 1, data: "2025-01-01" }]));
+    localStorage.setItem(
+      STORAGE_KEYS.historico,
+      JSON.stringify([{ id: 1, linhas: [], total: 1, data: "2025-01-01" }]),
+    );
     localStorage.setItem(STORAGE_KEYS.notas, "nota antiga");
     const pedidos = supabaseFalso();
     await iniciarArmazenamento();
@@ -133,7 +149,9 @@ describe("Com conta", () => {
     await entrarConta("teste@exemplo.com", "Senha!123");
     expect(estadoConta().importados).toBe(1);
     expect(temDadosAntigos()).toBe(false);
-    expect(pedidos.some((p) => p.url.includes("/rest/v1/orcamentos") && p.metodo === "POST")).toBe(true);
+    expect(pedidos.some((p) => p.url.includes("/rest/v1/orcamentos") && p.metodo === "POST")).toBe(
+      true,
+    );
     expect(ler(STORAGE_KEYS.notas)).toBe("nota antiga");
   });
 

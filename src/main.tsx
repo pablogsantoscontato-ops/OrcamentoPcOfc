@@ -34,8 +34,10 @@ if (el) {
   // Antes de mostrar as páginas: confere o login e traz os dados da conta
   void iniciarArmazenamento().then(({ tipo, erro }) => {
     const base = import.meta.env.BASE_URL;
-    if (erro) window.history.replaceState(null, "", `${base}conta?aviso=${encodeURIComponent(erro)}`);
-    else if (tipo === "recovery") window.history.replaceState(null, "", `${base}conta?modo=nova-senha`);
+    if (erro)
+      window.history.replaceState(null, "", `${base}conta?aviso=${encodeURIComponent(erro)}`);
+    else if (tipo === "recovery")
+      window.history.replaceState(null, "", `${base}conta?modo=nova-senha`);
     else if (tipo === "signup" || tipo === "email_change" || tipo === "magiclink")
       window.history.replaceState(null, "", `${base}conta?confirmado=1`);
     el.innerHTML = "";

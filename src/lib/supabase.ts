@@ -99,7 +99,12 @@ export function traduzirErro(e: unknown): string {
 
 async function pedir(
   caminho: string,
-  opcoes: { metodo?: string; corpo?: unknown; token?: string | null; cabecalhos?: Record<string, string> } = {},
+  opcoes: {
+    metodo?: string;
+    corpo?: unknown;
+    token?: string | null;
+    cabecalhos?: Record<string, string>;
+  } = {},
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): Promise<any> {
   const r = await fetch(SUPABASE_URL + caminho, {
@@ -122,7 +127,12 @@ async function pedir(
   }
   if (!r.ok) {
     const msg =
-      dados?.msg || dados?.message || dados?.error_description || dados?.error_code || dados?.error || `Erro ${r.status}`;
+      dados?.msg ||
+      dados?.message ||
+      dados?.error_description ||
+      dados?.error_code ||
+      dados?.error ||
+      `Erro ${r.status}`;
     throw new ErroSupabase(String(msg), r.status);
   }
   return dados;
@@ -138,7 +148,10 @@ async function renovar(): Promise<Sessao | null> {
   if (!sessao) return null;
   if (!renovando) {
     const rt = sessao.refresh_token;
-    renovando = pedir("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", corpo: { refresh_token: rt } })
+    renovando = pedir("/auth/v1/token?grant_type=refresh_token", {
+      metodo: "POST",
+      corpo: { refresh_token: rt },
+    })
       .then((d) => {
         const s = paraSessao(d);
         guardarSessao(s);
@@ -228,10 +241,13 @@ export async function entrar(email: string, senha: string): Promise<Usuario> {
 
 /** Cria a conta. Devolve true se já entrou direto (sem precisar confirmar o e-mail). */
 export async function cadastrar(email: string, senha: string, nome: string): Promise<boolean> {
-  const d = await pedir(`/auth/v1/signup?redirect_to=${encodeURIComponent(enderecoSite() + "conta")}`, {
-    metodo: "POST",
-    corpo: { email: email.trim(), password: senha, data: { nome: nome.trim().slice(0, 40) } },
-  });
+  const d = await pedir(
+    `/auth/v1/signup?redirect_to=${encodeURIComponent(enderecoSite() + "conta")}`,
+    {
+      metodo: "POST",
+      corpo: { email: email.trim(), password: senha, data: { nome: nome.trim().slice(0, 40) } },
+    },
+  );
   if (d?.access_token) {
     guardarSessao(paraSessao(d));
     return true;
@@ -260,7 +276,11 @@ export async function sair(): Promise<void> {
 }
 
 export async function excluirConta(): Promise<void> {
-  await pedir("/rest/v1/rpc/excluir_minha_conta", { metodo: "POST", corpo: {}, token: await token() });
+  await pedir("/rest/v1/rpc/excluir_minha_conta", {
+    metodo: "POST",
+    corpo: {},
+    token: await token(),
+  });
   guardarSessao(null);
 }
 
@@ -285,7 +305,12 @@ export async function gravarDados(linhas: LinhaDado[]): Promise<void> {
   const uid = sessao?.user.id;
   await pedir("/rest/v1/dados?on_conflict=user_id,chave", {
     metodo: "POST",
-    corpo: linhas.map((l) => ({ user_id: uid, chave: l.chave, valor: l.valor, atualizado_em: new Date().toISOString() })),
+    corpo: linhas.map((l) => ({
+      user_id: uid,
+      chave: l.chave,
+      valor: l.valor,
+      atualizado_em: new Date().toISOString(),
+    })),
     token: await token(),
     cabecalhos: { Prefer: "resolution=merge-duplicates,return=minimal" },
   });
@@ -300,9 +325,12 @@ export async function apagarDados(chaves: string[]): Promise<void> {
 }
 
 export async function baixarOrcamentos(): Promise<LinhaOrcamento[]> {
-  return pedir("/rest/v1/orcamentos?select=id,dados,total,criado_em&order=criado_em.desc&limit=500", {
-    token: await token(),
-  });
+  return pedir(
+    "/rest/v1/orcamentos?select=id,dados,total,criado_em&order=criado_em.desc&limit=500",
+    {
+      token: await token(),
+    },
+  );
 }
 
 export async function gravarOrcamentos(lista: LinhaOrcamento[]): Promise<void> {
@@ -318,5 +346,8 @@ export async function gravarOrcamentos(lista: LinhaOrcamento[]): Promise<void> {
 
 export async function apagarOrcamentos(ids: number[]): Promise<void> {
   if (!ids.length) return;
-  await pedir(`/rest/v1/orcamentos?id=in.(${ids.join(",")})`, { metodo: "DELETE", token: await token() });
+  await pedir(`/rest/v1/orcamentos?id=in.(${ids.join(",")})`, {
+    metodo: "DELETE",
+    token: await token(),
+  });
 }

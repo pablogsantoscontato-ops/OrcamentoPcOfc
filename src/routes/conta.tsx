@@ -49,14 +49,16 @@ export const Route = createFileRoute("/conta")({
       ? (s["modo"] as Modo)
       : undefined,
     aviso: typeof s["aviso"] === "string" ? s["aviso"].slice(0, 200) : undefined,
-    confirmado: s["confirmado"] === 1 || s["confirmado"] === "1" || s["confirmado"] === true || undefined,
+    confirmado:
+      s["confirmado"] === 1 || s["confirmado"] === "1" || s["confirmado"] === true || undefined,
   }),
   head: () => ({
     meta: [
       { title: "Orçamento PC · Conta" },
       {
         name: "description",
-        content: "Entre na sua conta para salvar orçamentos, histórico e notas e ver os últimos orçamentos.",
+        content:
+          "Entre na sua conta para salvar orçamentos, histórico e notas e ver os últimos orçamentos.",
       },
     ],
   }),
@@ -171,7 +173,8 @@ function Visitante({ busca }: { busca: BuscaConta }) {
   );
 
   useEffect(() => {
-    if (busca.modo === "criar" || busca.modo === "entrar" || busca.modo === "esqueci") setModo(busca.modo);
+    if (busca.modo === "criar" || busca.modo === "entrar" || busca.modo === "esqueci")
+      setModo(busca.modo);
   }, [busca.modo]);
 
   const trocarModo = (m: Modo) => {
@@ -216,7 +219,8 @@ function Visitante({ busca }: { busca: BuscaConta }) {
         await esqueciSenha(email);
         setMsg({
           tipo: "ok",
-          texto: "Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha. Veja também o spam.",
+          texto:
+            "Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha. Veja também o spam.",
         });
       }
     } catch (err) {
@@ -231,17 +235,25 @@ function Visitante({ busca }: { busca: BuscaConta }) {
       <section className="pc-card">
         {modo !== "esqueci" && (
           <div className="conta-abas" role="tablist" aria-label="Entrar ou criar conta">
-            <button type="button" role="tab" aria-selected={modo === "entrar"} onClick={() => trocarModo("entrar")}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={modo === "entrar"}
+              onClick={() => trocarModo("entrar")}
+            >
               Entrar
             </button>
-            <button type="button" role="tab" aria-selected={modo === "criar"} onClick={() => trocarModo("criar")}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={modo === "criar"}
+              onClick={() => trocarModo("criar")}
+            >
               Criar conta
             </button>
           </div>
         )}
-        {modo === "esqueci" && (
-          <h2 className="mb-3 text-lg font-bold">Esqueci minha senha</h2>
-        )}
+        {modo === "esqueci" && <h2 className="mb-3 text-lg font-bold">Esqueci minha senha</h2>}
 
         <form className="conta-form" onSubmit={(e) => void enviar(e)} noValidate>
           {modo === "criar" && (
@@ -280,7 +292,12 @@ function Visitante({ busca }: { busca: BuscaConta }) {
           {modo === "criar" && (
             <>
               <RegrasSenha senha={senha} />
-              <CampoSenha rotulo="Repita a senha" valor={senha2} onChange={setSenha2} autoComplete="new-password" />
+              <CampoSenha
+                rotulo="Repita a senha"
+                valor={senha2}
+                onChange={setSenha2}
+                autoComplete="new-password"
+              />
             </>
           )}
 
@@ -290,7 +307,12 @@ function Visitante({ busca }: { busca: BuscaConta }) {
             </p>
           )}
 
-          <Button variant="ghost" type="submit" className="pc-btn pc-btn-primary" disabled={ocupado}>
+          <Button
+            variant="ghost"
+            type="submit"
+            className="pc-btn pc-btn-primary"
+            disabled={ocupado}
+          >
             {modo === "entrar" ? (
               <>
                 <LogIn className="h-4 w-4" /> {ocupado ? "Entrando…" : "Entrar"}
@@ -386,7 +408,12 @@ function Logado({ busca }: { busca: BuscaConta }) {
       showToast("⚠️", "Este orçamento não tem peças para abrir.");
       return;
     }
-    if (!window.confirm("Abrir este orçamento no Início?\n\nEle substitui as peças que estão lá agora.")) return;
+    if (
+      !window.confirm(
+        "Abrir este orçamento no Início?\n\nEle substitui as peças que estão lá agora.",
+      )
+    )
+      return;
     recuperarNoInicio(item);
     showToast("✅", "Orçamento aberto no Início!");
     void navigate({ to: "/" });
@@ -429,7 +456,7 @@ function Logado({ busca }: { busca: BuscaConta }) {
       "Excluir sua conta?\n\nIsso apaga para sempre a conta e todos os dados dela: orçamentos, histórico, notas e conversa. Não dá para desfazer.\n\nSe quiser guardar algo, exporte o PDF antes.",
     );
     if (!ok) return;
-    const confirma = window.prompt('Para confirmar, digite EXCLUIR (em maiúsculas):');
+    const confirma = window.prompt("Para confirmar, digite EXCLUIR (em maiúsculas):");
     if (confirma !== "EXCLUIR") {
       showToast("⚠️", "Exclusão cancelada.");
       return;
@@ -464,9 +491,7 @@ function Logado({ busca }: { busca: BuscaConta }) {
             Últimos orçamentos
           </h2>
           <div>
-            <span className="pc-badge">
-              {historico.length} na conta
-            </span>
+            <span className="pc-badge">{historico.length} na conta</span>
           </div>
         </div>
         {importados > 0 && (
@@ -500,10 +525,13 @@ function Logado({ busca }: { busca: BuscaConta }) {
                   <li key={item.id ?? i} className="ultimos-item">
                     <div className="min-w-0">
                       <h3>
-                        {new Date(item.data || item.timestamp || Date.now()).toLocaleString("pt-BR", {
-                          dateStyle: "short",
-                          timeStyle: "short",
-                        })}{" "}
+                        {new Date(item.data || item.timestamp || Date.now()).toLocaleString(
+                          "pt-BR",
+                          {
+                            dateStyle: "short",
+                            timeStyle: "short",
+                          },
+                        )}{" "}
                         · {item.linhas?.length || 0} peça(s)
                       </h3>
                       <p title={pecas}>{pecas || "Sem peças"}</p>
@@ -564,18 +592,36 @@ function Logado({ busca }: { busca: BuscaConta }) {
         </div>
 
         {msg && (
-          <p className={`conta-msg ${msg.tipo} mb-3`} role={msg.tipo === "erro" ? "alert" : "status"}>
+          <p
+            className={`conta-msg ${msg.tipo} mb-3`}
+            role={msg.tipo === "erro" ? "alert" : "status"}
+          >
             {msg.texto}
           </p>
         )}
 
         {trocando ? (
           <form className="conta-form mb-4" onSubmit={(e) => void salvarSenha(e)} noValidate>
-            <CampoSenha rotulo="Nova senha" valor={nova} onChange={setNova} autoComplete="new-password" />
+            <CampoSenha
+              rotulo="Nova senha"
+              valor={nova}
+              onChange={setNova}
+              autoComplete="new-password"
+            />
             <RegrasSenha senha={nova} />
-            <CampoSenha rotulo="Repita a nova senha" valor={nova2} onChange={setNova2} autoComplete="new-password" />
+            <CampoSenha
+              rotulo="Repita a nova senha"
+              valor={nova2}
+              onChange={setNova2}
+              autoComplete="new-password"
+            />
             <div className="conta-acoes">
-              <Button variant="ghost" type="submit" className="pc-btn pc-btn-primary" disabled={ocupado}>
+              <Button
+                variant="ghost"
+                type="submit"
+                className="pc-btn pc-btn-primary"
+                disabled={ocupado}
+              >
                 <KeyRound className="h-4 w-4" /> Salvar nova senha
               </Button>
               <Button

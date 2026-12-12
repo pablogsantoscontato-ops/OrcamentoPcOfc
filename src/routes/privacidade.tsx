@@ -32,8 +32,8 @@ function PrivacidadePage() {
       <section className="pc-card politica">
         <h2>1. Usar sem conta</h2>
         <p>
-          Dá para montar um orçamento sem criar conta. Nesse caso, nada é enviado para a internet:
-          o orçamento fica só na memória desta aba e <b>some ao fechar ou recarregar a página</b>. O
+          Dá para montar um orçamento sem criar conta. Nesse caso, nada é enviado para a internet: o
+          orçamento fica só na memória desta aba e <b>some ao fechar ou recarregar a página</b>. O
           site avisa quando você tem um orçamento que ainda não está salvo. Histórico e notas
           precisam de conta.
         </p>
@@ -107,13 +107,15 @@ function PrivacidadePage() {
         <h2>5. O assistente Atlas</h2>
         <p>
           O Atlas responde com textos do próprio site, sem IA externa. Suas perguntas não são
-          enviadas para nenhum serviço de inteligência artificial. Quando você usa o botão de
-          copiar um pedido para uma IA, é você quem escolhe colar o texto em outro site.
+          enviadas para nenhum serviço de inteligência artificial. Quando você usa o botão de copiar
+          um pedido para uma IA, é você quem escolhe colar o texto em outro site.
         </p>
 
         <h2>6. Apagar seus dados</h2>
         <ul>
-          <li>Cada item pode ser apagado na própria página: Início, Histórico, Notas e no Atlas.</li>
+          <li>
+            Cada item pode ser apagado na própria página: Início, Histórico, Notas e no Atlas.
+          </li>
           <li>
             Em <Link to="/conta">Conta</Link>, o botão <b>Excluir conta e dados</b> apaga a conta e
             tudo o que está nela, na hora e para sempre.

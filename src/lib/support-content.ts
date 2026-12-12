@@ -226,7 +226,16 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     topic: "Privacidade",
     q: "Como levar os dados para outro aparelho?",
     a: "Crie uma conta (botão Entrar no topo) e entre com o mesmo e-mail no outro aparelho: orçamentos, histórico e notas aparecem lá. Na página Conta ficam os últimos orçamentos salvos. Para mandar para alguém, use Exportar e baixe o PDF ou o TXT.",
-    keywords: ["outro aparelho", "outro computador", "transferir", "trocar celular", "conta", "login", "entrar", "sincronizar"],
+    keywords: [
+      "outro aparelho",
+      "outro computador",
+      "transferir",
+      "trocar celular",
+      "conta",
+      "login",
+      "entrar",
+      "sincronizar",
+    ],
   },
   {
     topic: "Privacidade",
