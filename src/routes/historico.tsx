@@ -19,14 +19,14 @@ import { useEffect, useState } from "react";
 import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { ExportBar, Modal, RelatorioPreview } from "@/components/ExportPreview";
 import { blocosOrcamento, fmtDataHora, type Bloco, type Relatorio } from "@/lib/relatorio";
-import { EVENTO_DADOS_ALTERADOS, lerConfig, salvarConfig } from "@/lib/storage";
+import { EVENTO_DADOS_ALTERADOS } from "@/lib/storage";
+import { PedirLogin, useConta } from "@/components/Conta";
 import {
   calcularTotalLinhas,
   fmt2,
   loadHistorico,
+  recuperarNoInicio,
   saveHistorico,
-  saveLinhas,
-  saveOrcamentoAtual,
   type OrcamentoSalvo,
 } from "@/lib/orcamento";
 
@@ -36,12 +36,12 @@ export const Route = createFileRoute("/historico")({
       { title: "Orçamento PC · Histórico" },
       {
         name: "description",
-        content: "Visualize, recupere e exporte todos os orçamentos de PC salvos localmente.",
+        content: "Visualize, recupere e exporte todos os orçamentos de PC salvos na sua conta.",
       },
       { property: "og:title", content: "Orçamento PC · Histórico" },
       {
         property: "og:description",
-        content: "Visualize, recupere e exporte todos os orçamentos de PC salvos localmente.",
+        content: "Visualize, recupere e exporte todos os orçamentos de PC salvos na sua conta.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -55,6 +55,7 @@ function HistoricoPage() {
   const { showToast } = useApp();
   const [historico, setHistorico] = useState<OrcamentoSalvo[]>([]);
   const [modalItem, setModalItem] = useState<OrcamentoSalvo | null>(null);
+  const { usuario } = useConta();
 
   useEffect(() => {
     setHistorico(loadHistorico());
@@ -94,15 +95,7 @@ function HistoricoPage() {
     ) {
       return;
     }
-    const linhasLimpas = item.linhas.map((l) => ({ ...l, selecionado: false }));
-    saveOrcamentoAtual({
-      linhas: linhasLimpas,
-      orcamentoMaximo: item.orcamentoMaximo || 0,
-      total: item.total || calcularTotalLinhas(linhasLimpas),
-      data: new Date().toISOString(),
-    });
-    saveLinhas(linhasLimpas);
-    salvarConfig({ ...lerConfig(), orcamentoMaximo: item.orcamentoMaximo || 0 });
+    recuperarNoInicio(item);
     showToast("✅", "Orçamento recuperado! Redirecionando para o Início...");
     setTimeout(() => void navigate({ to: "/" }), 600);
   };
@@ -194,10 +187,17 @@ function HistoricoPage() {
         badges={[
           { icon: <Clock className="h-3.5 w-3.5" />, label: "Registro automático" },
           { icon: <RefreshCw className="h-3.5 w-3.5" />, label: "Recuperação imediata" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
         ]}
       />
 
+      {!usuario ? (
+        <PedirLogin titulo="Entre para ver seu histórico">
+          O histórico guarda cada orçamento que você confirma, na sua conta, para recuperar e
+          exportar depois em qualquer aparelho.
+        </PedirLogin>
+      ) : (
+      <>
       <section className="pc-card">
         <div className="pc-card-header">
           <h2>
@@ -390,6 +390,8 @@ function HistoricoPage() {
           </p>
           <ExportBar montar={montarRelatorio} semCopiar />
         </section>
+      )}
+      </>
       )}
 
       {modalItem && (

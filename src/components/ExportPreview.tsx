@@ -17,16 +17,12 @@ import {
   type Relatorio,
 } from "@/lib/relatorio";
 import { useApp } from "./AppShell";
+import { STORAGE_KEYS, ler, salvar } from "@/lib/storage";
 
 type Formato = "pdf" | "txt";
-const CHAVE_FORMATO = "orcamento_pc_formato_export";
 
 function formatoSalvo(): Formato {
-  try {
-    return localStorage.getItem(CHAVE_FORMATO) === "txt" ? "txt" : "pdf";
-  } catch {
-    return "pdf";
-  }
+  return ler(STORAGE_KEYS.formato) === "txt" ? "txt" : "pdf";
 }
 
 /**
@@ -53,11 +49,7 @@ export function ExportBar({
 
   const setFormato = (f: Formato) => {
     setFormatoState(f);
-    try {
-      localStorage.setItem(CHAVE_FORMATO, f);
-    } catch {
-      /* preferência não é essencial */
-    }
+    salvar(STORAGE_KEYS.formato, f);
   };
 
   const obter = () => {

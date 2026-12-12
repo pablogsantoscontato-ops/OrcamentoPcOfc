@@ -1,0 +1,31 @@
+name: Verificar (sem publicar)
+
+# Roda testes, tipos, lint e build em qualquer ramo que não seja o main.
+# Serve para conferir mudanças antes de levar para o main (que publica o site).
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Testar
+        run: npm test
+      - name: Lint
+        run: npm run lint
+      - name: Gerar site
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build

@@ -1,4 +1,4 @@
-import { STORAGE_KEYS, lerJSON, salvarJSON } from "./storage";
+import { STORAGE_KEYS, lerConfig, lerJSON, salvarConfig, salvarJSON } from "./storage";
 
 export { STORAGE_KEYS };
 
@@ -524,4 +524,17 @@ export function urlValida(link: string | undefined): string | null {
   } catch {
     return null;
   }
+}
+
+/** Coloca um orçamento salvo de volta no Início (as peças voltam desmarcadas). */
+export function recuperarNoInicio(item: OrcamentoSalvo): void {
+  const linhasLimpas = item.linhas.map((l) => ({ ...l, selecionado: false }));
+  saveOrcamentoAtual({
+    linhas: linhasLimpas,
+    orcamentoMaximo: item.orcamentoMaximo || 0,
+    total: item.total || calcularTotalLinhas(linhasLimpas),
+    data: new Date().toISOString(),
+  });
+  saveLinhas(linhasLimpas);
+  salvarConfig({ ...lerConfig(), orcamentoMaximo: item.orcamentoMaximo || 0 });
 }

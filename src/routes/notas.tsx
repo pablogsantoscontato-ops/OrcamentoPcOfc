@@ -4,6 +4,7 @@ import { Info, NotebookPen, Save, ShieldCheck, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { ExportBar } from "@/components/ExportPreview";
+import { PedirLogin, useConta } from "@/components/Conta";
 import { LIMITE_NOTAS } from "@/lib/orcamento";
 import { blocosNota, type Relatorio } from "@/lib/relatorio";
 import { EVENTO_DADOS_ALTERADOS, STORAGE_KEYS, ler, remover, salvar } from "@/lib/storage";
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/notas")({
 
 function NotasPage() {
   const { showToast } = useApp();
+  const { usuario } = useConta();
   const [texto, setTexto] = useState("");
   const [status, setStatus] = useState("Salvo");
   const [aviso, setAviso] = useState("");
@@ -164,10 +166,17 @@ function NotasPage() {
             label: `Até ${LIMITE_NOTAS.toLocaleString("pt-BR")} caracteres`,
           },
           { icon: <Save className="h-3.5 w-3.5" />, label: "Salvamento automático" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
         ]}
       />
 
+      {!usuario ? (
+        <PedirLogin titulo="Entre para usar as notas">
+          As notas ficam salvas na sua conta, com salvamento automático, e aparecem em qualquer
+          aparelho em que você entrar.
+        </PedirLogin>
+      ) : (
+      <>
       <section className="pc-card">
         <div className="nota-header">
           <div className="info">
@@ -213,7 +222,7 @@ function NotasPage() {
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
           <span>Use a barra de rolagem para navegar por textos longos</span>
-          <span>Salvo automaticamente no navegador</span>
+          <span>Salvo automaticamente na sua conta</span>
         </div>
       </section>
 
@@ -226,6 +235,8 @@ function NotasPage() {
         </p>
         <ExportBar montar={montarRelatorio} />
       </section>
+      </>
+      )}
     </AppShell>
   );
 }

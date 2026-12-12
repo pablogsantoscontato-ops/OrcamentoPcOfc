@@ -4240,3 +4240,404 @@
   padding-left: 10px;
   margin-top: 6px;
 }
+
+/* ---------- Conta (login na nuvem) ---------- */
+.conta-btn {
+  text-decoration: none;
+  white-space: nowrap;
+}
+.conta-btn.logado {
+  padding-inline: 12px 14px;
+}
+.conta-nome {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.conta-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.conta-ponto.salvando,
+.conta-ponto.carregando {
+  background: var(--warning);
+  animation: conta-pulsar 1s ease-in-out infinite;
+}
+.conta-ponto.offline,
+.conta-ponto.erro {
+  background: var(--danger);
+}
+@keyframes conta-pulsar {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conta-ponto {
+    animation: none !important;
+  }
+}
+@media (max-width: 820px) {
+  .conta-btn {
+    padding: 8px 11px;
+  }
+  .conta-nome {
+    max-width: 72px;
+  }
+}
+@media (max-width: 420px) {
+  .conta-nome {
+    display: none;
+  }
+}
+
+.faixa-conta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-brand) 40%, var(--border));
+  background: color-mix(in srgb, var(--accent-brand) 8%, var(--bg-card));
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.faixa-conta > span:first-of-type {
+  flex: 1 1 300px;
+}
+.faixa-conta--alerta {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-card));
+}
+.faixa-conta-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.faixa-conta-acoes .pc-btn {
+  text-decoration: none;
+}
+
+.pedir-login {
+  text-align: center;
+  padding-block: 40px;
+}
+.pedir-login h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.pedir-login p {
+  max-width: 520px;
+  margin-inline: auto;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.pedir-login-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+.pedir-login-acoes .pc-btn,
+.conta-acoes .pc-btn,
+.ultimos-acoes .pc-btn {
+  text-decoration: none;
+}
+.pedir-login-nota {
+  font-size: 12.5px;
+}
+.pedir-login-nota a,
+.conta-form a,
+.conta-link {
+  color: var(--accent-brand);
+  font-weight: 600;
+}
+
+/* Página Conta */
+.conta-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .conta-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.conta-abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-secondary, var(--secondary));
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.conta-abas button {
+  height: 40px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.conta-abas button[aria-selected="true"] {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px oklch(0 0 0 / 12%);
+}
+.conta-form {
+  display: grid;
+  gap: 14px;
+}
+.conta-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.conta-form .pc-input {
+  height: 44px;
+  font-size: 15px;
+  padding-inline: 12px;
+  width: 100%;
+}
+.conta-form .pc-btn {
+  height: 44px;
+  justify-content: center;
+}
+.conta-senha {
+  position: relative;
+}
+.conta-senha .pc-input {
+  padding-right: 46px;
+}
+.conta-senha button {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.conta-regras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  list-style: none;
+  padding: 0;
+  margin: -4px 0 0;
+}
+.conta-regras li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.conta-regras li.ok {
+  color: var(--green);
+}
+.conta-msg {
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.conta-msg.erro {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+}
+.conta-msg.ok {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 40%, var(--border));
+  background: color-mix(in srgb, var(--green) 7%, transparent);
+}
+.conta-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+  justify-self: start;
+}
+.conta-info {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.conta-info b {
+  color: var(--text-primary);
+}
+.conta-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.conta-acoes .pc-btn {
+  flex: 1 1 160px;
+  justify-content: center;
+}
+.conta-perigo {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+.conta-perigo p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Últimos orçamentos */
+.ultimos-lista {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ultimos-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.ultimos-item h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0;
+}
+.ultimos-item p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ultimos-total {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: right;
+}
+.ultimos-total small {
+  display: block;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.ultimos-total .dentro {
+  color: var(--green);
+}
+.ultimos-total .fora {
+  color: var(--danger);
+}
+.ultimos-acoes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .ultimos-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ultimos-total {
+    text-align: left;
+  }
+  .ultimos-acoes .pc-btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+
+/* Política de dados */
+.politica h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 22px 0 8px;
+}
+.politica h2:first-child {
+  margin-top: 0;
+}
+.politica p,
+.politica li {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.politica ul {
+  padding-left: 20px;
+  list-style: disc;
+  display: grid;
+  gap: 4px;
+}
+.politica b {
+  color: var(--text-primary);
+}
+.politica-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+.politica-tabela th,
+.politica-tabela td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+.politica-tabela th {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .politica-tabela thead {
+    display: none;
+  }
+  .politica-tabela tr {
+    display: grid;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .politica-tabela td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .politica-tabela td:first-child {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+}

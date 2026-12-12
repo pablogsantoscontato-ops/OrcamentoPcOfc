@@ -160,7 +160,7 @@ function DetalhesPage() {
         badges={[
           { icon: <BarChart3 className="h-3.5 w-3.5" />, label: "Análise completa" },
           { icon: <FileDown className="h-3.5 w-3.5" />, label: "Exportação PDF e TXT" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
         ]}
       />
 

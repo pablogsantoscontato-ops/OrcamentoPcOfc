@@ -4,7 +4,7 @@ import { analisarCompat, socketPorModeloCPU } from "@/lib/compat";
 import { blocosOrcamento, blocosNota, paraTexto, pdfLimpar, type Relatorio } from "@/lib/relatorio";
 import { buscarAjuda, partesDestacadas } from "@/lib/busca";
 import { responderAtlas, detectarIntencoes } from "@/lib/local-support";
-import { STORAGE_KEYS } from "@/lib/storage";
+import { STORAGE_KEYS, limparMemoria, salvar } from "@/lib/storage";
 
 const linha = (id: number, campos: Partial<ComponenteLinha>): ComponenteLinha => ({
   ...criarLinha(id),
@@ -130,8 +130,8 @@ describe("Busca de perguntas", () => {
 
 describe("Atlas", () => {
   beforeEach(() => {
-    localStorage.clear();
-    localStorage.setItem(
+    limparMemoria();
+    salvar(
       STORAGE_KEYS.linhas,
       JSON.stringify([
         linha(1, {
@@ -258,7 +258,7 @@ describe("Compatibilidade por palavras-chave", () => {
 });
 
 describe("Atlas conversando", () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => limparMemoria());
   it("explica como usar o site por palavras-chave", () => {
     for (const q of ["como usa o site?", "como uso isso", "me ensina", "tutorial"]) {
       expect(responderAtlas(q).texto).toContain("Adicionar Linha");
@@ -274,7 +274,7 @@ describe("Atlas conversando", () => {
     expect(responderAtlas("meu pc com rtx 4060 serve?").texto).not.toContain("Sugestão de divisão");
   });
   it("aponta peças essenciais faltando", () => {
-    localStorage.setItem(
+    salvar(
       STORAGE_KEYS.linhas,
       JSON.stringify([linha(1, { categoria: "Processador", modelo: "Core i5-12400F" })]),
     );
@@ -321,9 +321,9 @@ describe("Atlas e prompt para IA", () => {
     expect(r.copiar).toContain("Tudo compatível, mas com gargalo");
     expect(r.copiar).toContain("travando");
   });
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => limparMemoria());
   it("entende pedidos de prompt e monta com as peças", () => {
-    localStorage.setItem(
+    salvar(
       STORAGE_KEYS.linhas,
       JSON.stringify([
         linha(1, {

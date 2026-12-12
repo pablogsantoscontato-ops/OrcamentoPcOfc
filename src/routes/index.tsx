@@ -24,7 +24,7 @@ import { ExportBar } from "@/components/ExportPreview";
 import { CompatIcone, useAvisosOcultos } from "@/components/Compat";
 import { analisarCompat, avisosPorPeca } from "@/lib/compat";
 import { blocosOrcamento, type Relatorio } from "@/lib/relatorio";
-import { EVENTO_DADOS_ALTERADOS, lerConfig, salvarConfig } from "@/lib/storage";
+import { EVENTO_DADOS_ALTERADOS, lerConfig, logado, salvarConfig } from "@/lib/storage";
 import {
   CATEGORIAS,
   COMPATIBILIDADES,
@@ -348,7 +348,12 @@ function IndexPage() {
     saveOrcamentoAtual(dados);
     const hist = loadHistorico();
     saveHistorico([dados, ...hist]);
-    showToast("✅", `${selecionados.length} item(ns) enviado(s) para Detalhes!`);
+    showToast(
+      "✅",
+      logado()
+        ? `${selecionados.length} item(ns) enviado(s) para Detalhes e salvos no histórico!`
+        : `${selecionados.length} item(ns) enviado(s) para Detalhes! Entre na conta para guardar no histórico.`,
+    );
     setTimeout(() => void navigate({ to: "/detalhes" }), 500);
   };
 
@@ -420,7 +425,7 @@ function IndexPage() {
         badges={[
           { icon: <Layers className="h-3.5 w-3.5" />, label: "20+ categorias" },
           { icon: <TrendingUp className="h-3.5 w-3.5" />, label: "Precisão em centavos" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Armazenamento local" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
         ]}
       />
 

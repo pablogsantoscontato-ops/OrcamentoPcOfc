@@ -10,16 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContaRouteImport } from './routes/conta'
 import { Route as DetalhesRouteImport } from './routes/detalhes'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HistoricoRouteImport } from './routes/historico'
 import { Route as NotasRouteImport } from './routes/notas'
 import { Route as PerguntasRouteImport } from './routes/perguntas'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DetalhesRoute = DetalhesRouteImport.update({
@@ -47,6 +54,11 @@ const PerguntasRoute = PerguntasRouteImport.update({
   path: '/perguntas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
@@ -55,69 +67,83 @@ const SobreRoute = SobreRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conta': typeof ContaRoute
   '/detalhes': typeof DetalhesRoute
   '/faq': typeof FaqRoute
   '/historico': typeof HistoricoRoute
   '/notas': typeof NotasRoute
   '/perguntas': typeof PerguntasRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conta': typeof ContaRoute
   '/detalhes': typeof DetalhesRoute
   '/faq': typeof FaqRoute
   '/historico': typeof HistoricoRoute
   '/notas': typeof NotasRoute
   '/perguntas': typeof PerguntasRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/conta': typeof ContaRoute
   '/detalhes': typeof DetalhesRoute
   '/faq': typeof FaqRoute
   '/historico': typeof HistoricoRoute
   '/notas': typeof NotasRoute
   '/perguntas': typeof PerguntasRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/conta'
     | '/detalhes'
     | '/faq'
     | '/historico'
     | '/notas'
     | '/perguntas'
+    | '/privacidade'
     | '/sobre'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/conta'
     | '/detalhes'
     | '/faq'
     | '/historico'
     | '/notas'
     | '/perguntas'
+    | '/privacidade'
     | '/sobre'
   id:
     | '__root__'
     | '/'
+    | '/conta'
     | '/detalhes'
     | '/faq'
     | '/historico'
     | '/notas'
     | '/perguntas'
+    | '/privacidade'
     | '/sobre'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContaRoute: typeof ContaRoute
   DetalhesRoute: typeof DetalhesRoute
   FaqRoute: typeof FaqRoute
   HistoricoRoute: typeof HistoricoRoute
   NotasRoute: typeof NotasRoute
   PerguntasRoute: typeof PerguntasRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
 }
 
@@ -128,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/detalhes': {
@@ -165,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerguntasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
@@ -177,11 +217,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContaRoute: ContaRoute,
   DetalhesRoute: DetalhesRoute,
   FaqRoute: FaqRoute,
   HistoricoRoute: HistoricoRoute,
   NotasRoute: NotasRoute,
   PerguntasRoute: PerguntasRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
 }
 export const routeTree = rootRouteImport

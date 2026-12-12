@@ -18,8 +18,8 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          O endereço que você abriu não existe ou foi movido. Seus orçamentos continuam salvos neste
-          navegador.
+          O endereço que você abriu não existe ou foi movido. Seus orçamentos salvos na conta
+          continuam lá.
         </p>
         <div className="mt-6">
           <Link
@@ -44,7 +44,7 @@ function ErrorComponent({ reset }: ErrorComponentProps) {
           Algo deu errado ao abrir esta página
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Seus dados continuam salvos neste navegador. Tente novamente ou volte ao início.
+          Seus dados salvos na conta continuam lá. Tente novamente ou volte ao início.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button

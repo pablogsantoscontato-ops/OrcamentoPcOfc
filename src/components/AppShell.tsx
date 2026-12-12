@@ -12,6 +12,7 @@ import {
   Moon,
   NotebookPen,
   Sun,
+  UserRound,
 } from "lucide-react";
 import {
   createContext,
@@ -32,6 +33,7 @@ import {
 } from "@/lib/storage";
 import logoAsset from "@/assets/pc-logo.png";
 import { Button } from "@/components/ui/button";
+import { BotaoConta, FaixaDadosAntigos, FaixaSemConexao, FaixaSemConta } from "@/components/Conta";
 
 type Theme = "light" | "dark";
 
@@ -121,6 +123,7 @@ const NAV_ITEMS = [
   { to: "/detalhes" as const, Icon: FileText, label: "Detalhes" },
   { to: "/historico" as const, Icon: History, label: "Histórico" },
   { to: "/notas" as const, Icon: NotebookPen, label: "Notas" },
+  { to: "/conta" as const, Icon: UserRound, label: "Conta" },
   // Ajuda e informações institucionais no fim: Sobre, depois FAQ (o último)
   { to: "/sobre" as const, Icon: Info, label: "Sobre" },
   { to: "/faq" as const, Icon: BookOpen, label: "FAQ" },
@@ -204,7 +207,8 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
         </Link>
 
         <nav className="desktop-nav" aria-label="Navegação principal">
-          {NAV_ITEMS.map(({ to, Icon, label }) => (
+          {/* a Conta fica no botão ao lado; no menu do celular ela aparece na lista */}
+          {NAV_ITEMS.filter((i) => i.to !== "/conta").map(({ to, Icon, label }) => (
             <Link key={to} to={to} className={pathname === to ? "active" : ""}>
               <Icon className="h-3.5 w-3.5" />
               <span>{label}</span>
@@ -213,6 +217,7 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
         </nav>
 
         <div className="topbar-actions">
+          <BotaoConta />
           <Button
             variant="ghost"
             type="button"
@@ -265,6 +270,9 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
           </div>
         </div>
       </header>
+      <FaixaDadosAntigos />
+      <FaixaSemConexao />
+      <FaixaSemConta />
       {children}
     </div>
   );

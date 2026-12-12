@@ -17,7 +17,7 @@ import { nomeUsuario, responderAtlas } from "@/lib/local-support";
 import { copiarTexto } from "@/lib/relatorio";
 import { HELP_TOPICS, supportSuggestions } from "@/lib/support-content";
 import { readChat, saveChat, clearChat, messageText, type ChatMessage } from "@/lib/chat-storage";
-import { EVENTO_DADOS_ALTERADOS } from "@/lib/storage";
+import { EVENTO_DADOS_ALTERADOS, armazenamentoSite } from "@/lib/storage";
 import { EVENTO_ABRIR_ATLAS } from "@/lib/atlas-eventos";
 
 function novoId() {
@@ -84,8 +84,8 @@ export default function SupportChat() {
   const explore = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    setMessages(readChat(localStorage));
-    const recarregar = () => setMessages(readChat(localStorage));
+    setMessages(readChat(armazenamentoSite));
+    const recarregar = () => setMessages(readChat(armazenamentoSite));
     window.addEventListener(EVENTO_DADOS_ALTERADOS, recarregar);
     return () => window.removeEventListener(EVENTO_DADOS_ALTERADOS, recarregar);
   }, []);
@@ -102,7 +102,7 @@ export default function SupportChat() {
 
   const persist = (next: ChatMessage[]) => {
     try {
-      saveChat(localStorage, next);
+      saveChat(armazenamentoSite, next);
     } catch {
       setError("O navegador não permitiu salvar esta conversa.");
     }
@@ -170,16 +170,16 @@ export default function SupportChat() {
   }, [pendente, open, busy]);
 
   const wipe = () => {
-    if (busy || !window.confirm("Apagar toda a conversa salva neste navegador?")) return;
+    if (busy || !window.confirm("Apagar toda a conversa salva?")) return;
     try {
-      clearChat(localStorage);
+      clearChat(armazenamentoSite);
       setMessages([]);
       setError("");
       setInput("");
       setSearch("");
       textarea.current?.focus();
     } catch {
-      setError("Não foi possível apagar a conversa neste navegador.");
+      setError("Não foi possível apagar a conversa.");
     }
   };
 
@@ -397,7 +397,7 @@ export default function SupportChat() {
                 </Button>
               </div>
             </div>
-            <p>Conversa neste navegador · Assistente local, sem API</p>
+            <p>Conversa salva na sua conta · Assistente do site, sem IA externa</p>
           </form>
         </section>
       )}

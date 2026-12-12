@@ -2,7 +2,7 @@
 // ATLAS — assistente local do PC Orçamento
 // Conversa por palavras-chave: entende intenções, sinônimos e erros de
 // digitação, lembra o seu nome, explica como usar o site e responde com
-// os dados do orçamento salvo neste navegador.
+// os dados do orçamento aberto.
 // Sem API, sem IA externa, sem internet. Nunca inventa resposta.
 // ============================================================
 import {
@@ -80,9 +80,9 @@ export function resolveSupportQuery(text: string, history: Turn[] = []): string 
 }
 
 // ------------------------------------------------------------
-// Nome da pessoa (fica só neste navegador)
+// Nome da pessoa (fica na conta; sem conta, só nesta aba)
 // ------------------------------------------------------------
-const CHAVE_NOME = "orcamento_pc_atlas_nome";
+const CHAVE_NOME = STORAGE_KEYS.atlasNome;
 
 export function nomeUsuario(): string {
   return (ler(CHAVE_NOME) ?? "").slice(0, 30);
@@ -489,11 +489,11 @@ const R: Record<Intencao, (d: Dados, n: string) => string> = {
   notasUso: () =>
     `A página **Notas** é um bloco de anotações com salvamento automático e até ${LIMITE_NOTAS.toLocaleString("pt-BR")} caracteres. O contador muda de cor perto do limite, e você pode exportar as notas em PDF ou TXT.`,
   tema: () =>
-    "Use o botão **Escuro/Claro** no topo do site. A escolha fica salva neste navegador e não apaga nenhum dado.",
+    "Use o botão **Escuro/Claro** no topo do site. A escolha fica salva neste aparelho e não apaga nenhum dado.",
   privacidade: () =>
-    "Tudo fica **somente neste navegador** (localStorage): peças, histórico, notas e esta conversa. Não há conta, servidor ou envio pela internet. Por isso, os dados não passam sozinhos para outro aparelho: para levar o orçamento, baixe o **PDF** ou o **TXT** na barra Exportar.",
+    "Com **conta**, peças, histórico, notas e esta conversa ficam salvos na sua conta e aparecem em qualquer aparelho. **Só você** vê seus dados; a senha é guardada embaralhada. Sem conta, o orçamento vale só enquanto a aba estiver aberta. Detalhes na página **Política de dados**.",
   apagarDados: () =>
-    "Para apagar: **Limpar Tudo** no Início remove as peças; no **Histórico** você exclui orçamentos; em **Notas** use **Excluir**; a lixeira aqui no chat apaga a conversa. Para zerar tudo de uma vez, limpe os dados deste site nas configurações do navegador. Não dá para desfazer, então baixe o PDF antes se quiser guardar.",
+    "Para apagar: **Limpar Tudo** no Início remove as peças; no **Histórico** você exclui orçamentos; em **Notas** use **Excluir**; a lixeira aqui no chat apaga a conversa. Para zerar tudo de uma vez, use **Excluir conta** na página **Conta**. Não dá para desfazer, então baixe o PDF antes se quiser guardar.",
   resumo: (d) => {
     if (!d.linhas.length) return SEM_DADOS;
     const partes = [
@@ -730,7 +730,7 @@ function conversa(q: string, original: string): RespostaAtlas | null {
   if (novoNome) {
     salvar(CHAVE_NOME, novoNome);
     return {
-      texto: `Prazer, **${novoNome}**! Vou lembrar do seu nome neste navegador. Em que posso ajudar no seu PC?`,
+      texto: `Prazer, **${novoNome}**! Vou lembrar do seu nome. Em que posso ajudar no seu PC?`,
       opcoes: ATLAS_SUGESTOES,
     };
   }
@@ -768,7 +768,7 @@ function conversa(q: string, original: string): RespostaAtlas | null {
   )
     return {
       texto: [
-        "Sou o **Atlas**, assistente local do PC Orçamento. Funciono **sem internet**, com respostas por palavras-chave, e leio o orçamento salvo neste navegador. Eu sei:",
+        "Sou o **Atlas**, assistente local do PC Orçamento. Respondo por palavras-chave, sem IA externa, e leio o orçamento que está aberto. Eu sei:",
         "- Explicar **como usar o site** e cada página",
         "- Dizer o **total**, a **peça mais cara**, quanto **sobra ou falta** e o **resumo**",
         "- Conferir **compatibilidade** (socket, chipset, memória, fonte)",
@@ -793,7 +793,7 @@ function conversa(q: string, original: string): RespostaAtlas | null {
     };
   if (/\b(tchau|ate mais|ate logo|falou|flw|bye)\b/.test(q))
     return {
-      texto: `Até mais${chamar}! Seus dados ficam salvos aqui no navegador. Boa montagem! 🖥️`,
+      texto: `Até mais${chamar}! Com conta, seus dados ficam salvos para a próxima vez. Boa montagem! 🖥️`,
     };
   if (
     /\b(legal|show|top|massa|perfeito|otimo|incrivel|gostei|maneiro)\b/.test(q) &&

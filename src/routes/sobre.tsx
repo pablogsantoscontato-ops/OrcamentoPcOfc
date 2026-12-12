@@ -102,7 +102,7 @@ const FEATURES = [
   {
     Icon: History,
     title: "Histórico Automático",
-    desc: "Todas as propostas confirmadas ficam salvas no histórico local.",
+    desc: "Todas as propostas confirmadas ficam salvas no histórico da sua conta.",
   },
   {
     Icon: NotebookPen,
@@ -111,8 +111,8 @@ const FEATURES = [
   },
   {
     Icon: ShieldCheck,
-    title: "Privacidade Local",
-    desc: "Seus dados permanecem armazenados localmente no seu navegador.",
+    title: "Conta e privacidade",
+    desc: "Com conta, seus dados ficam salvos na nuvem e só você os vê.",
   },
   {
     Icon: Moon,
@@ -134,7 +134,7 @@ const FEATURES = [
 const FAQS = [
   {
     q: "Meus dados ficam seguros?",
-    a: "Sim. O Orçamento PC salva todas as configurações localmente no navegador (localStorage).",
+    a: "Sim. Com conta, os dados ficam no banco de dados da sua conta, protegidos por regras que só deixam você ver os seus; a senha é guardada embaralhada. Veja a página Política de dados.",
   },
   {
     q: "Como faço para exportar meu orçamento?",

@@ -102,7 +102,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     ],
     topic: "Privacidade",
     q: "Onde ficam meus orçamentos e minhas conversas?",
-    a: "Orçamentos, histórico, notas e esta conversa ficam neste navegador. Não são sincronizados entre aparelhos. Limpar os dados do navegador pode apagá-los; exporte arquivos para manter uma cópia. O assistente consulta respostas cadastradas no próprio código, sem enviar suas perguntas a serviços externos.",
+    a: "Com conta, orçamentos, histórico, notas e esta conversa ficam salvos na sua conta (banco de dados Supabase) e aparecem em qualquer aparelho em que você entrar. Sem conta, o orçamento vale só enquanto a aba estiver aberta, e histórico e notas pedem login. Só você vê seus dados. Detalhes na página Política de dados. O assistente responde com textos do próprio site, sem enviar suas perguntas a serviços de IA.",
   },
   {
     keywords: [
@@ -133,7 +133,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     keywords: ["nota", "notas", "anotacao", "anotacoes", "caracteres"],
     topic: "Orçamentos",
     q: "Como usar as notas?",
-    a: "A página Notas salva automaticamente seu texto neste navegador. O contador mostra quantos caracteres você usou (limite de 4.000) e fica em destaque perto do fim. Você pode pré-visualizar e baixar o PDF, baixar TXT ou copiar o texto.",
+    a: "A página Notas salva automaticamente seu texto na sua conta (precisa entrar). O contador mostra quantos caracteres você usou (limite de 4.000) e fica em destaque perto do fim. Você pode pré-visualizar e baixar o PDF, baixar TXT ou copiar o texto.",
   },
   {
     keywords: ["escolher", "pecas", "componentes", "montagem", "montar", "gamer", "trabalho"],
@@ -225,25 +225,25 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Privacidade",
     q: "Como levar os dados para outro aparelho?",
-    a: "Não há conta nem sincronização: os dados ficam apenas no navegador em que foram criados. Para consultar em outro aparelho, use o menu Exportar e baixe o PDF ou o TXT do orçamento ou das notas. Esses arquivos servem para leitura e para compartilhar; não voltam para o editor.",
-    keywords: ["outro aparelho", "outro computador", "transferir", "trocar celular"],
+    a: "Crie uma conta (botão Entrar no topo) e entre com o mesmo e-mail no outro aparelho: orçamentos, histórico e notas aparecem lá. Na página Conta ficam os últimos orçamentos salvos. Para mandar para alguém, use Exportar e baixe o PDF ou o TXT.",
+    keywords: ["outro aparelho", "outro computador", "transferir", "trocar celular", "conta", "login", "entrar", "sincronizar"],
   },
   {
     topic: "Privacidade",
     q: "O que acontece no modo anônimo?",
-    a: "No modo anônimo, os dados podem desaparecer ao fechar a sessão. Limpar dados do navegador ou trocar de navegador também pode remover ou separar seus orçamentos e conversa. Prefira uma janela normal e exporte cópias importantes.",
+    a: "Sem conta, o orçamento some ao fechar a aba, em qualquer janela. Com conta, nada se perde: limpar o navegador, usar modo anônimo ou trocar de aparelho não apaga nada; basta entrar de novo.",
     keywords: ["anonimo", "incognito", "perdi", "sumiram", "desapareceu"],
   },
   {
     topic: "Uso e cuidados",
     q: "Como usar o site no celular?",
-    a: "As páginas também funcionam no celular. Abra o menu no topo para navegar; as linhas do editor aparecem em cartões com os campos das peças. O PDF é baixado pelo navegador e pode ficar em Downloads ou Arquivos, conforme seu aparelho. Os dados ficam apenas no navegador usado nesse celular.",
+    a: "As páginas também funcionam no celular. Abra o menu no topo para navegar; as linhas do editor aparecem em cartões com os campos das peças. O PDF é baixado pelo navegador e pode ficar em Downloads ou Arquivos, conforme seu aparelho. Com conta, você vê no celular os mesmos orçamentos do computador.",
     keywords: ["celular", "mobile", "smartphone", "tablet", "menu"],
   },
   {
     topic: "Uso e cuidados",
     q: "Como alternar entre tema claro e escuro?",
-    a: "Use o botão de tema no topo do site. A preferência fica salva neste navegador. Alterar o tema não apaga componentes, histórico, notas ou conversa.",
+    a: "Use o botão de tema no topo do site. A preferência fica salva neste aparelho. Alterar o tema não apaga componentes, histórico, notas ou conversa.",
     keywords: ["tema", "escuro", "claro", "aparencia"],
   },
   {
@@ -261,7 +261,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Uso e cuidados",
     q: "O Atlas consegue analisar meu PDF ou consultar preços?",
-    a: "Não. Atlas usa orientações cadastradas no site e não lê PDFs nem consulta lojas. Ele lê o orçamento salvo neste navegador para responder total, peça mais cara e a verificação básica de compatibilidade. Para revisar a configuração completa, exporte o PDF e anexe-o a uma IA fora do site; confira a resposta nas especificações oficiais antes de comprar.",
+    a: "Não. Atlas usa orientações cadastradas no site e não lê PDFs nem consulta lojas. Ele lê o orçamento que está aberto para responder total, peça mais cara e a verificação básica de compatibilidade. Para revisar a configuração completa, exporte o PDF e anexe-o a uma IA fora do site; confira a resposta nas especificações oficiais antes de comprar.",
     keywords: ["atlas", "chatbot", "bot", "consultar precos", "analisar pdf", "ler pdf"],
   },
   // ---- Biblioteca ampliada (dicas de hardware e do site)
@@ -329,7 +329,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Privacidade",
     q: "Como apagar todos os meus dados?",
-    a: "No Início, use Limpar Tudo para apagar as peças; no Histórico, exclua os orçamentos salvos; em Notas, use Excluir; no Atlas, a lixeira apaga a conversa. Para remover tudo de uma vez, limpe os dados deste site nas configurações do navegador. Não dá para desfazer: baixe o PDF antes, se quiser guardar.",
+    a: "No Início, use Limpar Tudo para apagar as peças; no Histórico, exclua os orçamentos salvos; em Notas, use Excluir; no Atlas, a lixeira apaga a conversa. Para remover tudo de uma vez, vá em Conta e use Excluir conta: a conta e todos os dados são apagados na hora. Não dá para desfazer: baixe o PDF antes, se quiser guardar.",
     keywords: ["apagar tudo", "apagar dados", "resetar", "zerar", "excluir tudo"],
   },
   {
@@ -341,7 +341,7 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
   {
     topic: "Uso e cuidados",
     q: "O site funciona sem internet?",
-    a: "Depois de aberto, o site funciona no navegador: os dados ficam no seu aparelho e não há servidor nem API. Não há notificações, lembretes ou envio de e-mail. Para abrir o endereço pela primeira vez, é preciso conexão.",
+    a: "Precisa de internet para abrir o site e para salvar na conta. Se a conexão cair com o site aberto, você continua editando; o que mudou é enviado sozinho quando a internet voltar (o topo mostra Sem conexão enquanto isso). O site não manda notificações nem lembretes; e-mails só para confirmar cadastro e trocar senha.",
     keywords: ["offline", "sem internet", "servidor", "notificacao", "lembrete"],
   },
   // ---- Primeiros passos e uso do site

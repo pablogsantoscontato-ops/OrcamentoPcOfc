@@ -1,4 +1,4 @@
-// Conversa do Atlas salva neste navegador (uma conversa só, até 120 mensagens).
+// Conversa do Atlas salva na conta (sem conta, só nesta aba) (uma conversa só, até 120 mensagens).
 import { STORAGE_KEYS } from "./storage";
 
 export interface ChatMessage {

@@ -12,7 +12,8 @@ function normalizarBase(valor: string | undefined): string {
 }
 
 // Política de segurança (CSP) só no site gerado: só executa scripts do próprio site,
-// sem scripts inline, sem eval, sem conexões externas e sem plugins/iframes de terceiros.
+// sem scripts inline, sem eval, conexão externa só com o banco da conta (Supabase)
+// e sem plugins/iframes de terceiros.
 // (No modo dev o Vite precisa de scripts inline, por isso não se aplica lá.)
 const CSP = [
   "default-src 'self'",
@@ -20,7 +21,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://fzvahgifespfvrgfunjy.supabase.co",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",
