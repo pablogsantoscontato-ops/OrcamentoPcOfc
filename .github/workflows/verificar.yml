@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # para devolver a formatação automática ao ramo de teste
 
 jobs:
   verificar:
@@ -21,6 +21,15 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
+      - name: Formatar (Prettier) e devolver ao ramo
+        run: |
+          npx prettier --write src
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Formatação automática (Prettier)"
+            git push
+          fi
       - name: Testar
         run: npm test
       - name: Lint
