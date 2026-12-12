@@ -33,7 +33,7 @@ function PrivacidadePage() {
         <h2>1. Usar sem conta</h2>
         <p>
           Dá para montar um orçamento sem criar conta. Nesse caso, nada é enviado para a internet: o
-          orçamento fica só na memória desta aba e <b>some ao fechar ou recarregar a página</b>. O
+          orçamento fica só na memória desta aba e <b>some ao fechar a aba</b>. O
           site avisa quando você tem um orçamento que ainda não está salvo. Histórico e notas
           precisam de conta.
         </p>

@@ -229,8 +229,8 @@ export function FaixaSemConta() {
     <div className="faixa-conta faixa-conta--alerta" role="status">
       <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--warning)]" aria-hidden="true" />
       <span>
-        <b>Seu orçamento não está salvo.</b> Sem conta, ele some quando você fechar ou recarregar
-        esta aba. Crie uma conta grátis para guardar e ver em qualquer aparelho.
+        <b>Seu orçamento não está salvo.</b> Sem conta, ele some quando você fechar esta
+        aba. Crie uma conta grátis para guardar e ver em qualquer aparelho.
       </span>
       <span className="faixa-conta-acoes">
         <Link to="/conta" search={{ modo: "criar" }} className="pc-btn pc-btn-primary pc-btn-sm">

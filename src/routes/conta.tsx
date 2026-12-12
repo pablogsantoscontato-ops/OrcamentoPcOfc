@@ -350,7 +350,7 @@ function Visitante({ busca }: { busca: BuscaConta }) {
         <h2>Por que criar uma conta?</h2>
         <ul>
           <li>
-            <b>Nada se perde:</b> sem conta, o orçamento some ao fechar ou recarregar a aba.
+            <b>Nada se perde:</b> sem conta, o orçamento some ao fechar a aba.
           </li>
           <li>
             <b>Histórico e notas:</b> cada orçamento confirmado fica guardado para recuperar e
