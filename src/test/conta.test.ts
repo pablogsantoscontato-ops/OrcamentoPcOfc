@@ -56,7 +56,9 @@ beforeEach(() => {
   sessionStorage.clear();
   limparMemoria();
 });
-afterEach(() => {
+afterEach(async () => {
+  // cada teste começa deslogado (a sessão fica na memória do módulo)
+  await sairConta().catch(() => {});
   vi.unstubAllGlobals();
 });
 
