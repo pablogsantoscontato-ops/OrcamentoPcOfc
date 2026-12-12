@@ -115,7 +115,7 @@ async function pedir(
       ...(opcoes.token ? { Authorization: `Bearer ${opcoes.token}` } : {}),
       ...(opcoes.cabecalhos ?? {}),
     },
-    body: opcoes.corpo === undefined ? undefined : JSON.stringify(opcoes.corpo),
+    body: opcoes.corpo === undefined ? null : JSON.stringify(opcoes.corpo),
   });
   const texto = await r.text();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
