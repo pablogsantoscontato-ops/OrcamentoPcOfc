@@ -187,7 +187,7 @@ function HistoricoPage() {
         badges={[
           { icon: <Clock className="h-3.5 w-3.5" />, label: "Registro automático" },
           { icon: <RefreshCw className="h-3.5 w-3.5" />, label: "Recuperação imediata" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salva com login" },
         ]}
       />
 

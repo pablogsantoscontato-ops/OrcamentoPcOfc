@@ -425,7 +425,7 @@ function IndexPage() {
         badges={[
           { icon: <Layers className="h-3.5 w-3.5" />, label: "20+ categorias" },
           { icon: <TrendingUp className="h-3.5 w-3.5" />, label: "Precisão em centavos" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salva com login" },
         ]}
       />
 

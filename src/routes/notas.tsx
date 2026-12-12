@@ -166,7 +166,7 @@ function NotasPage() {
             label: `Até ${LIMITE_NOTAS.toLocaleString("pt-BR")} caracteres`,
           },
           { icon: <Save className="h-3.5 w-3.5" />, label: "Salvamento automático" },
-          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salvo na conta" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Salva com login" },
         ]}
       />
 
