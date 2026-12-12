@@ -3,7 +3,7 @@
 // Conversa por palavras-chave: entende intenções, sinônimos e erros de
 // digitação, lembra o seu nome, explica como usar o site e responde com
 // os dados do orçamento aberto.
-// Sem API, sem IA externa, sem internet. Nunca inventa resposta.
+// Sem API e sem IA externa. Nunca inventa resposta.
 // ============================================================
 import {
   HELP_QUESTIONS,

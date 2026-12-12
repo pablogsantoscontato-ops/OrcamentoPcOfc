@@ -206,7 +206,7 @@ export default function SupportChat() {
                 Atlas <span>PC Orçamento</span>
               </h2>
               <p>
-                <i /> Assistente local · sem internet
+                <i /> Assistente do site · sem IA externa
               </p>
             </div>
             <Button
@@ -265,8 +265,8 @@ export default function SupportChat() {
                 <h3>{nomeUsuario() ? `Olá, ${nomeUsuario()}!` : "Vamos montar seu PC?"}</h3>
                 <p>
                   Sou o Atlas. Converse comigo do seu jeito: pergunte como usar o site, o total, a
-                  compatibilidade das peças ou peça uma divisão de orçamento. Tudo funciona sem
-                  internet.
+                  compatibilidade das peças ou peça uma divisão de orçamento. Respondo na hora, sem
+                  IA externa.
                 </p>
                 <div className="support-suggestions">
                   {[
@@ -397,7 +397,7 @@ export default function SupportChat() {
                 </Button>
               </div>
             </div>
-            <p>Conversa salva na sua conta · Assistente do site, sem IA externa</p>
+            <p>Com conta, a conversa fica salva · Sem conta, só nesta aba</p>
           </form>
         </section>
       )}

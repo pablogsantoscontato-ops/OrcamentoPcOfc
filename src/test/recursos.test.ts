@@ -84,7 +84,7 @@ describe("Relatório (PDF/TXT)", () => {
       blocos: blocosOrcamento(pecas, 1000),
     };
     const txt = paraTexto(m);
-    expect(txt).toContain("PC Orçamento v1.0 — Todos os dados são locais");
+    expect(txt).toContain("PC Orçamento v1.0 — Gerado em pablogsantoscontato-ops.github.io/OrcamentoPcOfc");
     expect(txt).toContain("Passou R$ 799,80");
     expect(txt).toContain("PEDIDO PARA REVISÃO POR IA");
     expect(txt).toContain("Energia:");

@@ -532,7 +532,9 @@ function Logado({ busca }: { busca: BuscaConta }) {
                             timeStyle: "short",
                           },
                         )}{" "}
-                        · {item.linhas?.length || 0} peça(s)
+                        <span className="whitespace-nowrap">
+                          · {item.linhas?.length || 0} peça(s)
+                        </span>
                       </h3>
                       <p title={pecas}>{pecas || "Sem peças"}</p>
                     </div>

@@ -27,7 +27,7 @@ import { normalizar } from "./texto";
 
 export const VERSAO = "1.0";
 export const AUTOR = "Pablo Gonçalves Santos";
-export const RODAPE = `PC Orçamento v${VERSAO} — Todos os dados são locais`;
+export const RODAPE = `PC Orçamento v${VERSAO} — Gerado em pablogsantoscontato-ops.github.io/OrcamentoPcOfc`;
 export const CREDITOS = `Desenvolvido por ${AUTOR} · PC Orçamento ${new Date().getFullYear()}`;
 export const TEXTO_IA_TITULO = PEDIDO_IA_TITULO;
 /** Linhas do pedido para IA (as mesmas no PDF, no TXT e na prévia). */
