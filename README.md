@@ -4,11 +4,36 @@ Site para planejar a montagem de um PC: peças, valores, compatibilidade, histó
 
 Desenvolvido por **Pablo Gonçalves Santos**.
 
-- 100% no navegador, sem servidor, sem API e sem conta
-- Dados salvos no `localStorage` deste navegador (para levar o orçamento, baixe o PDF ou o TXT)
+- Site estático (GitHub Pages), sem servidor próprio: o navegador fala direto com o Supabase só para a conta
+- **Com conta** (e-mail e senha): orçamento, histórico, notas e preferências ficam salvos na nuvem e aparecem em qualquer aparelho
+- **Sem conta**: dá para montar o orçamento, mas ele vale só enquanto a aba estiver aberta (recarregar mantém; fechar apaga). Histórico e notas pedem login. Para levar o orçamento sem conta, baixe o PDF ou o TXT
 - Sem notificações, sem lembretes, sem pop-ups automáticos
 
-Projeto independente: não usa Lovable, Supabase nem nenhum serviço externo.
+## Conta na nuvem (Supabase)
+
+A conta usa o [Supabase](https://supabase.com/) (login e banco de dados) chamado com `fetch`, sem biblioteca extra. O código fica em `src/lib/supabase.ts`; a camada que decide o que vai para a conta é `src/lib/storage.ts`; a tela é a rota `/conta`.
+
+### O que fica onde
+
+| Onde                                       | O quê                                                                                                                                   |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Na conta (Supabase)                        | tabela `orcamentos`: histórico de orçamentos (até 500 por conta)                                                                        |
+|                                            | tabela `dados`: orçamento em edição, notas, configurações, conversa com o Atlas, avisos ocultados, formato de exportação, nome do Atlas |
+| Só nesta aba (`sessionStorage`, sem conta) | rascunho do orçamento, configurações e conversa com o Atlas; some ao fechar a aba                                                       |
+| No navegador (`localStorage`)              | tema claro/escuro e a sessão de login (`orcamento_pc_sessao`, só o token de acesso)                                                     |
+
+Dados de versões antigas do site que estavam no `localStorage` são levados para a conta no primeiro login e apagados do navegador. Quem não quiser criar conta pode apagá-los pela tela de conta.
+
+### Configuração
+
+Não há variáveis de ambiente para o Supabase: o endereço do projeto e a _publishable key_ estão escritos em `src/lib/supabase.ts` (`SUPABASE_URL` e `CHAVE_PUBLICA`). Essa chave é pública por natureza; quem protege os dados são as regras de segurança do banco (RLS), que deixam cada pessoa ler e mudar só os próprios dados.
+
+Para apontar para outro projeto Supabase:
+
+1. Troque `SUPABASE_URL` e `CHAVE_PUBLICA` em `src/lib/supabase.ts`.
+2. Troque o endereço em `connect-src` da política de segurança (CSP) em `vite.config.ts`, senão o site publicado não consegue falar com o banco.
+3. No projeto Supabase, crie as tabelas `dados` (`user_id`, `chave`, `valor`, `atualizado_em`, única por `user_id, chave`) e `orcamentos` (`user_id`, `id`, `dados`, `total`, `criado_em`, `atualizado_em`, única por `user_id, id`), com RLS ligada, e a função `excluir_minha_conta` (usada em "Excluir conta").
+4. Em **Authentication → URL Configuration**, cadastre o endereço do site (com `/conta`) nas URLs de redirecionamento, para os links de confirmação de cadastro e de troca de senha funcionarem.
 
 ## Requisitos
 
@@ -55,15 +80,17 @@ Basta `npm run build` (base `/`) e publicar a pasta `dist/`.
 
 ## Segurança
 
-- Não há chaves nem variáveis de ambiente. `.env` está no `.gitignore`; `.env.example` só tem comentários.
+- Não há variáveis de ambiente obrigatórias. A única chave no código é a _publishable key_ do Supabase, que é pública; nunca coloque a _secret key_ (ou `service_role`) no site.
+- No site publicado, a CSP só permite conexão externa com o endereço do Supabase.
+- `.env` está no `.gitignore`; `.env.example` só tem comentários.
 
 ## Estrutura
 
 ```
 src/
-  routes/        páginas (Início, Detalhes, Histórico, Notas, FAQ, Sobre)
-  components/    AppShell, ExportPreview (PDF/TXT/copiar), Compat, SupportChat (Atlas)
-  lib/           orcamento, storage, relatorio (PDF/TXT), compat, busca, local-support (Atlas)
+  routes/        páginas (Início, Detalhes, Histórico, Notas, Conta, FAQ, Privacidade, Sobre)
+  components/    AppShell, Conta, ExportPreview (PDF/TXT/copiar), Compat, SupportChat (Atlas)
+  lib/           orcamento, storage (conta/aba), supabase, relatorio (PDF/TXT), compat, busca, local-support (Atlas)
   test/          testes
 public/fonts/    fonte Roboto embutida no PDF (acentos corretos)
 ```
